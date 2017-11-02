@@ -30,6 +30,12 @@ typora-copy-images-to: images
 
    ![1509590255902](images/1509590255902.png)
 
+4. 实现全局统一的网络出错、系统错误提示信息。
+
+   > 首期发生网络错误时显示 toast：你的网络走丢了吧~
+   >
+   > 首期发生系统错误时显示 toast：我~我~我不能完成你交给的任务~
+
 
 
 ## Design & Implements
