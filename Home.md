@@ -15,18 +15,27 @@
 ## 主要目标
 
 - 搭建B-C的微信小程序基础框架
+
 - 搭建B-C的服务后台基础框架
+
 - 完成角色申请、角色管理
+
 - 移植梦享方案计算器
 
 
 ## Function Specification
 
-* [微信小程序基础框架](fs201-wechat-app-base)
-* [合作商后台基础框架](fs202-partner-console-base)
-* [用户引导页](fs203-user-onboarding)
-* [渠道成员管理](fs204-channel-member-manage)
-* [渠道商管理](fs205-channel-manage)
-* [平台销售顾问管理](fs206-platform-sales-manage)
-* [渠道店铺管理](fs207-channel-shops-manage)
+- [微信小程序基础框架](fs201-wechat-app-base)
+
+- [合作商后台基础框架](fs202-partner-console-base)
+
+- [用户引导页](fs203-user-onboarding)
+
+- [渠道成员管理](fs204-channel-member-manage)
+
+- [渠道商管理](fs205-channel-manage)
+
+- [平台销售顾问管理](fs206-platform-sales-manage)
+
+- [渠道店铺管理](fs207-channel-shops-manage)
 
