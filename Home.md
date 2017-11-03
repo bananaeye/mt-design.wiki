@@ -1,3 +1,7 @@
+---
+typora-copy-images-to: images
+---
+
 # 梦享车-创富 Sprint-1
 
 
@@ -39,4 +43,4 @@
 
 ## 参考
 
-![img](file:///C:\Users\hezha\AppData\Roaming\Tencent\Users\18718763\TIM\WinTemp\RichOle\R$MEGK088JZ`1]BV~A}M[$N.png)
+![1509679890511](images/1509679890511.png)
