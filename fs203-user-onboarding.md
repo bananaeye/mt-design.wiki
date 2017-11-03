@@ -66,6 +66,9 @@ typora-copy-images-to: images
 
    > Toast消息：你的申请已提交，审核通过后将会给你发送提醒消息。
 
+6. 同一个人申请向同一个对象申请同一种角色不重复发送申请。直接显示成功提交提示框。
+
+
 
 
 ## Design & Implements

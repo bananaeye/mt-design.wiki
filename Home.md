@@ -32,5 +32,5 @@
 - [渠道商管理](fs205-channel-manage)
 - [平台销售顾问管理](fs206-platform-sales-manage)
 - [渠道店铺管理](fs207-channel-shops-manage)
-- [移植梦享计算器方案](fs208-Program calculator)
+- [方案计算器](fs208-installment-plan-calc)
 
