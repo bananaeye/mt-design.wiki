@@ -1,3 +1,7 @@
+---
+typora-copy-images-to: images
+---
+
 # 梦享车-创富 Sprint-1
 
 
@@ -33,4 +37,11 @@
 - [平台销售顾问管理](fs206-platform-sales-manage)
 - [渠道店铺管理](fs207-channel-shops-manage)
 - [方案计算器](fs208-installment-plan-calc)
+
+
+
+
+## 参考
+
+![1509685536844](images/1509685536844.png)
 
