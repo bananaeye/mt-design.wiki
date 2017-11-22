@@ -2,46 +2,38 @@
 typora-copy-images-to: images
 ---
 
-# 梦享车-创富 Sprint-1
+# 梦享车-筑梦 Sprint-2
 
 
 ## 周期
 
-- 开始时间：2017-11-03
+- 开始时间：2017-11-24
 
-- 结束时间：2017-11-18
+- 结束时间：2017-12-15
 
-- 周期跨度：12工作日
+- 周期跨度：17工作日
 
 
 
 
 ## 主要目标
 
-- 搭建B-C的微信小程序基础框架
-
-- 搭建B-C的服务后台基础框架
-
-- 完成角色申请、角色管理
-
-- 移植梦享方案计算器
+- 实现线索管理逻辑
+- 实现客户管理、跟进逻辑
+- 实现货源管理逻辑
+- 实现消息中心逻辑
+- 构建运营控制台框架
 
 
 ## Function Specification
 
 - [微信小程序基础框架](fs201-wechat-app-base)
-- [合作商后台基础框架](fs202-partner-console-base)
-- [用户引导页](fs203-user-onboarding)
-- [渠道成员管理](fs204-channel-member-manage)
-- [渠道商管理](fs205-channel-manage)
-- [平台销售顾问管理](fs206-platform-sales-manage)
-- [渠道店铺管理](fs207-channel-shops-manage)
-- [方案计算器](fs208-installment-plan-calc)
+- ​
 
 
 
 
 ## 参考
 
-![1509685536844](images/1509685536844.png)
+![1511337604857](images/1511337604857.png)
 
