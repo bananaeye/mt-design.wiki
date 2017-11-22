@@ -8,12 +8,8 @@ typora-copy-images-to: images
 ## 周期
 
 - 开始时间：2017-11-24
-
 - 结束时间：2017-12-15
-
 - 周期跨度：17工作日
-
-
 
 
 ## 主要目标
@@ -48,9 +44,6 @@ typora-copy-images-to: images
 19. [合作商查看成交记录(可暂缓)](https://github.com/hezhaoyun/mt-design/wiki/fs319-partener-check-records)
 20. [平台运营人员初审方案](https://github.com/hezhaoyun/mt-design/wiki/fs320-preliminary-examination-scheme)
 21. [运营控制台框架(用户管理、订单跟进、修改/忘记密码可暂缓)](https://github.com/hezhaoyun/mt-design/wiki/fs321-build-operation-console-base)
-
-
-
 
 ## 参考
 
