@@ -1,4 +1,4 @@
-`
+```
 create table apply_for_shop {
 	id,
 	uniacid,
@@ -130,4 +130,4 @@ create table redis_formid_persist {
 	openid,
 	formid_list
 };
-`
+```
