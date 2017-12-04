@@ -1,4 +1,4 @@
-```
+```sql
 create table apply_for_shop {
 	id,
 	uniacid,
