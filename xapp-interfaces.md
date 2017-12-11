@@ -1,0 +1,1650 @@
+# 筑梦-小程序 API
+
+
+
+[TOC]
+
+
+
+## 一、基础事务
+
+
+
+### 1. 登陆请求
+
+post-request: /bd/login
+
+```json
+{
+  wxxid:"",
+  unionid:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  staff_id:"",
+  name:"",
+  avatar:"",
+  services_for_shops:[
+    {
+      shop_id:"",
+      is_master:"",
+      is_sales:"",
+      is_store_keeper:""
+    },
+    ...
+  ]
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  redirect_to_apply:"",
+  message:""
+}
+```
+
+
+
+### 2. 店铺申请
+
+post-request: /db/apply_for_shop
+
+```json
+{
+  unionid:"",
+  shop_name:"",
+  master_name:"",
+  avatar:"",
+  shop_phone:"",
+  city:"",
+  address:"",
+  latitude:"",
+  longitude:"",
+  desc:"",
+  form_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 3. 店员申请
+
+post-request: /bd/apply_for_staff
+
+```json
+{
+  name:"",
+  avatar:"",
+  phone:"",
+  shop_phone:"",
+  is_sales:"",
+  is_store_keeper:"",
+  desc:"",
+  form_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 4. 店员列表
+
+get-request: /bd/staffs
+
+```json
+{
+  shop_id:"",
+  page_size:"",
+  page_index:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  count:"",
+  page_size:"",
+  page_index:"",
+  staffs:[
+    {
+      id:"",
+      name:"",
+      avatar:"",
+      phone:"",
+      is_master:"",
+      is_sales:"",
+      is_store_keeper:""
+    },
+    ...
+  ]
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 5. 店员申请列表
+
+get-request: /bd/staff_applies
+
+```json
+{
+  shop_id:"",
+  page_size:"",
+  page_index:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  count:"",
+  page_size:"",
+  page_index:"",
+  applies:[
+    {
+      apply_id:"",
+      name:"",
+      avatar:"",
+      phone:"",
+      is_sales:"",
+      is_store_keeper:"",
+      desc:"",
+      submit_time:""
+    },
+    ...
+  ]
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 6. 审核店员申请
+
+post-request: /bd/staff_apply_deal
+
+```json
+{
+  staff_id:"",
+  apply_id:"",
+  agree:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 7. 删除店员
+
+delete-request: /bd/staff
+
+```json
+{
+  staff_id:"",
+  target_staff_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 8. 获取店员信息
+
+get-request: /bd/staff
+
+```json
+{
+  staff_id:"",
+  shop_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  shop_id:"",
+  staff: {
+    id:"",
+    name:"",
+    avatar:"",
+    phone:"",
+    is_master:"",
+    is_sales:"",
+    is_store_keeper:"",
+    sales_achievement: {
+      relation_thread:"",
+      deal_count:"",
+      deal_rate:"",
+      in_store_times:"",
+      follow_up_times:"",
+      give_back_times:""
+    },
+    store_keeper_achievement: {
+      add_vehicle:"",
+      update_vehicle:""
+    }
+  }
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 9. 店员授权
+
+post-request: /bd/grant_for_staff
+
+```json
+{
+  staff_id:"",
+  target_staff_id:"",
+  is_sales:"",
+  is_store_keeper:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 10. 查询店员服务的店铺
+
+get-request: /bd/services_shops_of_staff
+
+```json
+{
+  staff_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  shops:[
+    {
+      id:"",
+      name:"",
+      phone:"",
+      master_avatar:"",
+      add_time:"",
+      during_apply:""
+    },
+    ...
+  ]
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 11. 退出店铺服务
+
+delete-request: /bd/services_shop_of_staff
+
+```json
+{
+  staff_id:"",
+  shop_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 12. 店铺的仓库列表
+
+get-request: /bd/stores
+
+```json
+{
+  shop_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  shop_id:"",
+  stores:[
+    {
+      id:"",
+      logo:"",
+      name:"",
+      city:"",
+      address:"",
+      latitude:"",
+      longitude:"",
+      desc:""
+    },
+    ...
+  ]
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 13. 添加与更新仓库
+
+post-request: /bd/upsert_store
+
+```json
+{
+  staff_id:"",
+  store:{
+    id:"", // just for update
+    shop_id:"",
+    name:"",
+    logo:"",
+    city:"",
+    address:"",
+    latitude:"",
+    longitude:"",
+    desc:""
+  }
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 14. 删除仓库
+
+delete-request: /bd/store
+
+```json
+{
+  staff_id:"",
+  store_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+## 二、线索管理
+
+
+
+### 1. 线索计数
+
+get-request: /bd/thread_amount
+
+```json
+{
+  shop_ids:[],
+  for_give_back:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  amount:""
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 2. 线索列表
+
+get-request: /bd/threads
+
+```json
+{
+  shop_ids:[],
+  page_size:"",
+  page_index:"",
+  for_give_back:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  count:"",
+  page_size:"",
+  page_index:"",
+  threads:[
+    {
+      id:"",
+      custom:{
+        unionid:"",
+        name:"",
+        avatar:"",
+        phone:""
+      },
+      intentional_vehicle:{
+        model_id:"",
+        full_name:""
+      },
+      sales_id:"",
+      is_give_back:"",
+      is_auto_give_back:"",
+      clue_source:"",
+      last_update:"",
+      last_message:"",
+      give_back_times:""
+    },
+    ...
+  ]
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 3. 抢线索
+
+post-request: /bd/snatching_thread
+
+```json
+{
+  sales_id:"",
+  thread_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  request_refresh:"",
+  message:""
+}
+```
+
+
+
+### 4. 线索详情
+
+get-request: /bd/thread
+
+```json
+{
+  sales_id:"",
+  thread_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  thread:{
+    id:"",
+    custom:{
+      unionid:"",
+      name:"",
+      avatar:"",
+      phone:""
+    },
+    intentional_vehicle:{
+      model_id:"",
+      full_name:""
+    },
+    sales_id:"",
+    clue_source:"",
+    follow_up_records:[
+      {
+        sales_id:"",
+        sales_name:"",
+        sales_avatar:"",
+        time:"",
+        method:"",
+        intention_level:"",
+        message:""
+      },
+      ...
+    ]
+  },
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 5. 手动返还线索
+
+put-request: /bd/give_back_manual
+
+```json
+{
+  shop_id:"",
+  sales_id:"",
+  thread_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 6. 关闭线索
+
+put-request: /bd/close_thread
+
+```json
+{
+  staff_id:"",
+  thread_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 7. 切换线索的销售顾问
+
+put-request: /bd/close_thread
+
+```json
+{
+  staff_id:"",
+  thread_id:"",
+  origin_sales_id:"",
+  target_sales_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+## 三、客户管理
+
+
+
+### 1.  跟进的客户列表
+
+get-request: /bd/living_customs
+
+```json
+{
+  sales_id:"",
+  custom_name_like:"",
+  intentional_level:"",
+  page_size:"",
+  page_index:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  count:"",
+  page_size:"",
+  page_index:"",
+  threads:[
+    {
+      id:"",
+      name:"",
+      avatar:"",
+      phone:"",
+      intentional_vehicle:"",
+      sales_id:"",
+      last_update:"",
+      last_message:""
+    },
+    ...
+  ]
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 2.  客户详情
+
+get-request: /bd/custom
+
+```json
+{
+  sales_id:"",
+  thread_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  id:"",
+  custom_unionid:"",
+  name:"",
+  avatar:"",
+  phone:"",
+  intentional_vehicle:{
+    model_id:"",
+    full_name:""
+  },
+  schema_id:"",
+  is_schema_computed:"",
+  is_realname_audited:"",
+  status:"",
+  audit_notoice:{
+    result:"",
+    reason:"",
+    message:"",
+    show_tips:""
+  },
+  follow_up_records:[
+    {
+      sales_id:"",
+      sales_name:"",
+      sales_avatar:"",
+      time:"",
+      method:"",
+      intention_level:"",
+      message:""
+    },
+    ...
+  ]
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 3. 客户方案列表
+
+get-request: /bd/thread_schemas
+
+```json
+{
+  thread_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  thread_id:"",
+  schemas:[
+    {
+      id:"",
+      is_current:"",
+      model_id:"",
+      model_name:"",
+      vehicle_full_name:"",
+      guidance_price:"",
+      total_price:"",
+      first_payment:"",
+      month_supply_1st_year:"",
+      retainage:"",
+      month_supply_retainage_24m:"",
+      month_supply_retainage_36m:"",
+      update_time:""
+    },
+    ...
+  ]
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 4. 添加或更新方案
+
+post-request: /bd/upsert-schema
+
+```json
+{
+  sales_id:"",
+  thread_id:"",
+  schema:{
+    id:"", // just set it when update
+    is_current:"",
+    model_id:"",
+    model_name:"",
+    vehicle_full_name:"",
+    guidance_price:"",
+    totla_price:"",
+    first_payment:"",
+    month_supply_1st_year:"",
+    retainage:"",
+    month_supply_retainage_24m:"",
+    month_supply_retainage_36m:"",
+    update_time:""
+  }
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  thread_id:"",
+  schemas:[
+    {
+      id:"",
+      is_current:"",
+      model_id:"",
+      model_name:"",
+      vehicle_full_name:"",
+      guidance_price:"",
+      first_payment:"",
+      month_supply_1st_year:"",
+      retainage:"",
+      month_supply_retainage_24m:"",
+      month_supply_retainage_36m:"",
+      update_time:""
+    },
+    ...
+  ]
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 5. 切换方案
+
+put-request: /bd/switch_schema
+
+```json
+{
+  staff_id:"",
+  thread_id:"",
+  schema_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 6. 删除方案
+
+delete-request: /bd/schema
+
+```json
+{
+  staff_id:"",
+  thread_id:"",
+  schema_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 7. 实名认证
+
+post-request: /bd/real_name_audit
+
+```json
+{
+  sales_id:"",
+  custom_unionid:"",
+  audit_info:{
+    realname:"",
+    id_card_no:"",
+    bank_no:"",
+    bank_bind_phone:"",
+    id_card_photo:"",
+    bank_card_photo:"",
+    driver_license_photo:""
+  }
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 8. 添加跟进
+
+put-request: /bd/follow_up_record
+
+```json
+{
+  sale_id:"",
+  thread_id:"",
+  follow_up_record:{
+    method:"",
+    intention_level:"",
+    message:""
+  }
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 9. 删除自己的跟进记录
+
+delete-request: /bd/follow_up_record
+
+```json
+{
+  sales_id:"",
+  thread_id:"",
+  follow_up_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 10. 提交审核
+
+post-request: /bd/schema_audit
+
+```json
+{
+  sales_id:"",
+  thread_id:"",
+  credit_info_id:"",
+  schema_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 11. 下单
+
+post-request: /bd/generate_order
+
+```json
+{
+  sales_id:"",
+  thread_id:"",
+  schema_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 12. 确认收到服务费
+
+put-request: /bd/services_fee_received
+
+```json
+{
+  sales_id:"",
+  thread_id:"",
+  schema_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 13. 历史客户列表
+
+get-request: /bd/history_customs
+
+```json
+{
+  sales_id:"",
+  custom_name_like:"",
+  date_range:"",
+  page_size:"",
+  page_index:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  count:"",
+  page_size:"",
+  page_index:"",
+  threads:[
+    {
+      id:"",
+      name:"",
+      avatar:"",
+      phone:"",
+      intentional_vehicle:"",
+      sales_id:"",
+      last_update:"",
+      last_message:""
+    },
+    ...
+  ]
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+## 四、货源管理
+
+
+
+### 1. 货源首页的banner
+
+get-request: /bd/supply_banners
+
+```json
+{
+  sales_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  banners:[
+    {
+      id:"",
+      link:"",
+      image:"",
+      title:""
+    },
+    ...
+  ]
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 2. 货源列表
+
+get-request: /bd/supplies
+
+```json
+{
+  city:"",
+  shop_id:"",
+  store_id:"",
+  vehicle_name_like:"",
+  page_size:"",
+  page_index:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  count:"",
+  page_size:"",
+  page_index:"",
+  supplies:[
+    {
+      id:"",
+      is_mine:"",
+      model_id:"",
+      full_name:"",
+      image:"",
+      city:"",
+      outer_color:"",
+      inner_color:"",
+      trade_price:""
+    },
+    ...
+  ]
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 3. 货源详情
+
+get-request: /bd/supply
+
+```json
+{
+  sales_id:"",
+  supply_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  supply_id:"",
+  vehicle:{
+    model_id:"",
+    full_name:"",
+    image:"",
+    guidance_price:"",
+    market_price:""
+  },
+  supplier:{
+    city:"",
+    store:"",
+    name:"",
+    phone:""
+  },
+  inventory:{
+    outer_color:"",
+    inner_color:"",
+    amount:"",
+    trade_price:"",
+    invoice_type:"",
+    invoice_price:"",
+    formalities_delay_days:""
+  },
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 4. 运费查询
+
+get-request: /bd/transportation_cost
+
+```json
+{
+  from_city:"",
+  to_city:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  fee_of_car:""
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 5. 添加或更新货源
+
+post-request: /bd/upsert_supply
+
+```json
+{
+  staff_id:"",
+  supply_id:"", // just for update
+  vehicle:{
+    model_id:"",
+    full_name:"",
+    image:"",
+    guidance_price:"",
+    market_price:""
+  },
+  supplier:{
+    city:"",
+    store:"",
+    name:"",
+    phone:""
+  },
+  inventory:{
+    outer_color:"",
+    inner_color:"",
+    amount:"",
+    trade_price:"",
+    invoice_type:"",
+    invoice_price:"",
+    formalities_delay_days:""
+  }
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 6. 批量上下架货源
+
+post-request: /bd/supplies_shelves
+
+```json
+{
+  staff_id:"",
+  shop_id:"",
+  supply_ids:[],
+  is_shelf_off:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 7. 批量删除货源
+
+delete-request: /bd/my_supplies
+
+```json
+{
+  staff_id:"",
+  shop_id:"",
+  supply_ids:[]
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
