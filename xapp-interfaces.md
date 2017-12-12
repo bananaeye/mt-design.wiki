@@ -17,7 +17,7 @@ post-request: /bd/login
 ```json
 {
   wxxid:"",
-  unionid:""
+  login_code:""
 }
 ```
 
@@ -26,6 +26,7 @@ response: success
 ```json
 {
   result:"ok",
+  token:"",
   staff_id:"",
   name:"",
   avatar:"",
@@ -59,7 +60,7 @@ post-request: /db/apply_for_shop
 
 ```json
 {
-  unionid:"",
+  token:"",
   shop_name:"",
   master_name:"",
   avatar:"",
@@ -98,6 +99,7 @@ post-request: /bd/apply_for_staff
 
 ```json
 {
+  token:"",
   name:"",
   avatar:"",
   phone:"",
@@ -134,6 +136,7 @@ get-request: /bd/staffs
 
 ```json
 {
+  token:"",
   shop_id:"",
   page_size:"",
   page_index:""
@@ -180,6 +183,7 @@ get-request: /bd/staff_applies
 
 ```json
 {
+  token:"",
   shop_id:"",
   page_size:"",
   page_index:""
@@ -227,6 +231,7 @@ post-request: /bd/staff_apply_deal
 
 ```json
 {
+  token:"",
   staff_id:"",
   apply_id:"",
   agree:""
@@ -258,6 +263,7 @@ delete-request: /bd/staff
 
 ```json
 {
+  token:"",
   staff_id:"",
   target_staff_id:""
 }
@@ -288,6 +294,7 @@ get-request: /bd/staff
 
 ```json
 {
+  token:"",
   staff_id:"",
   shop_id:""
 }
@@ -340,6 +347,7 @@ post-request: /bd/grant_for_staff
 
 ```json
 {
+  token:"",
   staff_id:"",
   target_staff_id:"",
   is_sales:"",
@@ -372,6 +380,7 @@ get-request: /bd/services_shops_of_staff
 
 ```json
 {
+  token:"",
   staff_id:""
 }
 ```
@@ -412,6 +421,7 @@ delete-request: /bd/services_shop_of_staff
 
 ```json
 {
+  token:"",
   staff_id:"",
   shop_id:""
 }
@@ -442,6 +452,7 @@ get-request: /bd/stores
 
 ```json
 {
+  token:"",
   shop_id:""
 }
 ```
@@ -485,6 +496,7 @@ post-request: /bd/upsert_store
 
 ```json
 {
+  token:"",
   staff_id:"",
   store:{
     id:"", // just for update
@@ -525,6 +537,7 @@ delete-request: /bd/store
 
 ```json
 {
+  token:"",
   staff_id:"",
   store_id:""
 }
@@ -559,6 +572,7 @@ get-request: /bd/thread_amount
 
 ```json
 {
+  token:"",
   shop_ids:[],
   for_give_back:""
 }
@@ -590,6 +604,7 @@ get-request: /bd/threads
 
 ```json
 {
+  token:"",
   shop_ids:[],
   page_size:"",
   page_index:"",
@@ -648,6 +663,7 @@ post-request: /bd/snatching_thread
 
 ```json
 {
+  token:"",
   sales_id:"",
   thread_id:""
 }
@@ -679,6 +695,7 @@ get-request: /bd/thread
 
 ```json
 {
+  token:"",
   sales_id:"",
   thread_id:""
 }
@@ -736,6 +753,7 @@ put-request: /bd/give_back_manual
 
 ```json
 {
+  token:"",
   shop_id:"",
   sales_id:"",
   thread_id:""
@@ -767,6 +785,7 @@ put-request: /bd/close_thread
 
 ```json
 {
+  token:"",
   staff_id:"",
   thread_id:""
 }
@@ -797,6 +816,7 @@ put-request: /bd/close_thread
 
 ```json
 {
+  token:"",
   staff_id:"",
   thread_id:"",
   origin_sales_id:"",
@@ -833,6 +853,7 @@ get-request: /bd/living_customs
 
 ```json
 {
+  token:"",
   sales_id:"",
   custom_name_like:"",
   intentional_level:"",
@@ -882,6 +903,7 @@ get-request: /bd/custom
 
 ```json
 {
+  token:"",
   sales_id:"",
   thread_id:""
 }
@@ -943,6 +965,7 @@ get-request: /bd/thread_schemas
 
 ```json
 {
+  token:"",
   thread_id:""
 }
 ```
@@ -991,6 +1014,7 @@ post-request: /bd/upsert-schema
 
 ```json
 {
+  token:"",
   sales_id:"",
   thread_id:"",
   schema:{
@@ -1054,6 +1078,7 @@ put-request: /bd/switch_schema
 
 ```json
 {
+  token:"",
   staff_id:"",
   thread_id:"",
   schema_id:""
@@ -1085,6 +1110,7 @@ delete-request: /bd/schema
 
 ```json
 {
+  token:"",
   staff_id:"",
   thread_id:"",
   schema_id:""
@@ -1116,6 +1142,7 @@ post-request: /bd/real_name_audit
 
 ```json
 {
+  token:"",
   sales_id:"",
   custom_unionid:"",
   audit_info:{
@@ -1155,6 +1182,7 @@ put-request: /bd/follow_up_record
 
 ```json
 {
+  token:"",
   sale_id:"",
   thread_id:"",
   follow_up_record:{
@@ -1190,6 +1218,7 @@ delete-request: /bd/follow_up_record
 
 ```json
 {
+  token:"",
   sales_id:"",
   thread_id:"",
   follow_up_id:""
@@ -1221,6 +1250,7 @@ post-request: /bd/schema_audit
 
 ```json
 {
+  token:"",
   sales_id:"",
   thread_id:"",
   credit_info_id:"",
@@ -1253,6 +1283,7 @@ post-request: /bd/generate_order
 
 ```json
 {
+  token:"",
   sales_id:"",
   thread_id:"",
   schema_id:""
@@ -1284,6 +1315,7 @@ put-request: /bd/services_fee_received
 
 ```json
 {
+  token:"",
   sales_id:"",
   thread_id:"",
   schema_id:""
@@ -1315,6 +1347,7 @@ get-request: /bd/history_customs
 
 ```json
 {
+  token:"",
   sales_id:"",
   custom_name_like:"",
   date_range:"",
@@ -1368,6 +1401,7 @@ get-request: /bd/supply_banners
 
 ```json
 {
+  token:"",
   sales_id:""
 }
 ```
@@ -1406,6 +1440,7 @@ get-request: /bd/supplies
 
 ```json
 {
+  token:"",
   city:"",
   shop_id:"",
   store_id:"",
@@ -1457,6 +1492,7 @@ get-request: /bd/supply
 
 ```json
 {
+  token:"",
   sales_id:"",
   supply_id:""
 }
@@ -1510,6 +1546,7 @@ get-request: /bd/transportation_cost
 
 ```json
 {
+  token:"",
   from_city:"",
   to_city:""
 }
@@ -1541,6 +1578,7 @@ post-request: /bd/upsert_supply
 
 ```json
 {
+  token:"",
   staff_id:"",
   supply_id:"", // just for update
   vehicle:{
@@ -1593,6 +1631,7 @@ post-request: /bd/supplies_shelves
 
 ```json
 {
+  token:"",
   staff_id:"",
   shop_id:"",
   supply_ids:[],
@@ -1625,6 +1664,7 @@ delete-request: /bd/my_supplies
 
 ```json
 {
+  token:"",
   staff_id:"",
   shop_id:"",
   supply_ids:[]
