@@ -225,7 +225,7 @@ response: error
 
 ### 6. 审核店员申请
 
-post-request: /bd/staff_apply_deal
+post-request: /bd/process_staff_apply
 
 ```json
 {
