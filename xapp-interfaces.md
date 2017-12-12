@@ -17,7 +17,7 @@ post-request: /bd/login
 ```json
 {
   wxxid:"",
-  login_code:""
+  jscode:""
 }
 ```
 
@@ -69,7 +69,7 @@ post-request: /db/apply_for_shop
   address:"",
   latitude:"",
   longitude:"",
-  desc:"",
+  introduction:"",
   form_id:""
 }
 ```
@@ -106,7 +106,7 @@ post-request: /bd/apply_for_staff
   shop_phone:"",
   is_sales:"",
   is_store_keeper:"",
-  desc:"",
+  introduction:"",
   form_id:""
 }
 ```
@@ -148,7 +148,6 @@ response: success
 ```json
 {
   result:"ok",
-  count:"",
   page_size:"",
   page_index:"",
   staffs:[
@@ -195,7 +194,6 @@ response: success
 ```json
 {
   result:"ok",
-  count:"",
   page_size:"",
   page_index:"",
   applies:[
@@ -206,7 +204,7 @@ response: success
       phone:"",
       is_sales:"",
       is_store_keeper:"",
-      desc:"",
+      introduction:"",
       submit_time:""
     },
     ...
@@ -617,7 +615,6 @@ response: success
 ```json
 {
   result:"ok",
-  count:"",
   page_size:"",
   page_index:"",
   threads:[
@@ -867,7 +864,6 @@ response: success
 ```json
 {
   result:"ok",
-  count:"",
   page_size:"",
   page_index:"",
   threads:[
@@ -1361,7 +1357,6 @@ response: success
 ```json
 {
   result:"ok",
-  count:"",
   page_size:"",
   page_index:"",
   threads:[
@@ -1455,7 +1450,6 @@ response: success
 ```json
 {
   result:"ok",
-  count:"",
   page_size:"",
   page_index:"",
   supplies:[
