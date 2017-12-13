@@ -263,6 +263,7 @@ delete-request: /bd/staff
 {
   token:"",
   staff_id:"",
+  shop_id:"",
   target_staff_id:""
 }
 ```
@@ -347,6 +348,7 @@ post-request: /bd/grant_for_staff
 {
   token:"",
   staff_id:"",
+  shop_id:"",
   target_staff_id:"",
   is_sales:"",
   is_store_keeper:""
@@ -393,7 +395,7 @@ response: success
       id:"",
       name:"",
       phone:"",
-      master_avatar:"",
+      logo:"",
       add_time:"",
       during_apply:""
     },
