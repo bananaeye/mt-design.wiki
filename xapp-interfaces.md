@@ -12,7 +12,7 @@
 
 ### 1. 登陆请求
 
-post-request: /bd/login
+post-request: /api/v1/login
 
 ```json
 {
@@ -56,11 +56,12 @@ response: error
 
 ### 2. 店铺申请
 
-post-request: /db/apply_for_shop
+put-request: /api/v1/shop/apply
 
 ```json
 {
   token:"",
+  wxxid:"",
   shop_name:"",
   master_name:"",
   avatar:"",
@@ -472,7 +473,7 @@ response: success
       address:"",
       latitude:"",
       longitude:"",
-      desc:""
+      introduction:""
     },
     ...
   ]
@@ -497,6 +498,7 @@ post-request: /bd/upsert_store
 ```json
 {
   token:"",
+  wxxid:"",
   staff_id:"",
   store:{
     id:"", // just for update
@@ -507,7 +509,7 @@ post-request: /bd/upsert_store
     address:"",
     latitude:"",
     longitude:"",
-    desc:""
+    introduction:""
   }
 }
 ```
