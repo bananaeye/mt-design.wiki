@@ -96,11 +96,12 @@ response: error
 
 ### 3. 店员申请
 
-post-request: /bd/apply_for_staff
+post-request: /api/v1/staff/apply
 
 ```json
 {
   token:"",
+  wxxid:"",
   name:"",
   avatar:"",
   phone:"",
@@ -133,7 +134,7 @@ response: error
 
 ### 4. 店员列表
 
-get-request: /bd/staffs
+get-request: /api/v1/staffs
 
 ```json
 {
@@ -179,7 +180,7 @@ response: error
 
 ### 5. 店员申请列表
 
-get-request: /bd/staff_applies
+get-request: /api/v1/staff/applies
 
 ```json
 {
