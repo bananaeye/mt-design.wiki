@@ -380,7 +380,7 @@ response: error
 
 ### 10. 查询店员服务的店铺
 
-get-request: /bd/services_shops_of_staff
+get-request: /api/v1/staff/services_shops
 
 ```json
 {
@@ -421,7 +421,7 @@ response: error
 
 ### 11. 退出店铺服务
 
-delete-request: /bd/services_shop_of_staff
+delete-request: /api/v1/staff/exit_services
 
 ```json
 {
