@@ -2,7 +2,7 @@
 typora-copy-images-to: images
 ---
 
-# FS402-查看渠道成员业绩
+# FS402-查看店铺和店员业绩
 
 
 
