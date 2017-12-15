@@ -97,7 +97,7 @@ response: error
 
 ### 3. 店员申请
 
-post-request: /api/v1/staff/apply
+put-request: /api/v1/staff/apply
 
 ```json
 {
@@ -536,7 +536,7 @@ response: error
 
 ### 14. 删除仓库
 
-delete-request: /bd/store
+delete-request: /api/v1/store/delete
 
 ```json
 {
