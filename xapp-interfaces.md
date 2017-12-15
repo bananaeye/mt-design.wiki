@@ -48,6 +48,7 @@ response: error
 {
   result:"fail",
   redirect_to_apply:"",
+  token:"",
   message:""
 }
 ```
@@ -60,6 +61,7 @@ put-request: /api/v1/shop/apply
 
 ```json
 {
+  token:"",
   wxxid:"",
   shop_name:"",
   master_name:"",
@@ -99,6 +101,7 @@ post-request: /api/v1/staff/apply
 
 ```json
 {
+  token:"",
   wxxid:"",
   name:"",
   avatar:"",
