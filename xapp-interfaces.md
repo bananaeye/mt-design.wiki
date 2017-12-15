@@ -60,7 +60,6 @@ put-request: /api/v1/shop/apply
 
 ```json
 {
-  token:"",
   wxxid:"",
   shop_name:"",
   master_name:"",
@@ -100,7 +99,6 @@ post-request: /api/v1/staff/apply
 
 ```json
 {
-  token:"",
   wxxid:"",
   name:"",
   avatar:"",
@@ -227,11 +225,12 @@ response: error
 
 ### 6. 审核店员申请
 
-post-request: /bd/process_staff_apply
+post-request: /api/v1/staff/apply/process
 
 ```json
 {
   token:"",
+  wxxid:"",
   staff_id:"",
   apply_id:"",
   agree:""
@@ -259,7 +258,7 @@ response: error
 
 ### 7. 删除店员
 
-delete-request: /bd/staff
+delete-request: /api/v1/staffs/delete
 
 ```json
 {
