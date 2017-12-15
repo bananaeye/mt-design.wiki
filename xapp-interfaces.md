@@ -261,7 +261,7 @@ response: error
 
 ### 7. 删除店员
 
-delete-request: /api/v1/staffs/delete
+delete-request: /api/v1/staff/delete
 
 ```json
 {
@@ -293,7 +293,7 @@ response: error
 
 ### 8. 获取店员信息
 
-get-request: /bd/staff
+get-request: /api/v1/staff
 
 ```json
 {
@@ -346,7 +346,7 @@ response: error
 
 ### 9. 店员授权
 
-post-request: /bd/grant_for_staff
+post-request: /api/v1/staff/grant
 
 ```json
 {
