@@ -421,7 +421,7 @@ response: error
 
 ### 11. 退出店铺服务
 
-delete-request: /api/v1/staff/exit_services
+delete-request: /api/v1/staff/stop_services
 
 ```json
 {
@@ -452,7 +452,7 @@ response: error
 
 ### 12. 店铺的仓库列表
 
-get-request: /bd/stores
+get-request: /api/v1/stores
 
 ```json
 {
@@ -496,24 +496,22 @@ response: error
 
 ### 13. 添加与更新仓库
 
-post-request: /bd/upsert_store
+post-request: /api/v1/store/upsert
 
 ```json
 {
   token:"",
   wxxid:"",
+  shop_id:"",
   staff_id:"",
-  store:{
-    id:"", // just for update
-    shop_id:"",
-    name:"",
-    logo:"",
-    city:"",
-    address:"",
-    latitude:"",
-    longitude:"",
-    introduction:""
-  }
+  store_id:"", // just for update
+  name:"",
+  logo:"",
+  city:"",
+  address:"",
+  latitude:"",
+  longitude:"",
+  introduction:""
 }
 ```
 
