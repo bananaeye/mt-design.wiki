@@ -23,7 +23,16 @@ typora-copy-images-to: images
 
 ## Function Specification
 
-1. ​
+1. [查找全网货源](https://github.com/hezhaoyun/mt-design/wiki/fs401-find-goods)
+2. [查看店员业绩](https://github.com/hezhaoyun/mt-design/wiki/fs402-view-member-perfomance)
+3. [消息中心](https://github.com/hezhaoyun/mt-design/wiki/fs403-create-message-center)
+4. [合作商货源管理](https://github.com/hezhaoyun/mt-design/wiki/fs404-partener-manage-supply)
+5. [店长管理客户](https://github.com/hezhaoyun/mt-design/wiki/fs405-clients-manage-by-channel)
+6. [手动添加客户](https://github.com/hezhaoyun/mt-design/wiki/fs406-add-custom-manual)
+7. [自动返还线索](https://github.com/hezhaoyun/mt-design/wiki/fs407-return-clue-pool-auto)
+8. [合作商管理客户](https://github.com/hezhaoyun/mt-design/wiki/fs408-partern-manage-customs)
+9. [合作商线索池管理](https://github.com/hezhaoyun/mt-design/wiki/fs409-partener-manage-clue-pool)
+10. [合作商查看成交记录](https://github.com/hezhaoyun/mt-design/wiki/fs410-partener-check-records)
 
 
 
