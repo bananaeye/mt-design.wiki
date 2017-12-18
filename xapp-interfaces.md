@@ -963,7 +963,7 @@ response: error
 
 ### 3. 客户方案列表
 
-get-request: /api/v1/custom/schemas
+get-request: /api/v1/schemas
 
 ```json
 {
@@ -1017,6 +1017,7 @@ post-request: /api/v1/schema/upsert
 ```json
 {
   token:"",
+  wxxid:"",
   sales_id:"",
   thread_id:"",
   schema_id:"", // just set it when update
@@ -1024,6 +1025,8 @@ post-request: /api/v1/schema/upsert
   model_id:"",
   vehicle_full_name:"",
   vehicle_guid_price:"",
+  vechicle_market_price:"",
+  vechicle_pic:"",
   total_price:"",
   first_payment:"",
   month_supply_1st_year:"",
@@ -1055,7 +1058,7 @@ response: error
 
 ### 5. 切换方案
 
-put-request: /bd/switch_schema
+put-request: /api/v1/schema/switch
 
 ```json
 {
