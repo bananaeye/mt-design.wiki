@@ -318,16 +318,16 @@ response: success
     is_sales:"",
     is_store_keeper:"",
     sales_achievement: {
-      relation_thread:"",
-      deal_count:"",
-      deal_rate:"",
-      in_store_times:"",
-      follow_up_times:"",
-      give_back_times:""
+      relation_thread:"",  	 // 跟进线索数
+      deal_count:"",		// 成交数
+      deal_rate:"",			// 成交率
+      in_store_times:"",     // 到店人次
+      follow_up_times:"",    // 跟进次数
+      give_back_times:""     // 返还次数
     },
     store_keeper_achievement: {
-      add_vehicle:"",
-      update_vehicle:""
+      add_vehicle:"",        // 上货源数
+      update_vehicle:""      // 更新货源数
     }
   }
 }
@@ -571,12 +571,12 @@ response: error
 
 ### 1. 线索计数
 
-get-request: /bd/thread_amount
+get-request: /api/v1/threads/amount
 
 ```json
 {
   token:"",
-  shop_ids:[],
+  shop_ids:"", // split by (,)
   for_give_back:""
 }
 ```
@@ -603,12 +603,12 @@ response: error
 
 ### 2. 线索列表
 
-get-request: /bd/threads
+get-request: /api/v1/threads
 
 ```json
 {
   token:"",
-  shop_ids:[],
+  shop_ids:"", // split by (,)
   page_size:"",
   page_index:"",
   for_give_back:""
@@ -661,11 +661,12 @@ response: error
 
 ### 3. 抢线索
 
-post-request: /bd/snatching_thread
+post-request: /api/v1/thread/snatching
 
 ```json
 {
   token:"",
+  wxxid:"",
   sales_id:"",
   thread_id:""
 }
@@ -851,14 +852,14 @@ response: error
 
 ### 1.  跟进的客户列表
 
-get-request: /bd/living_customs
+get-request: /api/v1/customs/following
 
 ```json
 {
   token:"",
   sales_id:"",
   custom_name_like:"",
-  intentional_level:"",
+  intentional_level:"", // ENUM('none', 'low', 'middle', 'high')
   page_size:"",
   page_index:""
 }
