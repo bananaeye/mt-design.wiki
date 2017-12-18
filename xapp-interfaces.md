@@ -928,6 +928,7 @@ response: success
   schema_id:"",
   is_schema_computed:"",
   is_realname_audited:"",
+  is_auditing:"",
   status:"",
   audit_notice:{
     result:"",
@@ -1090,7 +1091,7 @@ response: error
 
 ### 6. 删除方案
 
-delete-request: /bd/schema
+delete-request: /api/v1/schema/delete
 
 ```json
 {
@@ -1230,7 +1231,7 @@ response: error
 
 ### 10. 提交审核
 
-post-request: /bd/schema_audit
+post-request: /api/v1/schema_audit
 
 ```json
 {
