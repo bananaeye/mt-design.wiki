@@ -1401,7 +1401,7 @@ get-request: /bd/supply_banners
 
 ```json
 {
-  token:"",
+  token:"", //的 斯蒂芬金
   sales_id:""
 }
 ```
@@ -1441,9 +1441,9 @@ get-request: /bd/supplies
 ```json
 {
   token:"",
-  city:"",
   shop_id:"",
   store_id:"",
+  city:"",
   vehicle_name_like:"",
   page_size:"",
   page_index:""
@@ -1573,35 +1573,27 @@ response: error
 
 ### 5. 添加或更新货源
 
-post-request: /bd/upsert_supply
+post-request: api/v1.supplies/add_edit
 
 ```json
 {
-  token:"",
-  staff_id:"",
-  supply_id:"", // just for update
-  vehicle:{
-    model_id:"",
-    full_name:"",
-    image:"",
-    guidance_price:"",
-    market_price:""
-  },
-  supplier:{
-    city:"",
-    store:"",
-    name:"",
-    phone:""
-  },
-  inventory:{
-    outer_color:"",
-    inner_color:"",
-    amount:"",
-    trade_price:"",
-    invoice_type:"",
-    invoice_price:"",
-    formalities_delay_days:""
-  }
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"supply_id":"1", //货源id 跟新时发送 默认为空(添加)
+	"wxxid":"11",
+	"model_id":"1128962",
+	"shop_id":"9",
+	"staff_id":"19",
+	"store_id":"6",
+	"vehicle_full_name":"2017款 奥迪A3 Sportback 35 TFSI 进取型",
+	"vehicle_guide_price":"350000",
+	"vehicle_general_price":"340000",
+	"city":"成都",
+	"outer_color":"红色",
+	"inner_color":"卡其",
+	"price":"350000",
+	"invoice_type":"ZZP",  //发票类型 ZZP:增值税发票  LHP:落户发票
+	"invoice_price":"3600",
+	"formalities_delay_days":"6"
 }
 ```
 
