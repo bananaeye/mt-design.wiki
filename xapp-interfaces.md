@@ -927,7 +927,6 @@ response: success
   schema_id:"",
   is_schema_computed:"",
   is_realname_audited:"",
-  is_auditing:"",
   status:"",
   audit_notoice:{
     result:"",
@@ -1108,7 +1107,7 @@ response: error
 
 ### 6. 删除方案
 
-delete-request: /api/v1/schema/delete
+delete-request: /bd/schema
 
 ```json
 {
@@ -1248,7 +1247,7 @@ response: error
 
 ### 10. 提交审核
 
-post-request: /api/v1/schema_audit
+post-request: /bd/schema_audit
 
 ```json
 {
@@ -1488,13 +1487,12 @@ response: error
 
 ### 3. 货源详情
 
-get-request: /bd/supply
+get-request: api/v1.supplies/get_info
 
 ```json
 {
-  token:"",
-  sales_id:"",
-  supply_id:""
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"supply_id":"1"
 }
 ```
 
@@ -1502,30 +1500,18 @@ response: success
 
 ```json
 {
-  result:"ok",
-  supply_id:"",
-  vehicle:{
-    model_id:"",
-    full_name:"",
-    image:"",
-    guidance_price:"",
-    market_price:""
-  },
-  supplier:{
-    city:"",
-    store:"",
-    name:"",
-    phone:""
-  },
-  inventory:{
-    outer_color:"",
-    inner_color:"",
-    amount:"",
-    trade_price:"",
-    invoice_type:"",
-    invoice_price:"",
-    formalities_delay_days:""
-  },
+    "result": "ok",
+    "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
+    "vehicle_guide_price": "350000.00",
+    "vehicle_general_price": "340000.00",
+    "city": "成都",
+    "outer_color": "红色",
+    "inner_color": "卡其",
+    "price": "350000",
+    "invoice_type": "ZZP",
+    "invoice_price": "3600",
+    "formalities_delay_days": 6,
+    "create_time": "2017-12-18 14:28:37"
 }
 ```
 
@@ -1619,15 +1605,13 @@ response: error
 
 ### 6. 批量上下架货源
 
-post-request: /bd/supplies_shelves
+post-request: api/v1.supplies/edit_shelves_type
 
 ```json
 {
-  token:"",
-  staff_id:"",
-  shop_id:"",
-  supply_ids:[],
-  is_shelf_off:""
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"supply_ids":["1","2"],
+	"is_shelf_off":"1"
 }
 ```
 
@@ -1652,14 +1636,12 @@ response: error
 
 ### 7. 批量删除货源
 
-delete-request: /bd/my_supplies
+delete-request: api/v1.supplies/del
 
 ```json
 {
-  token:"",
-  staff_id:"",
-  shop_id:"",
-  supply_ids:[]
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"supply_ids":["1","2"]
 }
 ```
 
