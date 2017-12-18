@@ -611,7 +611,7 @@ get-request: /bd/threads
   shop_ids:[],
   page_size:"",
   page_index:"",
-  for_give_back:"" //0新   1返还
+  for_give_back:""
 }
 ```
 
