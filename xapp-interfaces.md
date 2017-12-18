@@ -1528,13 +1528,13 @@ response: error
 
 ### 4. 运费查询
 
-get-request: /bd/transportation_cost
+get-request: api/v1.supplies/get_transportation_costs
 
 ```json
 {
-  token:"",
-  from_city:"",
-  to_city:""
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"from_city":"成都",
+	"to_city":"北京"
 }
 ```
 
@@ -1542,8 +1542,8 @@ response: success
 
 ```json
 {
-  result:"ok",
-  fee_of_car:""
+    "result": "ok",
+    "base_fee": "800"
 }
 ```
 
