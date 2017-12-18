@@ -901,7 +901,7 @@ response: error
 
 ### 2.  客户详情
 
-get-request: /bd/custom
+get-request: /api/v1/custom
 
 ```json
 {
@@ -929,7 +929,7 @@ response: success
   is_schema_computed:"",
   is_realname_audited:"",
   status:"",
-  audit_notoice:{
+  audit_notice:{
     result:"",
     reason:"",
     message:"",
@@ -938,9 +938,9 @@ response: success
   follow_up_records:[
     {
       sales_id:"",
-      sales_name:"",
-      sales_avatar:"",
-      time:"",
+      name:"",
+      avatar:"",
+      create_time:"",
       method:"",
       intention_level:"",
       message:""
@@ -963,7 +963,7 @@ response: error
 
 ### 3. 客户方案列表
 
-get-request: /bd/thread_schemas
+get-request: /api/v1/custom/schemas
 
 ```json
 {
@@ -983,9 +983,9 @@ response: success
       id:"",
       is_current:"",
       model_id:"",
-      model_name:"",
       vehicle_full_name:"",
-      guidance_price:"",
+      vehicle_guid_price:"",
+      vehicle_market_price:"",
       total_price:"",
       first_payment:"",
       month_supply_1st_year:"",
@@ -1012,28 +1012,25 @@ response: error
 
 ### 4. 添加或更新方案
 
-post-request: /bd/upsert-schema
+post-request: /api/v1/schema/upsert
 
 ```json
 {
   token:"",
   sales_id:"",
   thread_id:"",
-  schema:{
-    id:"", // just set it when update
-    is_current:"",
-    model_id:"",
-    model_name:"",
-    vehicle_full_name:"",
-    guidance_price:"",
-    totla_price:"",
-    first_payment:"",
-    month_supply_1st_year:"",
-    retainage:"",
-    month_supply_retainage_24m:"",
-    month_supply_retainage_36m:"",
-    update_time:""
-  }
+  schema_id:"", // just set it when update
+  is_current:"",
+  model_id:"",
+  vehicle_full_name:"",
+  vehicle_guid_price:"",
+  total_price:"",
+  first_payment:"",
+  month_supply_1st_year:"",
+  retainage:"",
+  month_supply_retainage_24m:"",
+  month_supply_retainage_36m:"",
+  update_time:""
 }
 ```
 
@@ -1041,25 +1038,7 @@ response: success
 
 ```json
 {
-  result:"ok",
-  thread_id:"",
-  schemas:[
-    {
-      id:"",
-      is_current:"",
-      model_id:"",
-      model_name:"",
-      vehicle_full_name:"",
-      guidance_price:"",
-      first_payment:"",
-      month_supply_1st_year:"",
-      retainage:"",
-      month_supply_retainage_24m:"",
-      month_supply_retainage_36m:"",
-      update_time:""
-    },
-    ...
-  ]
+  result:"ok"
 }
 ```
 
