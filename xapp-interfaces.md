@@ -1689,3 +1689,39 @@ response: error
 }
 ```
 
+
+
+## 五、后台管理接口
+
+
+
+### 1. 运营平台登录
+
+post-request: /api/v1/bg_login
+
+```json
+{
+  username:"",
+  password:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  token:"",
+  
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
