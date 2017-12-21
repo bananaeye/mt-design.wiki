@@ -929,7 +929,8 @@ response: success
   is_schema_computed:"",
   is_realname_audited:"",
   status:"",
-  audit_notoice:{
+  audit_notice:{
+    audit_id:"",
     result:"",
     reason:"",
     message:"",
@@ -1253,6 +1254,7 @@ post-request: /bd/schema_audit
 ```json
 {
   token:"",
+  wxxid:"",
   sales_id:"",
   thread_id:"",
   credit_info_id:"",
@@ -1279,16 +1281,14 @@ response: error
 
 
 
-### 11. 下单
+### 11. 关闭审核通知
 
-post-request: /bd/generate_order
+post-request: /api/v1/audit_notice/dismiss
 
 ```json
 {
   token:"",
-  sales_id:"",
-  thread_id:"",
-  schema_id:""
+  audit_id:""
 }
 ```
 
@@ -1313,11 +1313,12 @@ response: error
 
 ### 12. 确认收到服务费
 
-put-request: /bd/services_fee_received
+post-request: /api/v1/services_fee_received
 
 ```json
 {
   token:"",
+  wxxid:"",
   sales_id:"",
   thread_id:"",
   schema_id:""
@@ -1345,14 +1346,14 @@ response: error
 
 ### 13. 历史客户列表
 
-get-request: /bd/history_customs
+get-request: /api/v1/customs/history
 
 ```json
 {
   token:"",
   sales_id:"",
   custom_name_like:"",
-  date_range:"",
+  date_range:"", // data range: yesterday, last-week, last-month
   page_size:"",
   page_index:""
 }
@@ -1676,6 +1677,42 @@ response: success
 ```json
 {
   result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+## 五、后台管理接口
+
+
+
+### 1. 运营平台登录
+
+post-request: /api/v1/bg_login
+
+```json
+{
+  username:"",
+  password:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  token:"",
+  
 }
 ```
 
