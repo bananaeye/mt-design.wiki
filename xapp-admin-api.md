@@ -123,7 +123,7 @@ response: error
 
 ### 3. 获取店铺详情
 
-post-request: api/v1.admin_shops/get_shops_list
+post-request: api/v1.admin_shops/get_shops_info
 
 ```json
 {
