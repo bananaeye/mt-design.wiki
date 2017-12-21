@@ -87,6 +87,34 @@ response: error
 }
 ```
 
+### 2. 店铺审核
+
+post-request: api/v1.admin_shops/get_shops_list
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"applies_shop_id":"7", //审核表id
+	"approved":"0" //审核状态 0:拒绝 1通过
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+}
+```
+
 ### 
 
 
