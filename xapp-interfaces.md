@@ -789,7 +789,7 @@ put-request: /bd/close_thread
 ```json
 {
   token:"",
-  staff_id:"",
+  sales_id:"",
   thread_id:""
 }
 ```
