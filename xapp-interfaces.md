@@ -318,16 +318,16 @@ response: success
     is_sales:"",
     is_store_keeper:"",
     sales_achievement: {
-      relation_thread:"",
-      deal_count:"",
-      deal_rate:"",
-      in_store_times:"",
-      follow_up_times:"",
-      give_back_times:""
+      relation_thread:"",  	 // 跟进线索数
+      deal_count:"",		// 成交数
+      deal_rate:"",			// 成交率
+      in_store_times:"",     // 到店人次
+      follow_up_times:"",    // 跟进次数
+      give_back_times:""     // 返还次数
     },
     store_keeper_achievement: {
-      add_vehicle:"",
-      update_vehicle:""
+      add_vehicle:"",        // 上货源数
+      update_vehicle:""      // 更新货源数
     }
   }
 }
@@ -571,12 +571,12 @@ response: error
 
 ### 1. 线索计数
 
-get-request: /bd/thread_amount
+get-request: /api/v1/threads/amount
 
 ```json
 {
   token:"",
-  shop_ids:[],
+  shop_ids:"", // split by (,)
   for_give_back:""
 }
 ```
@@ -603,12 +603,12 @@ response: error
 
 ### 2. 线索列表
 
-get-request: /bd/threads
+get-request: /api/v1/threads
 
 ```json
 {
   token:"",
-  shop_ids:[],
+  shop_ids:"", // split by (,)
   page_size:"",
   page_index:"",
   for_give_back:"" //0新   1返还
@@ -662,11 +662,12 @@ response: error
 
 ### 3. 抢线索
 
-post-request: /bd/snatching_thread
+post-request: /api/v1/thread/snatching
 
 ```json
 {
   token:"",
+  wxxid:"",
   sales_id:"",
   thread_id:""
 }
@@ -852,14 +853,14 @@ response: error
 
 ### 1.  跟进的客户列表
 
-get-request: /bd/living_customs
+get-request: /api/v1/customs/following
 
 ```json
 {
   token:"",
   sales_id:"",
   custom_name_like:"",
-  intentional_level:"",
+  intentional_level:"", // ENUM('none', 'low', 'middle', 'high')
   page_size:"",
   page_index:""
 }
@@ -901,7 +902,7 @@ response: error
 
 ### 2.  客户详情
 
-get-request: /bd/custom
+get-request: /api/v1/custom
 
 ```json
 {
@@ -939,9 +940,9 @@ response: success
   follow_up_records:[
     {
       sales_id:"",
-      sales_name:"",
-      sales_avatar:"",
-      time:"",
+      name:"",
+      avatar:"",
+      create_time:"",
       method:"",
       intention_level:"",
       message:""
@@ -964,7 +965,7 @@ response: error
 
 ### 3. 客户方案列表
 
-get-request: /bd/thread_schemas
+get-request: /api/v1/schemas
 
 ```json
 {
@@ -984,9 +985,9 @@ response: success
       id:"",
       is_current:"",
       model_id:"",
-      model_name:"",
       vehicle_full_name:"",
-      guidance_price:"",
+      vehicle_guid_price:"",
+      vehicle_market_price:"",
       total_price:"",
       first_payment:"",
       month_supply_1st_year:"",
@@ -1013,28 +1014,28 @@ response: error
 
 ### 4. 添加或更新方案
 
-post-request: /bd/upsert-schema
+post-request: /api/v1/schema/upsert
 
 ```json
 {
   token:"",
+  wxxid:"",
   sales_id:"",
   thread_id:"",
-  schema:{
-    id:"", // just set it when update
-    is_current:"",
-    model_id:"",
-    model_name:"",
-    vehicle_full_name:"",
-    guidance_price:"",
-    totla_price:"",
-    first_payment:"",
-    month_supply_1st_year:"",
-    retainage:"",
-    month_supply_retainage_24m:"",
-    month_supply_retainage_36m:"",
-    update_time:""
-  }
+  schema_id:"", // just set it when update
+  is_current:"",
+  model_id:"",
+  vehicle_full_name:"",
+  vehicle_guid_price:"",
+  vechicle_market_price:"",
+  vechicle_pic:"",
+  total_price:"",
+  first_payment:"",
+  month_supply_1st_year:"",
+  retainage:"",
+  month_supply_retainage_24m:"",
+  month_supply_retainage_36m:"",
+  update_time:""
 }
 ```
 
@@ -1042,25 +1043,7 @@ response: success
 
 ```json
 {
-  result:"ok",
-  thread_id:"",
-  schemas:[
-    {
-      id:"",
-      is_current:"",
-      model_id:"",
-      model_name:"",
-      vehicle_full_name:"",
-      guidance_price:"",
-      first_payment:"",
-      month_supply_1st_year:"",
-      retainage:"",
-      month_supply_retainage_24m:"",
-      month_supply_retainage_36m:"",
-      update_time:""
-    },
-    ...
-  ]
+  result:"ok"
 }
 ```
 
@@ -1077,7 +1060,7 @@ response: error
 
 ### 5. 切换方案
 
-put-request: /bd/switch_schema
+put-request: /api/v1/schema/switch
 
 ```json
 {
@@ -1472,17 +1455,17 @@ response: error
 
 ### 2. 货源列表
 
-get-request: /bd/supplies
+get-request: api/v1.supplies/get_list
 
 ```json
 {
-  token:"",
-  city:"",
-  shop_id:"",
-  store_id:"",
-  vehicle_name_like:"",
-  page_size:"",
-  page_index:""
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"staff_id":"19",
+	"shop_id":"9",
+	"page_index":"1"//当前页
+	"page_size":"2",//页面数量
+	"is_shelf_off":"",//是否下架 0否 1是
+	"vehicle_name_like":"2017款" //车名关键字
 }
 ```
 
@@ -1490,23 +1473,23 @@ response: success
 
 ```json
 {
-  result:"ok",
-  page_size:"",
-  page_index:"",
-  supplies:[
-    {
-      id:"",
-      is_mine:"",
-      model_id:"",
-      full_name:"",
-      image:"",
-      city:"",
-      outer_color:"",
-      inner_color:"",
-      trade_price:""
-    },
-    ...
-  ]
+    "result": "ok",
+    "supplies": [
+        {
+            "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
+            "vehicle_guide_price": "350000.00",
+            "vehicle_general_price": "340000.00",
+            "city": "成都",
+            "outer_color": "红色",
+            "inner_color": "卡其",
+            "price": "350000",
+            "invoice_type": "ZZP",
+            "invoice_price": "3600",
+            "formalities_delay_days": 6,
+            "create_time": "2017-12-18 15:19:41"
+        },
+      .....
+    ]
 }
 ```
 
@@ -1523,13 +1506,12 @@ response: error
 
 ### 3. 货源详情
 
-get-request: /bd/supply
+get-request:  api/v1.supplies/get_info
 
 ```json
 {
-  token:"",
-  sales_id:"",
-  supply_id:""
+  	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"supply_id":"1"
 }
 ```
 
@@ -1537,30 +1519,18 @@ response: success
 
 ```json
 {
-  result:"ok",
-  supply_id:"",
-  vehicle:{
-    model_id:"",
-    full_name:"",
-    image:"",
-    guidance_price:"",
-    market_price:""
-  },
-  supplier:{
-    city:"",
-    store:"",
-    name:"",
-    phone:""
-  },
-  inventory:{
-    outer_color:"",
-    inner_color:"",
-    amount:"",
-    trade_price:"",
-    invoice_type:"",
-    invoice_price:"",
-    formalities_delay_days:""
-  },
+    "result": "ok",
+    "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
+    "vehicle_guide_price": "350000.00",
+    "vehicle_general_price": "340000.00",
+    "city": "成都",
+    "outer_color": "红色",
+    "inner_color": "卡其",
+    "price": "350000",
+    "invoice_type": "ZZP",
+    "invoice_price": "3600",
+    "formalities_delay_days": 6,
+    "create_time": "2017-12-18 14:28:37"
 }
 ```
 
@@ -1577,13 +1547,13 @@ response: error
 
 ### 4. 运费查询
 
-get-request: /bd/transportation_cost
+get-request: api/v1.supplies/get_transportation_costs
 
 ```json
 {
-  token:"",
-  from_city:"",
-  to_city:""
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"from_city":"成都",
+	"to_city":"北京"
 }
 ```
 
@@ -1591,8 +1561,8 @@ response: success
 
 ```json
 {
-  result:"ok",
-  fee_of_car:""
+    "result": "ok",
+    "base_fee": "800"
 }
 ```
 
@@ -1609,35 +1579,27 @@ response: error
 
 ### 5. 添加或更新货源
 
-post-request: /bd/upsert_supply
+post-request: api/v1.supplies/add_edit
 
 ```json
 {
-  token:"",
-  staff_id:"",
-  supply_id:"", // just for update
-  vehicle:{
-    model_id:"",
-    full_name:"",
-    image:"",
-    guidance_price:"",
-    market_price:""
-  },
-  supplier:{
-    city:"",
-    store:"",
-    name:"",
-    phone:""
-  },
-  inventory:{
-    outer_color:"",
-    inner_color:"",
-    amount:"",
-    trade_price:"",
-    invoice_type:"",
-    invoice_price:"",
-    formalities_delay_days:""
-  }
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"supply_id":"1", //货源id 跟新时发送 默认为空(添加)
+	"wxxid":"11",
+	"model_id":"1128962",
+	"shop_id":"9",
+	"staff_id":"19",
+	"store_id":"6",
+	"vehicle_full_name":"2017款 奥迪A3 Sportback 35 TFSI 进取型",
+	"vehicle_guide_price":"350000",
+	"vehicle_general_price":"340000",
+	"city":"成都",
+	"outer_color":"红色",
+	"inner_color":"卡其",
+	"price":"350000",
+	"invoice_type":"ZZP",  //发票类型 ZZP:增值税发票  LHP:落户发票
+	"invoice_price":"3600",
+	"formalities_delay_days":"6"
 }
 ```
 
@@ -1662,15 +1624,13 @@ response: error
 
 ### 6. 批量上下架货源
 
-post-request: /bd/supplies_shelves
+post-request: api/v1.supplies/edit_shelves_type
 
 ```json
 {
-  token:"",
-  staff_id:"",
-  shop_id:"",
-  supply_ids:[],
-  is_shelf_off:""
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"supply_ids":["1","2"],
+	"is_shelf_off":"1"
 }
 ```
 
@@ -1699,10 +1659,8 @@ delete-request: /bd/my_supplies
 
 ```json
 {
-  token:"",
-  staff_id:"",
-  shop_id:"",
-  supply_ids:[]
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"supply_ids":["1","2"]
 }
 ```
 
