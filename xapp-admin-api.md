@@ -41,5 +41,54 @@ response: error
 }
 ```
 
+### 2. 获取店铺列表
+
+post-request: api/v1.admin_shops/get_shops_list
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "request_list": [
+        {
+            "id": 9,
+            "name": "奔腾一汽",
+            "phone": "18111674220",
+            "shop_name": "奔腾一汽",
+            "avatar": "https://wx.qlogo.cn/mmopen/vi_32/H9rLPuz4FpphVvGfrLia0LpPCFozd6N2lWtnElTg9iaKkb8ptlCUiasfKhkz63Cka4IgSzVnWqCGBMuN2dvZyLgtA/0"
+        },
+		......
+    ],
+    "pass_list": [
+        {
+            "id": 9,
+            "name": "奔腾一汽",
+            "phone": "18111674220",
+            "shop_name": "奔腾一汽",
+            "avatar": "https://wx.qlogo.cn/mmopen/vi_32/H9rLPuz4FpphVvGfrLia0LpPCFozd6N2lWtnElTg9iaKkb8ptlCUiasfKhkz63Cka4IgSzVnWqCGBMuN2dvZyLgtA/0"
+        },
+		......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+}
+```
+
+### 
+
+
 
 
