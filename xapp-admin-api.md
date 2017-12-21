@@ -1,0 +1,45 @@
+# 筑梦-小程序 API
+
+
+
+[TOC]
+
+
+
+## 一、基础事务
+
+
+
+### 1. 获取用户信息
+
+post-request: api/v1.admin_basics/get_user_info
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "name": "test_admin_xjt",
+    "description": "test_admin_xjt", //描述
+    "is_admin": 0, //是否是主管理员
+    "logo": "",
+    "wxxid": "11"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+}
+```
+
+
+
