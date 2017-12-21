@@ -1148,6 +1148,7 @@ post-request: /bd/real_name_audit
   token:"",
   sales_id:"",
   custom_unionid:"",
+  thread_id:"",
   audit_info:{
     realname:"",
     id_card_no:"",
