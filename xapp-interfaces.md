@@ -1251,7 +1251,7 @@ response: error
 
 ### 9. 删除自己的跟进记录
 
-delete-request: /bd/follow_up_record
+delete-request: /bd/delete_record
 
 ```json
 {
