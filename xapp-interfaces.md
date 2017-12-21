@@ -1156,8 +1156,41 @@ post-request: /bd/real_name_audit
     bank_bind_phone:"",
     id_card_photo:"",
     bank_card_photo:"",
-    driver_license_photo:""
+    driver_license_photo:
   }
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+### 7.2 实名认证图片上传
+
+post-request: /bd/audit_pics
+
+```json
+{
+  token:"",
+  sales_id:"1",
+  thread_id:"2",
+  bank_no:"6217003810020833938"
+  id_card_photo:"",
+  bank_card_photo:"",
+  driver_license_photo:
 }
 ```
 
