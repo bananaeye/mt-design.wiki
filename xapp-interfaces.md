@@ -611,7 +611,7 @@ get-request: /bd/threads
   shop_ids:[],
   page_size:"",
   page_index:"",
-  for_give_back:""
+  for_give_back:"" //0新   1返还
 }
 ```
 
@@ -620,6 +620,7 @@ response: success
 ```json
 {
   result:"ok",
+  count：45，//总数（当前条件查询）
   page_size:"",
   page_index:"",
   threads:[
@@ -788,7 +789,7 @@ put-request: /bd/close_thread
 ```json
 {
   token:"",
-  staff_id:"",
+  sales_id:"",
   thread_id:""
 }
 ```
@@ -928,7 +929,8 @@ response: success
   is_schema_computed:"",
   is_realname_audited:"",
   status:"",
-  audit_notoice:{
+  audit_notice:{
+    audit_id:"",
     result:"",
     reason:"",
     message:"",
@@ -1252,6 +1254,7 @@ post-request: /bd/schema_audit
 ```json
 {
   token:"",
+  wxxid:"",
   sales_id:"",
   thread_id:"",
   credit_info_id:"",
@@ -1278,16 +1281,14 @@ response: error
 
 
 
-### 11. 下单
+### 11. 关闭审核通知
 
-post-request: /bd/generate_order
+post-request: /api/v1/audit_notice/dismiss
 
 ```json
 {
   token:"",
-  sales_id:"",
-  thread_id:"",
-  schema_id:""
+  audit_id:""
 }
 ```
 
@@ -1312,11 +1313,12 @@ response: error
 
 ### 12. 确认收到服务费
 
-put-request: /bd/services_fee_received
+post-request: /api/v1/services_fee_received
 
 ```json
 {
   token:"",
+  wxxid:"",
   sales_id:"",
   thread_id:"",
   schema_id:""
@@ -1344,14 +1346,14 @@ response: error
 
 ### 13. 历史客户列表
 
-get-request: /bd/history_customs
+get-request: /api/v1/customs/history
 
 ```json
 {
   token:"",
   sales_id:"",
   custom_name_like:"",
-  date_range:"",
+  date_range:"", // data range: yesterday, last-week, last-month
   page_size:"",
   page_index:""
 }
@@ -1401,7 +1403,7 @@ get-request: /bd/supply_banners
 
 ```json
 {
-  token:"", //的 斯蒂芬金
+  token:"",
   sales_id:""
 }
 ```
@@ -1436,17 +1438,17 @@ response: error
 
 ### 2. 货源列表
 
-get-request: api/v1.supplies/get_list
+get-request: /bd/supplies
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"staff_id":"19",
-	"shop_id":"9",
-	"page_index":"1"//当前页
-	"page_size":"2",//页面数量
-	"is_shelf_off":"",//是否下架 0否 1是
-	"vehicle_name_like":"2017款" //车名关键字
+  token:"",
+  city:"",
+  shop_id:"",
+  store_id:"",
+  vehicle_name_like:"",
+  page_size:"",
+  page_index:""
 }
 ```
 
@@ -1454,23 +1456,23 @@ response: success
 
 ```json
 {
-    "result": "ok",
-    "supplies": [
-        {
-            "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
-            "vehicle_guide_price": "350000.00",
-            "vehicle_general_price": "340000.00",
-            "city": "成都",
-            "outer_color": "红色",
-            "inner_color": "卡其",
-            "price": "350000",
-            "invoice_type": "ZZP",
-            "invoice_price": "3600",
-            "formalities_delay_days": 6,
-            "create_time": "2017-12-18 15:19:41"
-        },
-      .....
-    ]
+  result:"ok",
+  page_size:"",
+  page_index:"",
+  supplies:[
+    {
+      id:"",
+      is_mine:"",
+      model_id:"",
+      full_name:"",
+      image:"",
+      city:"",
+      outer_color:"",
+      inner_color:"",
+      trade_price:""
+    },
+    ...
+  ]
 }
 ```
 
@@ -1487,12 +1489,13 @@ response: error
 
 ### 3. 货源详情
 
-get-request: api/v1.supplies/get_info
+get-request: /bd/supply
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"supply_id":"1"
+  token:"",
+  sales_id:"",
+  supply_id:""
 }
 ```
 
@@ -1500,18 +1503,30 @@ response: success
 
 ```json
 {
-    "result": "ok",
-    "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
-    "vehicle_guide_price": "350000.00",
-    "vehicle_general_price": "340000.00",
-    "city": "成都",
-    "outer_color": "红色",
-    "inner_color": "卡其",
-    "price": "350000",
-    "invoice_type": "ZZP",
-    "invoice_price": "3600",
-    "formalities_delay_days": 6,
-    "create_time": "2017-12-18 14:28:37"
+  result:"ok",
+  supply_id:"",
+  vehicle:{
+    model_id:"",
+    full_name:"",
+    image:"",
+    guidance_price:"",
+    market_price:""
+  },
+  supplier:{
+    city:"",
+    store:"",
+    name:"",
+    phone:""
+  },
+  inventory:{
+    outer_color:"",
+    inner_color:"",
+    amount:"",
+    trade_price:"",
+    invoice_type:"",
+    invoice_price:"",
+    formalities_delay_days:""
+  },
 }
 ```
 
@@ -1528,13 +1543,13 @@ response: error
 
 ### 4. 运费查询
 
-get-request: api/v1.supplies/get_transportation_costs
+get-request: /bd/transportation_cost
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"from_city":"成都",
-	"to_city":"北京"
+  token:"",
+  from_city:"",
+  to_city:""
 }
 ```
 
@@ -1542,8 +1557,8 @@ response: success
 
 ```json
 {
-    "result": "ok",
-    "base_fee": "800"
+  result:"ok",
+  fee_of_car:""
 }
 ```
 
@@ -1560,27 +1575,35 @@ response: error
 
 ### 5. 添加或更新货源
 
-post-request: api/v1.supplies/add_edit
+post-request: /bd/upsert_supply
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"supply_id":"1", //货源id 跟新时发送 默认为空(添加)
-	"wxxid":"11",
-	"model_id":"1128962",
-	"shop_id":"9",
-	"staff_id":"19",
-	"store_id":"6",
-	"vehicle_full_name":"2017款 奥迪A3 Sportback 35 TFSI 进取型",
-	"vehicle_guide_price":"350000",
-	"vehicle_general_price":"340000",
-	"city":"成都",
-	"outer_color":"红色",
-	"inner_color":"卡其",
-	"price":"350000",
-	"invoice_type":"ZZP",  //发票类型 ZZP:增值税发票  LHP:落户发票
-	"invoice_price":"3600",
-	"formalities_delay_days":"6"
+  token:"",
+  staff_id:"",
+  supply_id:"", // just for update
+  vehicle:{
+    model_id:"",
+    full_name:"",
+    image:"",
+    guidance_price:"",
+    market_price:""
+  },
+  supplier:{
+    city:"",
+    store:"",
+    name:"",
+    phone:""
+  },
+  inventory:{
+    outer_color:"",
+    inner_color:"",
+    amount:"",
+    trade_price:"",
+    invoice_type:"",
+    invoice_price:"",
+    formalities_delay_days:""
+  }
 }
 ```
 
@@ -1605,13 +1628,15 @@ response: error
 
 ### 6. 批量上下架货源
 
-post-request: api/v1.supplies/edit_shelves_type
+post-request: /bd/supplies_shelves
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"supply_ids":["1","2"],
-	"is_shelf_off":"1"
+  token:"",
+  staff_id:"",
+  shop_id:"",
+  supply_ids:[],
+  is_shelf_off:""
 }
 ```
 
@@ -1636,12 +1661,14 @@ response: error
 
 ### 7. 批量删除货源
 
-delete-request: api/v1.supplies/del
+delete-request: /bd/my_supplies
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"supply_ids":["1","2"]
+  token:"",
+  staff_id:"",
+  shop_id:"",
+  supply_ids:[]
 }
 ```
 
@@ -1650,6 +1677,42 @@ response: success
 ```json
 {
   result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+## 五、后台管理接口
+
+
+
+### 1. 运营平台登录
+
+post-request: /api/v1/bg_login
+
+```json
+{
+  username:"",
+  password:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  token:"",
+  
 }
 ```
 
