@@ -41,7 +41,13 @@ response: error
 }
 ```
 
-### 2. 获取店铺列表
+
+
+## 一、店铺管理
+
+
+
+### 1. 获取店铺列表
 
 post-request: api/v1.admin_shops/get_shops_list
 
@@ -104,6 +110,43 @@ response: success
 ```json
 {
     "result": "ok",
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+}
+```
+
+### 3. 获取店铺详情
+
+post-request: api/v1.admin_shops/get_shops_list
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"shop_id":"9"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "id": 9,
+    "wxxid": 11,
+    "name": "奔腾一汽",
+    "phone": "18111674220",
+    "city": "四川省成都市高新区",
+    "address": "银泰城",
+    "logo": "https://wx.qlogo.cn/mmopen/vi_32/H9rLPuz4FpphVvGfrLia0LpPCFozd6N2lWtnElTg9iaKkb8ptlCUiasfKhkz63Cka4IgSzVnWqCGBMuN2dvZyLgtA/0",
+    "introduction": "申请店长",  
+    "create_time": "2017-12-15 14:42:37",
+    "is_head_shop": 0
 }
 ```
 
