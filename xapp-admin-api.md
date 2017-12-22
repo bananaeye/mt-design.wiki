@@ -64,23 +64,34 @@ response: success
     "result": "ok",
     "request_list": [
         {
-            "id": 9,
-            "name": "奔腾一汽",
-            "phone": "18111674220",
-            "shop_name": "奔腾一汽",
-            "avatar": "https://wx.qlogo.cn/mmopen/vi_32/H9rLPuz4FpphVvGfrLia0LpPCFozd6N2lWtnElTg9iaKkb8ptlCUiasfKhkz63Cka4IgSzVnWqCGBMuN2dvZyLgtA/0"
+            "id": 1,
+            "name": "古月",
+            "phone": "13022223333",
+            "shop_name": "古月车坊",
+            "avatar": "https://wx.qlogo.cn/mmopen/vi_32/4CoLYYnwDBZxZV7bRWKZCMibHcj2MIpniaKuAoDNOUJDFpRA6e6icpwGq8lwW6YdkicSQiaMfg8EBcUslpKlnNjEdUA/0"
         },
-		......
+      ......
     ],
     "pass_list": [
         {
-            "id": 9,
-            "name": "奔腾一汽",
-            "phone": "18111674220",
-            "shop_name": "奔腾一汽",
-            "avatar": "https://wx.qlogo.cn/mmopen/vi_32/H9rLPuz4FpphVvGfrLia0LpPCFozd6N2lWtnElTg9iaKkb8ptlCUiasfKhkz63Cka4IgSzVnWqCGBMuN2dvZyLgtA/0"
+            "id": 13,
+            "shop_name": "总店",
+            "master_name": null,
+            "phone": "",
+            "logo": null,
+            "is_head_shop": 1,
+            "sales_number": 0
         },
-		......
+        {
+            "id": 14,
+            "shop_name": "啦啦啦",
+            "master_name": "曾哒哒",
+            "phone": "18111674222",
+            "logo": "https://wx.qlogo.cn/mmopen/vi_32/H9rLPuz4FpphVvGfrLia0LpPCFozd6N2lWtnElTg9iaKkb8ptlCUiasfKhkz63Cka4IgSzVnWqCGBMuN2dvZyLgtA/0",
+            "is_head_shop": 0,
+            "sales_number": 1
+        },
+       ......
     ]
 }
 ```
