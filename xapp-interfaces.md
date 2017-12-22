@@ -695,11 +695,12 @@ response: error
 
 ### 4返还线索的详情
 
-get-request: /bd/thread
+get-request: /api/v1.clue/info_for_returnClue
 
 ```json
 {
   token:"",
+  staff_id: ,//抢单人的员工id
   thread_id:""
 }
 ```
@@ -707,36 +708,32 @@ get-request: /bd/thread
 response: success
 
 ```json
-{
-  result:"ok",
-  thread:{
-    id:"",
-    custom:{
-      unionid:"",
-      name:"",
-      avatar:"",
-      phone:""
-    },
-    intentional_vehicle:{
-      model_id:"",
-      full_name:""
-    },
-    sales_id:"",
-    clue_source:"",
-    follow_up_records:[
-      {
-        sales_id:"",
-        sales_name:"",
-        sales_avatar:"",
-        time:"",
-        method:"",
-        intention_level:"",
-        message:""
-      },
-      ...
-    ]
-  },
-}
+    {
+        "result": "ok", //状态
+        "follow_times": 8, //跟进数据总量
+        "return_times": 5,//返还次数
+        "realname": "测试线索2",  //客户名
+        "mobile": "18010523601",  //客户电话
+        "model_name": "2017款 风光580 1.5T CVT豪华型", //车名 型号等
+        "avatar": "my_avatar", //头像
+        "follow_data": [{  //跟进记录
+            "avatar": "sale'avatar",//销售顾问头像
+            "sales_name": "测试", //销售顾问人员头像
+            "intention_level": "none", // /意向等级 none low middle high
+            "method": "phone",  // /跟进方式 (phone wechat sms in-store  gen  ex-schema give-back auto-give-back')
+            "create_time": "2017-12-14 19:00:20", //     跟进或成交时间
+            "message": "测试好运抢到了此条线索" //销售人员备注跟进记录
+        }, {
+            "avatar": "",
+            "sales_name": "测试",
+            "intention_level": "none",
+            "method": "phone",
+            "create_time": "2017-12-14 19:02:38",
+            "message": "测试好运抢到了此条线索"
+        }]
+    }
+
+
 ```
 
 response: error
@@ -1695,7 +1692,7 @@ response: error
 
 ### 7. 批量删除货源
 
-post-request: 
+delete-request: /bd/my_supplies
 
 ```json
 {
@@ -1717,42 +1714,6 @@ response: success
 response: error
 
 ```json
-{
-  result:"fail",
-  message:""
-}
-```
-
-### 7. 首页货源列表 赛选
-
-post-request:
-
-```
-{
-	'token',
-	'brand_name'
-	'city',
-	'keywords'
-}
-```
-
-response: success
-
-```
-{
-  {
-    'pic':'',
-    'price':'',
-    'outer_color':'',
-    'inner_color'
-    'city'
-  }
-}
-```
-
-response: error
-
-```
 {
   result:"fail",
   message:""
