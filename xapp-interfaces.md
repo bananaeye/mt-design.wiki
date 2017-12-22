@@ -66,7 +66,6 @@ put-request: /api/v1/shop/apply
   shop_name:"",
   master_name:"",
   avatar:"",
-  logo:"",
   shop_phone:"",
   city:"",
   address:"",
@@ -507,7 +506,7 @@ post-request: /api/v1/store/upsert
   staff_id:"",
   store_id:"", // just for update
   name:"",
-  logo:"",
+  logo:"",//文件
   city:"",
   address:"",
   latitude:"",
@@ -572,7 +571,7 @@ response: error
 
 ### 1. 线索计数
 
-get-request: /bd/thread_amount
+get-request: /api/v1.Clue/thread_amount
 
 ```json
 {
@@ -604,7 +603,7 @@ response: error
 
 ### 2. 线索列表
 
-get-request: /bd/threads
+get-request: /api/v1.Clue/threads
 
 ```json
 {
@@ -663,7 +662,7 @@ response: error
 
 ### 3. 抢线索
 
-post-request: /bd/snatching_thread
+post-request: /api/v1.Clue/snatching_thread
 
 ```json
 {
@@ -747,9 +746,9 @@ response: error
 
 ​                
 
-### 5. 手动返还线索
+### 5. 手动返还客户线索
 
-put-request: /bd/give_back_manual
+put-request: /api/v1.Client/give_back_manual
 
 ```json
 {
@@ -781,7 +780,7 @@ response: error
 
 ### 6. 关闭线索
 
-put-request: /bd/close_thread
+put-request: /api/v1.Client/close_thread
 
 ```json
 {
@@ -812,7 +811,7 @@ response: error
 
 ### 7. 切换线索的销售顾问
 
-put-request: /bd/close_thread
+put-request: /api/v1.Client/exchange_Sales_thread
 
 ```json
 {
@@ -1138,7 +1137,7 @@ response: error
 
 ### 7. 实名认证
 
-post-request: /bd/real_name_audit
+post-request: /api/v1.Client/real_name_audit
 
 ```json
 {
@@ -1150,10 +1149,7 @@ post-request: /bd/real_name_audit
     realname:"",
     id_card_no:"",
     bank_no:"",
-    bank_bind_phone:"",
-    id_card_photo:"",
-    bank_card_photo:"",
-    driver_license_photo:
+    bank_bind_phone:""
   }
 }
 ```
@@ -1177,7 +1173,7 @@ response: error
 
 ### 7.2 实名认证图片上传
 
-post-request: /bd/audit_pics
+post-request: /api/v1.Client/audit_pics
 
 ```json
 {
@@ -1212,7 +1208,7 @@ response: error
 
 ### 8. 添加跟进
 
-put-request: /bd/follow_up_record
+put-request: /api/v1.Client/follow_up_record
 
 ```json
 {
@@ -1248,7 +1244,7 @@ response: error
 
 ### 9. 删除自己的跟进记录
 
-delete-request: /bd/delete_record
+delete-request: /api/v1.Client/delete_record
 
 ```json
 {
