@@ -43,7 +43,7 @@ response: error
 
 
 
-## 一、店铺管理
+## 二、店铺管理
 
 
 
@@ -93,6 +93,45 @@ response: error
 }
 ```
 
+
+
+### 2.获取审核店铺详情审核
+
+post-request: api/v1.admin_shops/get_applies_shop_info
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"applies_shop_id":"8"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "id": 8,
+    "create_time": "2017-12-22 10:24:11",
+    "shop_name": "南方梦想车",
+    "city": "广东省深圳市福田区",
+    "master_name": "赖敏",
+    "phone": "18628280266",
+    "address": "副天店",
+    "introduction": "基地及覅"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+}
+```
+
+
+
 ### 2. 店铺审核
 
 post-request: api/v1.admin_shops/get_shops_list
@@ -117,9 +156,12 @@ response: error
 
 ```json
 {
-  result:"fail",
+  	"result":"fail",
+  	"message":""
 }
 ```
+
+
 
 ### 3. 获取店铺详情
 
