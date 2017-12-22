@@ -176,7 +176,7 @@ response: error
 
 
 
-### 3. 获取通过审核店铺详情
+### 4. 获取通过审核店铺详情
 
 post-request: api/v1.admin_shops/get_shops_info
 
@@ -215,6 +215,34 @@ response: error
 
 ### 
 
+## 5.删除店铺
 
+post-request: api/v1.admin_shops/del_shop
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"shop_id":"9"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+    "message":""
+}
+```
+
+###  
 
 
