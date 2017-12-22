@@ -1695,7 +1695,7 @@ response: error
 
 ### 7. 批量删除货源
 
-delete-request: /bd/my_supplies
+post-request: 
 
 ```json
 {
@@ -1717,6 +1717,42 @@ response: success
 response: error
 
 ```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+### 7. 首页货源列表 赛选
+
+post-request:
+
+```
+{
+	'token',
+	'brand_name'
+	'city',
+	'keywords'
+}
+```
+
+response: success
+
+```
+{
+  {
+    'pic':'',
+    'price':'',
+    'outer_color':'',
+    'inner_color'
+    'city'
+  }
+}
+```
+
+response: error
+
+```
 {
   result:"fail",
   message:""
