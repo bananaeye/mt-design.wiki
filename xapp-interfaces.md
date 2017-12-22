@@ -1681,6 +1681,42 @@ response: error
 }
 ```
 
+### 7. 首页货源列表 赛选
+
+post-request:
+
+```
+{
+	'token',
+	'brand_name'
+	'city',
+	'keywords'
+}
+```
+
+response: success
+
+```
+{
+  {
+    'pic':'',
+    'price':'',
+    'outer_color':'',
+    'inner_color'
+    'city'
+  }
+}
+```
+
+response: error
+
+```
+{
+  result:"fail",
+  message:""
+}
+```
+
 
 
 ## 五、后台管理接口
