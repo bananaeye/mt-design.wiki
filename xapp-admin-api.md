@@ -127,6 +127,7 @@ response: success
     "shop_name": "南方梦想车",
     "city": "广东省深圳市福田区",
     "master_name": "赖敏",
+   "avatar": "https://wx.qlogo.cn/mmopen/vi_32/IBK29XEnJYhAGe13DVEibUXhYib1ib8WrRnwWI8QCUX4lu2ibFC1bamrhvdvicncb0lkNKVusrNnLaxVbia7dS3b3R1Q/0",
     "phone": "18628280266",
     "address": "副天店",
     "introduction": "基地及覅"
@@ -137,15 +138,16 @@ response: error
 
 ```json
 {
-  result:"fail",
+  	"result":"fail",
+  	"message":""
 }
 ```
 
 
 
-### 2. 店铺审核
+### 3. 审核店铺
 
-post-request: api/v1.admin_shops/get_shops_list
+post-request: api/v1.admin_shops/audit_shop
 
 ```json
 {
@@ -174,7 +176,7 @@ response: error
 
 
 
-### 3. 获取店铺详情
+### 3. 获取通过审核店铺详情
 
 post-request: api/v1.admin_shops/get_shops_info
 
