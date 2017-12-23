@@ -43,7 +43,57 @@ response: error
 
 
 
-## 一、店铺管理
+### 2. 获取微信access_token
+
+post-request: api/v1.admin_basics/get_wx_access_token
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "access_token": "5_AuySGHcNTnChl49VWzbs3bNYGEF-7a7zsf0uL-Z8ny4FJ2IhguM4hq2MDterGJgdNs3DVK8pHL5gq0RJ2s9Ltxy1v3ztIJDDA6M63yEQCH-4zqgNpU2KJhRUBy6RfRT2zvebrewQ9fvmh4zTTRHcAFAHFV"
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## 二、店铺管理
 
 
 
@@ -64,23 +114,34 @@ response: success
     "result": "ok",
     "request_list": [
         {
-            "id": 9,
-            "name": "奔腾一汽",
-            "phone": "18111674220",
-            "shop_name": "奔腾一汽",
-            "avatar": "https://wx.qlogo.cn/mmopen/vi_32/H9rLPuz4FpphVvGfrLia0LpPCFozd6N2lWtnElTg9iaKkb8ptlCUiasfKhkz63Cka4IgSzVnWqCGBMuN2dvZyLgtA/0"
+            "id": 1,
+            "name": "古月",
+            "phone": "13022223333",
+            "shop_name": "古月车坊",
+            "avatar": "https://wx.qlogo.cn/mmopen/vi_32/4CoLYYnwDBZxZV7bRWKZCMibHcj2MIpniaKuAoDNOUJDFpRA6e6icpwGq8lwW6YdkicSQiaMfg8EBcUslpKlnNjEdUA/0"
         },
-		......
+      ......
     ],
     "pass_list": [
         {
-            "id": 9,
-            "name": "奔腾一汽",
-            "phone": "18111674220",
-            "shop_name": "奔腾一汽",
-            "avatar": "https://wx.qlogo.cn/mmopen/vi_32/H9rLPuz4FpphVvGfrLia0LpPCFozd6N2lWtnElTg9iaKkb8ptlCUiasfKhkz63Cka4IgSzVnWqCGBMuN2dvZyLgtA/0"
+            "id": 13,
+            "shop_name": "总店",
+            "master_name": null,
+            "phone": "",
+            "logo": null,
+            "is_head_shop": 1,
+            "sales_number": 0
         },
-		......
+        {
+            "id": 14,
+            "shop_name": "啦啦啦",
+            "master_name": "曾哒哒",
+            "phone": "18111674222",
+            "logo": "https://wx.qlogo.cn/mmopen/vi_32/H9rLPuz4FpphVvGfrLia0LpPCFozd6N2lWtnElTg9iaKkb8ptlCUiasfKhkz63Cka4IgSzVnWqCGBMuN2dvZyLgtA/0",
+            "is_head_shop": 0,
+            "sales_number": 1
+        },
+       ......
     ]
 }
 ```
@@ -93,9 +154,50 @@ response: error
 }
 ```
 
-### 2. 店铺审核
 
-post-request: api/v1.admin_shops/get_shops_list
+
+### 2.获取审核店铺详情审核
+
+post-request: api/v1.admin_shops/get_applies_shop_info
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"applies_shop_id":"8"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "id": 8,
+    "create_time": "2017-12-22 10:24:11",
+    "shop_name": "南方梦想车",
+    "city": "广东省深圳市福田区",
+    "master_name": "赖敏",
+   "avatar": "https://wx.qlogo.cn/mmopen/vi_32/IBK29XEnJYhAGe13DVEibUXhYib1ib8WrRnwWI8QCUX4lu2ibFC1bamrhvdvicncb0lkNKVusrNnLaxVbia7dS3b3R1Q/0",
+    "phone": "18628280266",
+    "address": "副天店",
+    "introduction": "基地及覅"
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
+
+
+### 3. 审核店铺
+
+post-request: api/v1.admin_shops/audit_shop
 
 ```json
 {
@@ -117,11 +219,14 @@ response: error
 
 ```json
 {
-  result:"fail",
+  	"result":"fail",
+  	"message":""
 }
 ```
 
-### 3. 获取店铺详情
+
+
+### 4. 获取通过审核店铺详情
 
 post-request: api/v1.admin_shops/get_shops_info
 
@@ -160,6 +265,34 @@ response: error
 
 ### 
 
+## 5.删除店铺
 
+post-request: api/v1.admin_shops/del_shop
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"shop_id":"9"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+    "message":""
+}
+```
+
+###  
 
 

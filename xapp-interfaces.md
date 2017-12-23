@@ -318,16 +318,16 @@ response: success
     is_sales:"",
     is_store_keeper:"",
     sales_achievement: {
-      relation_thread:"",  	 // 跟进线索数
-      deal_count:"",		// 成交数
-      deal_rate:"",			// 成交率
-      in_store_times:"",     // 到店人次
-      follow_up_times:"",    // 跟进次数
-      give_back_times:""     // 返还次数
+      relation_thread:"",
+      deal_count:"",
+      deal_rate:"",
+      in_store_times:"",
+      follow_up_times:"",
+      give_back_times:""
     },
     store_keeper_achievement: {
-      add_vehicle:"",        // 上货源数
-      update_vehicle:""      // 更新货源数
+      add_vehicle:"",
+      update_vehicle:""
     }
   }
 }
@@ -506,7 +506,7 @@ post-request: /api/v1/store/upsert
   staff_id:"",
   store_id:"", // just for update
   name:"",
-  logo:"",
+  logo:"",//文件
   city:"",
   address:"",
   latitude:"",
@@ -563,7 +563,36 @@ response: error
 }
 ```
 
+### 15. 客户认证绑定
 
+post-request: api/v1.user/staff_binding
+
+```json
+{
+	"staff_id":"32",  
+	"name":"老王",
+	"js_code":"003HEhfE0mPJJd2ldPiE00vvfE0HEhfq",
+	"avatar":"https://wx.qlogo.cn/mmopen/vi_32/H9rLPuz4FpphVvGfrLia0LpPCFozd6N2lWtnElTg9iaKkb8ptlCUiasfKhkz63Cka4IgSzVnWqCGBMuN2dvZyLgtA/0",
+	"check_key":"54934727d8e7caf7bd13f55bd503d3bf" //MD5(staff_id+name+js_code+avatar+201712(当前年月))
+}
+```
+
+response: success
+
+```json
+{
+  	result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  	result:"fail",
+  	message:""
+}
+```
 
 ## 二、线索管理
 
@@ -571,12 +600,12 @@ response: error
 
 ### 1.线索计数
 
-get-request: /api/v1/threads/amount
+post-request: /api/v1.Clue/thread_amount
 
 ```json
 {
   token:"",
-  shop_ids:"", // split by (,)
+  shop_ids:[],
   for_give_back:""
 }
 ```
@@ -603,12 +632,12 @@ response: error
 
 ### 2.线索列表
 
-get-request: /api/v1/threads
+post-request: /api/v1.Clue/threads
 
 ```json
 {
   token:"",
-  shop_ids:"", // split by (,)
+  shop_ids:[],
   page_size:"",
   page_index:"",
   for_give_back:"" //0新   1返还
@@ -662,12 +691,11 @@ response: error
 
 ### 3.抢线索
 
-post-request: /api/v1/thread/snatching
+post-request: /api/v1.Clue/snatching_thread
 
 ```json
 {
   token:"",
-  wxxid:"",
   sales_id:"",
   thread_id:""
 }
@@ -695,12 +723,12 @@ response: error
 
 ### 4.线索详情
 
-get-request: /bd/thread
+get-request: /api/v1.clue/info_for_returnClue
 
 ```json
 {
   token:"",
-  sales_id:"",
+  staff_id: ,//抢单人的员工id
   thread_id:""
 }
 ```
@@ -708,36 +736,32 @@ get-request: /bd/thread
 response: success
 
 ```json
-{
-  result:"ok",
-  thread:{
-    id:"",
-    custom:{
-      unionid:"",
-      name:"",
-      avatar:"",
-      phone:""
-    },
-    intentional_vehicle:{
-      model_id:"",
-      full_name:""
-    },
-    sales_id:"",
-    clue_source:"",
-    follow_up_records:[
-      {
-        sales_id:"",
-        sales_name:"",
-        sales_avatar:"",
-        time:"",
-        method:"",
-        intention_level:"",
-        message:""
-      },
-      ...
-    ]
-  },
-}
+    {
+        "result": "ok", //状态
+        "follow_times": 8, //跟进数据总量
+        "return_times": 5,//返还次数
+        "realname": "测试线索2",  //客户名
+        "mobile": "18010523601",  //客户电话
+        "model_name": "2017款 风光580 1.5T CVT豪华型", //车名 型号等
+        "avatar": "my_avatar", //头像
+        "follow_data": [{  //跟进记录
+            "avatar": "sale'avatar",//销售顾问头像
+            "sales_name": "测试", //销售顾问人员头像
+            "intention_level": "none", // /意向等级 none low middle high
+            "method": "phone",  // /跟进方式 (phone wechat sms in-store  gen  ex-schema give-back auto-give-back')
+            "create_time": "2017-12-14 19:00:20", //     跟进或成交时间
+            "message": "测试好运抢到了此条线索" //销售人员备注跟进记录
+        }, {
+            "avatar": "",
+            "sales_name": "测试",
+            "intention_level": "none",
+            "method": "phone",
+            "create_time": "2017-12-14 19:02:38",
+            "message": "测试好运抢到了此条线索"
+        }]
+    }
+
+
 ```
 
 response: error
@@ -749,7 +773,7 @@ response: error
 }
 ```
 
-
+​                
 
 ### 5.手动返还线索
 
@@ -785,7 +809,7 @@ response: error
 
 ### 6.关闭线索
 
-put-request: /bd/close_thread
+post-request: /api/v1.Client/close_thread
 
 ```json
 {
@@ -816,7 +840,7 @@ response: error
 
 ### 7.切换线索的销售顾问
 
-put-request: /bd/close_thread
+post-request: /api/v1.Client/exchange_Sales_thread
 
 ```json
 {
@@ -853,14 +877,14 @@ response: error
 
 ### 1.跟进的客户列表
 
-get-request: /api/v1/customs/following
+get-request: /bd/living_customs
 
 ```json
 {
   token:"",
   sales_id:"",
   custom_name_like:"",
-  intentional_level:"", // ENUM('none', 'low', 'middle', 'high')
+  intentional_level:"",
   page_size:"",
   page_index:""
 }
@@ -902,7 +926,7 @@ response: error
 
 ### 2.客户详情
 
-get-request: /api/v1/custom
+get-request: /bd/custom
 
 ```json
 {
@@ -940,9 +964,9 @@ response: success
   follow_up_records:[
     {
       sales_id:"",
-      name:"",
-      avatar:"",
-      create_time:"",
+      sales_name:"",
+      sales_avatar:"",
+      time:"",
       method:"",
       intention_level:"",
       message:""
@@ -1021,7 +1045,25 @@ response: success
 
 ```json
 {
-  result:"ok"
+  result:"ok",
+  thread_id:"",
+  schemas:[
+    {
+      id:"",
+      is_current:"",
+      model_id:"",
+      model_name:"",
+      vehicle_full_name:"",
+      guidance_price:"",
+      first_payment:"",
+      month_supply_1st_year:"",
+      retainage:"",
+      month_supply_retainage_24m:"",
+      month_supply_retainage_36m:"",
+      update_time:""
+    },
+    ...
+  ]
 }
 ```
 
@@ -1136,7 +1178,6 @@ response: error
   message:""
 }
 ```
-
 
 
 ### 7.提交审核
@@ -1642,17 +1683,17 @@ response: error
 
 ### 3.货源列表
 
-get-request: api/v1.supplies/get_list
+get-request: /bd/supplies
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"staff_id":"19",
-	"shop_id":"9",
-	"page_index":"1"//当前页
-	"page_size":"2",//页面数量
-	"is_shelf_off":"",//是否下架 0否 1是
-	"vehicle_name_like":"2017款" //车名关键字
+  token:"",
+  city:"",
+  shop_id:"",
+  store_id:"",
+  vehicle_name_like:"",
+  page_size:"",
+  page_index:""
 }
 ```
 
@@ -1660,23 +1701,23 @@ response: success
 
 ```json
 {
-    "result": "ok",
-    "supplies": [
-        {
-            "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
-            "vehicle_guide_price": "350000.00",
-            "vehicle_general_price": "340000.00",
-            "city": "成都",
-            "outer_color": "红色",
-            "inner_color": "卡其",
-            "price": "350000",
-            "invoice_type": "ZZP",
-            "invoice_price": "3600",
-            "formalities_delay_days": 6,
-            "create_time": "2017-12-18 15:19:41"
-        },
-      .....
-    ]
+  result:"ok",
+  page_size:"",
+  page_index:"",
+  supplies:[
+    {
+      id:"",
+      is_mine:"",
+      model_id:"",
+      full_name:"",
+      image:"",
+      city:"",
+      outer_color:"",
+      inner_color:"",
+      trade_price:""
+    },
+    ...
+  ]
 }
 ```
 
@@ -1693,12 +1734,13 @@ response: error
 
 ### 4.货源详情
 
-get-request:  api/v1.supplies/get_info
+get-request: /bd/supply
 
 ```json
 {
-  	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"supply_id":"1"
+  token:"",
+  sales_id:"",
+  supply_id:""
 }
 ```
 
@@ -1706,18 +1748,30 @@ response: success
 
 ```json
 {
-    "result": "ok",
-    "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
-    "vehicle_guide_price": "350000.00",
-    "vehicle_general_price": "340000.00",
-    "city": "成都",
-    "outer_color": "红色",
-    "inner_color": "卡其",
-    "price": "350000",
-    "invoice_type": "ZZP",
-    "invoice_price": "3600",
-    "formalities_delay_days": 6,
-    "create_time": "2017-12-18 14:28:37"
+  result:"ok",
+  supply_id:"",
+  vehicle:{
+    model_id:"",
+    full_name:"",
+    image:"",
+    guidance_price:"",
+    market_price:""
+  },
+  supplier:{
+    city:"",
+    store:"",
+    name:"",
+    phone:""
+  },
+  inventory:{
+    outer_color:"",
+    inner_color:"",
+    amount:"",
+    trade_price:"",
+    invoice_type:"",
+    invoice_price:"",
+    formalities_delay_days:""
+  },
 }
 ```
 
@@ -1734,13 +1788,13 @@ response: error
 
 ### 5.运费查询
 
-get-request: api/v1.supplies/get_transportation_costs
+get-request: /bd/transportation_cost
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"from_city":"成都",
-	"to_city":"北京"
+  token:"",
+  from_city:"",
+  to_city:""
 }
 ```
 
@@ -1748,8 +1802,8 @@ response: success
 
 ```json
 {
-    "result": "ok",
-    "base_fee": "800"
+  result:"ok",
+  fee_of_car:""
 }
 ```
 
@@ -1766,27 +1820,35 @@ response: error
 
 ### 6.添加或更新货源
 
-post-request: api/v1.supplies/add_edit
+post-request: /bd/upsert_supply
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"supply_id":"1", //货源id 跟新时发送 默认为空(添加)
-	"wxxid":"11",
-	"model_id":"1128962",
-	"shop_id":"9",
-	"staff_id":"19",
-	"store_id":"6",
-	"vehicle_full_name":"2017款 奥迪A3 Sportback 35 TFSI 进取型",
-	"vehicle_guide_price":"350000",
-	"vehicle_general_price":"340000",
-	"city":"成都",
-	"outer_color":"红色",
-	"inner_color":"卡其",
-	"price":"350000",
-	"invoice_type":"ZZP",  //发票类型 ZZP:增值税发票  LHP:落户发票
-	"invoice_price":"3600",
-	"formalities_delay_days":"6"
+  token:"",
+  staff_id:"",
+  supply_id:"", // just for update
+  vehicle:{
+    model_id:"",
+    full_name:"",
+    image:"",
+    guidance_price:"",
+    market_price:""
+  },
+  supplier:{
+    city:"",
+    store:"",
+    name:"",
+    phone:""
+  },
+  inventory:{
+    outer_color:"",
+    inner_color:"",
+    amount:"",
+    trade_price:"",
+    invoice_type:"",
+    invoice_price:"",
+    formalities_delay_days:""
+  }
 }
 ```
 
@@ -1811,13 +1873,15 @@ response: error
 
 ### 7.批量上下架货源
 
-post-request: api/v1.supplies/edit_shelves_type
+post-request: /bd/supplies_shelves
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"supply_ids":["1","2"],
-	"is_shelf_off":"1"
+  token:"",
+  staff_id:"",
+  shop_id:"",
+  supply_ids:[],
+  is_shelf_off:""
 }
 ```
 
@@ -1846,8 +1910,10 @@ delete-request: /bd/my_supplies
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"supply_ids":["1","2"]
+  token:"",
+  staff_id:"",
+  shop_id:"",
+  supply_ids:[]
 }
 ```
 
@@ -2163,4 +2229,3 @@ response: error
   message:""
 }
 ```
-
