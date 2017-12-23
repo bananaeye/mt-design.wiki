@@ -97,7 +97,7 @@ response: error
 
 
 
-### 1. 获取列表
+### 1.获取列表
 
 post-request: api/v1.admin_shops/get_shops_list
 
@@ -195,7 +195,7 @@ response: error
 
 
 
-### 3. 审核店铺
+### 3.审核店铺
 
 post-request: api/v1.admin_shops/audit_shop
 
@@ -226,7 +226,7 @@ response: error
 
 
 
-### 4. 获取通过审核店铺详情
+### 4.获取通过审核店铺详情
 
 post-request: api/v1.admin_shops/get_shops_info
 
