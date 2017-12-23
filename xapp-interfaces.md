@@ -571,7 +571,7 @@ response: error
 
 ### 1. 线索计数
 
-get-request: /api/v1.Clue/thread_amount
+post-request: /api/v1.Clue/thread_amount
 
 ```json
 {
@@ -603,7 +603,7 @@ response: error
 
 ### 2. 线索列表
 
-get-request: /api/v1.Clue/threads
+post-request: /api/v1.Clue/threads
 
 ```json
 {
@@ -748,7 +748,7 @@ response: error
 
 ### 5. 手动返还客户线索
 
-put-request: /api/v1.Client/give_back_manual
+post-request: /api/v1.Client/give_back_manual
 
 ```json
 {
@@ -780,7 +780,7 @@ response: error
 
 ### 6. 关闭线索
 
-put-request: /api/v1.Client/close_thread
+post-request: /api/v1.Client/close_thread
 
 ```json
 {
@@ -811,7 +811,7 @@ response: error
 
 ### 7. 切换线索的销售顾问
 
-put-request: /api/v1.Client/exchange_Sales_thread
+post-request: /api/v1.Client/exchange_Sales_thread
 
 ```json
 {
