@@ -563,7 +563,9 @@ response: error
 }
 ```
 
-### 15. 客户认证绑定
+
+
+### 15.客户认证绑定
 
 post-request: api/v1.user/staff_binding
 
@@ -581,7 +583,7 @@ response: success
 
 ```json
 {
-  	result:"ok"
+  	"result":"ok"
 }
 ```
 
@@ -589,10 +591,12 @@ response: error
 
 ```json
 {
-  	result:"fail",
-  	message:""
+  	"result":"fail",
+  	"message":""
 }
 ```
+
+
 
 ## 二、线索管理
 
