@@ -2,10 +2,6 @@
 
 
 
-[TOC]
-
-
-
 ## 一、基础事务
 
 
@@ -573,6 +569,8 @@ response: error
 }
 ```
 
+
+
 ### 15. 客户认证绑定
 
 post-request: api/v1.user/staff_binding
@@ -602,6 +600,46 @@ response: error
   	"message":""
 }
 ```
+
+
+
+### 16.开通业务的城市
+
+get-request: /api/index.php/calc/v1.operation/cities
+
+```json
+{
+  "token":""
+}
+```
+
+response normal:
+
+```json
+{
+  "result":"ok",
+  "cities":[
+    {
+      "name":"",
+      "letter_head":""
+    },
+    {
+      "...":"..."
+    }
+  ]
+}
+```
+
+response error:
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
 
 ## 二、线索管理
 
@@ -1477,63 +1515,63 @@ response: success
 ```json
 {
   "result":"ok",
-  "thread_id":"",                         // 关联的线索ID
+  "thread_id":"",                         	// 关联的线索ID
   "car":{
-    "brand":"",							// 品牌
+    "brand":"",								// 品牌
     "serial":"",							// 车系
-    "model_id":"",						// 车型ID
+    "model_id":"",							// 车型ID
     "model_name":"",						// 车型名
-    "seat":"",							// 座位数
-    "liter":"",							// 排量
+    "seat":"",								// 座位数
+    "liter":"",								// 排量
     "guide_price":"",						// 指导价
-    "market_price":"",					// 采购行情价
+    "market_price":"",						// 采购行情价
     "logo":""								// 车型图片
   },
   "schema":{
   
-    "settled_city":"",                    // 落户地
+    "settled_city":"",                    	// 落户地
 
-    "upstream_invoice_type":"",           // 上游发票类型
-    "upstream_invoice_price":"",          // 上游发票额
-    "sales_price":"",                     // 实际销售价
-    "invoice_price":"",                   // 最终落户发票额
+    "upstream_invoice_type":"",           	// 上游发票类型
+    "upstream_invoice_price":"",          	// 上游发票额
+    "sales_price":"",                     	// 实际销售价
+    "invoice_price":"",                   	// 最终落户发票额
     
-    "total_price":"",                     // 打包价
-    "total_financing":"",                 // 融资总额
-    "first_payment":"",                   // 首付
-    "retainage":"",                       // 一年后的尾款
+    "total_price":"",                     	// 打包价
+    "total_financing":"",                 	// 融资总额
+    "first_payment":"",                   	// 首付
+    "retainage":"",                       	// 一年后的尾款
     
     // 采购附加费加融，除下列项外，还要计算：实际销售价超过最终落户票的金额部分
     
-    "profit_financing":"",                // 经销商利润加融
-    "freight":"",                         // 运费
-    "freight_invoice":"",                 // 运费发票
-    "decoration":"",                      // 附加装饰费
-    "decoration_invoice":"",              // 装饰费发票
+    "profit_financing":"",                	// 经销商利润加融
+    "freight":"",                         	// 运费
+    "freight_invoice":"",                 	// 运费发票
+    "decoration":"",                      	// 附加装饰费
+    "decoration_invoice":"",              	// 装饰费发票
     
-    "buying_selling_tax":"",              // 进销税费成本加融：自动计算
+    "buying_selling_tax":"",              	// 进销税费成本加融：自动计算
     
-    "financial_cost":"",                  // 财务成本
+    "financial_cost":"",                  	// 财务成本
     
-    "purchase_tax":"",                    // 购置税
-    "vav_tax":"",                         // 车船税
-    "strong_insurance":"",                // 交强险
+    "purchase_tax":"",                    	// 购置税
+    "vav_tax":"",                         	// 车船税
+    "strong_insurance":"",                	// 交强险
     "commercial_insurance":"",
     
     // 其它附加费加融
     
-    "gps_installation_fee":"",            // GPS安装费
-    "etc_fee":"",                         // ETC费用
-    "loss_contact_insurance":"",          // 失联险
+    "gps_installation_fee":"",            	// GPS安装费
+    "etc_fee":"",                         	// ETC费用
+    "loss_contact_insurance":"",          	// 失联险
     
     // 运营成本费加融
     
-    "reserve_profit":"",                  // 预留利润
-    "charge_for_vehicle":"",              // 上牌费
-    "open_shop_subsidy":"",               // 建店补贴
-    "marketing_reward":"",                // 营销奖励
+    "reserve_profit":"",                  	// 预留利润
+    "charge_for_vehicle":"",              	// 上牌费
+    "open_shop_subsidy":"",               	// 建店补贴
+    "marketing_reward":"",                	// 营销奖励
     
-    "financing_addition":""               // 新增加融（优化月供）    
+    "financing_addition":""               	// 新增加融（优化月供）    
   }
 }
 ```
@@ -2180,46 +2218,6 @@ response normal:
       "...":"..."
     }
   }
-}
-```
-
-response error:
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-
-
-##七、其它信息
-
-
-
-###1.开通业务的城市
-
-get-request: /api/index.php/calc/v1.operation/cities
-
-```json
-{
-  "token":""
-}
-```
-
-response normal:
-```json
-{
-  "result":"ok",
-  "cities":[
-    {
-      "name":"",
-      "letter_head":""
-    },
-    {
-      "...":"..."
-    }
-  ]
 }
 ```
 
