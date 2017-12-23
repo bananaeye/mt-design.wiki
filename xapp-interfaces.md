@@ -579,11 +579,10 @@ post-request: api/v1.user/staff_binding
 
 ```json
 {
-	"staff_id":"32",  
-	"name":"老王",
-	"js_code":"003HEhfE0mPJJd2ldPiE00vvfE0HEhfq",
-	"avatar":"https://wx.qlogo.cn/mmopen/vi_32/H9rLPuz4FpphVvGfrLia0LpPCFozd6N2lWtnElTg9iaKkb8ptlCUiasfKhkz63Cka4IgSzVnWqCGBMuN2dvZyLgtA/0",
-	"check_key":"54934727d8e7caf7bd13f55bd503d3bf" //MD5(staff_id+name+js_code+avatar+201712(当前年月))
+	"staff_id":"",  
+	"name":"",
+	"js_code":"",
+	"avatar":""
 }
 ```
 
