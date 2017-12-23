@@ -265,7 +265,7 @@ response: error
 
 
 
-### 4. 编辑店铺
+### 5.编辑店铺
 
 post-request: api/v1.admin_shops/edit
 
@@ -295,13 +295,11 @@ response: error
 ```json
 {
   	"result":"fail",
-  	"result":"fail",
+  	"message":"",
 }
 ```
 
-###  
-
-### 5.删除店铺
+### 6.删除店铺
 
 post-request: api/v1.admin_shops/del_shop
 
