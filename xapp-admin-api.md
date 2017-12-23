@@ -97,7 +97,7 @@ response: error
 
 
 
-### 1. 获取店铺列表
+### 1. 获取列表
 
 post-request: api/v1.admin_shops/get_shops_list
 
@@ -263,9 +263,45 @@ response: error
 }
 ```
 
-### 
 
-## 5.删除店铺
+
+### 4. 编辑店铺
+
+post-request: api/v1.admin_shops/edit
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"shop_id":"22",
+	"shop_name":"西南第一店",
+	"city":"上海市,上海市,徐汇区",
+	"address":"中山路1号",
+	"introduction":"店铺介绍店铺介绍店铺介绍店铺介绍店铺介绍店铺介绍店铺介绍店铺介绍店铺介绍",	
+	"phone":"18628280266",
+	"master_name":"赖店长"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"result":"fail",
+}
+```
+
+###  
+
+### 5.删除店铺
 
 post-request: api/v1.admin_shops/del_shop
 
