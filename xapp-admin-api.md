@@ -43,6 +43,56 @@ response: error
 
 
 
+### 2. 获取微信access_token
+
+post-request: api/v1.admin_basics/get_wx_access_token
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "access_token": "5_AuySGHcNTnChl49VWzbs3bNYGEF-7a7zsf0uL-Z8ny4FJ2IhguM4hq2MDterGJgdNs3DVK8pHL5gq0RJ2s9Ltxy1v3ztIJDDA6M63yEQCH-4zqgNpU2KJhRUBy6RfRT2zvebrewQ9fvmh4zTTRHcAFAHFV"
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## 二、店铺管理
 
 
