@@ -10,7 +10,7 @@
 
 
 
-### 1. 登陆请求
+### 1.登陆请求
 
 post-request: /api/v1/login
 
@@ -55,7 +55,7 @@ response: error
 
 
 
-### 2. 店铺申请
+### 2.店铺申请
 
 put-request: /api/v1/shop/apply
 
@@ -95,7 +95,7 @@ response: error
 
 
 
-### 3. 店员申请
+### 3.店员申请
 
 put-request: /api/v1/staff/apply
 
@@ -133,7 +133,7 @@ response: error
 
 
 
-### 4. 店员列表
+### 4.店员列表
 
 get-request: /api/v1/staffs
 
@@ -179,7 +179,7 @@ response: error
 
 
 
-### 5. 店员申请列表
+### 5.店员申请列表
 
 get-request: /api/v1/staff/applies
 
@@ -226,7 +226,7 @@ response: error
 
 
 
-### 6. 审核店员申请
+### 6.审核店员申请
 
 post-request: /api/v1/staff/apply/process
 
@@ -259,7 +259,7 @@ response: error
 
 
 
-### 7. 删除店员
+### 7.删除店员
 
 delete-request: /api/v1/staff/delete
 
@@ -291,7 +291,7 @@ response: error
 
 
 
-### 8. 获取店员信息
+### 8.获取店员信息
 
 get-request: /api/v1/staff
 
@@ -344,7 +344,7 @@ response: error
 
 
 
-### 9. 店员授权
+### 9.店员授权
 
 post-request: /api/v1/staff/grant
 
@@ -378,7 +378,7 @@ response: error
 
 
 
-### 10. 查询店员服务的店铺
+### 10.查询店员服务的店铺
 
 get-request: /api/v1/staff/services_shops
 
@@ -419,7 +419,7 @@ response: error
 
 
 
-### 11. 退出店铺服务
+### 11.退出店铺服务
 
 delete-request: /api/v1/staff/stop_services
 
@@ -450,7 +450,7 @@ response: error
 
 
 
-### 12. 店铺的仓库列表
+### 12.店铺的仓库列表
 
 get-request: /api/v1/stores
 
@@ -494,7 +494,7 @@ response: error
 
 
 
-### 13. 添加与更新仓库
+### 13.添加与更新仓库
 
 post-request: /api/v1/store/upsert
 
@@ -534,7 +534,7 @@ response: error
 
 
 
-### 14. 删除仓库
+### 14.删除仓库
 
 delete-request: /api/v1/store/delete
 
@@ -569,7 +569,7 @@ response: error
 
 
 
-### 1. 线索计数
+### 1.线索计数
 
 get-request: /api/v1/threads/amount
 
@@ -601,7 +601,7 @@ response: error
 
 
 
-### 2. 线索列表
+### 2.线索列表
 
 get-request: /api/v1/threads
 
@@ -660,7 +660,7 @@ response: error
 
 
 
-### 3. 抢线索
+### 3.抢线索
 
 post-request: /api/v1/thread/snatching
 
@@ -693,7 +693,7 @@ response: error
 
 
 
-### 4. 线索详情
+### 4.线索详情
 
 get-request: /bd/thread
 
@@ -751,7 +751,7 @@ response: error
 
 
 
-### 5. 手动返还线索
+### 5.手动返还线索
 
 put-request: /bd/give_back_manual
 
@@ -783,7 +783,7 @@ response: error
 
 
 
-### 6. 关闭线索
+### 6.关闭线索
 
 put-request: /bd/close_thread
 
@@ -814,7 +814,7 @@ response: error
 
 
 
-### 7. 切换线索的销售顾问
+### 7.切换线索的销售顾问
 
 put-request: /bd/close_thread
 
@@ -851,7 +851,7 @@ response: error
 
 
 
-### 1.  跟进的客户列表
+### 1.跟进的客户列表
 
 get-request: /api/v1/customs/following
 
@@ -900,7 +900,7 @@ response: error
 
 
 
-### 2.  客户详情
+### 2.客户详情
 
 get-request: /api/v1/custom
 
@@ -963,102 +963,7 @@ response: error
 
 
 
-### 3. 客户方案列表
-
-get-request: /api/v1/schemas
-
-```json
-{
-  token:"",
-  thread_id:""
-}
-```
-
-response: success
-
-```json
-{
-  result:"ok",
-  thread_id:"",
-  schemas:[
-    {
-      id:"",
-      is_current:"",
-      model_id:"",
-      vehicle_full_name:"",
-      vehicle_guid_price:"",
-      vehicle_market_price:"",
-      total_price:"",
-      first_payment:"",
-      month_supply_1st_year:"",
-      retainage:"",
-      month_supply_retainage_24m:"",
-      month_supply_retainage_36m:"",
-      update_time:""
-    },
-    ...
-  ]
-}
-```
-
-response: error
-
-```json
-{
-  result:"fail",
-  message:""
-}
-```
-
-
-
-### 4. 添加或更新方案
-
-post-request: /api/v1/schema/upsert
-
-```json
-{
-  token:"",
-  wxxid:"",
-  sales_id:"",
-  thread_id:"",
-  schema_id:"", // just set it when update
-  is_current:"",
-  model_id:"",
-  vehicle_full_name:"",
-  vehicle_guid_price:"",
-  vechicle_market_price:"",
-  vechicle_pic:"",
-  total_price:"",
-  first_payment:"",
-  month_supply_1st_year:"",
-  retainage:"",
-  month_supply_retainage_24m:"",
-  month_supply_retainage_36m:"",
-  update_time:""
-}
-```
-
-response: success
-
-```json
-{
-  result:"ok"
-}
-```
-
-response: error
-
-```json
-{
-  result:"fail",
-  message:""
-}
-```
-
-
-
-### 5. 切换方案
+### 3.切换计算方案
 
 put-request: /api/v1/schema/switch
 
@@ -1090,39 +995,7 @@ response: error
 
 
 
-### 6. 删除方案
-
-delete-request: /bd/schema
-
-```json
-{
-  token:"",
-  staff_id:"",
-  thread_id:"",
-  schema_id:""
-}
-```
-
-response: success
-
-```json
-{
-  result:"ok"
-}
-```
-
-response: error
-
-```json
-{
-  result:"fail",
-  message:""
-}
-```
-
-
-
-### 7. 实名认证
+### 4.实名认证
 
 post-request: /bd/real_name_audit
 
@@ -1161,7 +1034,9 @@ response: error
 }
 ```
 
-### 7.2 实名认证图片上传
+
+
+### 4.2 实名认证图片上传
 
 post-request: /bd/audit_pics
 
@@ -1196,7 +1071,7 @@ response: error
 
 
 
-### 8. 添加跟进
+### 5.添加跟进
 
 put-request: /bd/follow_up_record
 
@@ -1232,7 +1107,7 @@ response: error
 
 
 
-### 9. 删除自己的跟进记录
+### 6.删除自己的跟进记录
 
 delete-request: /bd/delete_record
 
@@ -1264,7 +1139,7 @@ response: error
 
 
 
-### 10. 提交审核
+### 7.提交审核
 
 post-request: /bd/schema_audit
 
@@ -1298,7 +1173,7 @@ response: error
 
 
 
-### 11. 关闭审核通知
+### 8.关闭审核通知
 
 post-request: /api/v1/audit_notice/dismiss
 
@@ -1328,7 +1203,7 @@ response: error
 
 
 
-### 12. 确认收到服务费
+### 9.确认收到服务费
 
 post-request: /api/v1/services_fee_received
 
@@ -1361,7 +1236,7 @@ response: error
 
 
 
-### 13. 历史客户列表
+### 10.历史客户列表
 
 get-request: /api/v1/customs/history
 
@@ -1410,11 +1285,323 @@ response: error
 
 
 
-## 四、货源管理
+## 四、方案计算
 
 
 
-### 1. 货源首页的banner
+### 1.方案列表
+
+get-request: /api/v1/schemas
+
+```json
+{
+  token:"",
+  model_name_like:"",
+  thread_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  thread_id:"",
+  schemas:[
+    {
+      id:"",
+      is_current:"",
+      model:{
+        id:"",
+        name:"",
+        guide_price:"",
+        market_price:""
+      },
+      first_payment:"",
+      month_supply_1st_year:"",
+      update_time:""
+    },
+    ...
+  ]
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 2.添加或更新方案
+
+post-request: /api/v1/schema/upsert
+
+```json
+{
+  token:"",
+  wxxid:"",
+  sales_id:"",
+  thread_id:"",
+  schema_id:"", 					// just set it when update
+  is_current:"",
+
+  model_id:"",						// 车型ID
+  
+  settled_city:"",					// 落户地
+  market_price:"",					// 采购行情价
+  
+  upstream_invoice_type:"",			// 上游发票类型
+  upstream_invoice_price:"",		// 上游发票额
+  
+  sales_price:"",					// 实际销售价
+  invoice_price:"",					// 最终落户发票价
+  
+  profit_financing:"",				// 经销商利润加融
+  
+  freight:"",						// 运费
+  freight_invoice:"",				// 运费发票
+  decoration:"",					// 装饰费
+  decoration_invoice:"",			// 装饰费发票
+  
+  purchase_tax:"",                  // 购置税
+  vav_tax:"",                       // 车船税
+  strong_insurance:"",              // 交强险
+  commercial_insurance:"",			// 商业险
+
+  first_payment:"",					// 首付
+  retainage:"",						// 尾款
+  
+  update_time:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 3.方案明细
+
+get-request: /api/v1/schema
+
+```json
+{
+  token:"",
+  schema_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok",
+  thread_id:"",                         // 关联的线索ID
+  car:{
+    brand:"",							// 品牌
+    serial:"",							// 车系
+    model_id:"",						// 车型ID
+    model_name:"",						// 车型名
+    seat:"",							// 座位数
+    liter:"",							// 排量
+    guide_price:"",						// 指导价
+    market_price:"",					// 采购行情价
+    logo:""								// 车型图片
+  },
+  schema:{
+  
+    settled_city:"",                    // 落户地
+
+    upstream_invoice_type:"",           // 上游发票类型
+    upstream_invoice_price:"",          // 上游发票额
+    sales_price:"",                     // 实际销售价
+    invoice_price:"",                   // 最终落户发票额
+    
+    total_price:"",                     // 打包价
+    total_financing:"",                 // 融资总额
+    first_payment:"",                   // 首付
+    retainage:"",                       // 一年后的尾款
+    
+    // 采购附加费加融，除下列项外，还要计算：实际销售价超过最终落户票的金额部分
+    
+    profit_financing:"",                // 经销商利润加融
+    freight:"",                         // 运费
+    freight_invoice:"",                 // 运费发票
+    decoration:"",                      // 附加装饰费
+    decoration_invoice:"",              // 装饰费发票
+    
+    buying_selling_tax:"",              // 进销税费成本加融：自动计算
+    
+    financial_cost:"",                  // 财务成本
+    
+    purchase_tax:"",                    // 购置税
+    vav_tax:"",                         // 车船税
+    strong_insurance:"",                // 交强险
+    commercial_insurance:"",
+    
+    // 其它附加费加融
+    
+    gps_installation_fee:"",            // GPS安装费
+    etc_fee:"",                         // ETC费用
+    loss_contact_insurance:"",          // 失联险
+    
+    // 运营成本费加融
+    
+    reserve_profit:"",                  // 预留利润
+    charge_for_vehicle:"",              // 上牌费
+    open_shop_subsidy:"",               // 建店补贴
+    marketing_reward:"",                // 营销奖励
+    
+    financing_addition:""               // 新增加融（优化月供）    
+  }
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+### 4.方案分期计算
+
+get-request: /api/index.php/calc/v1.schemas/installment_plan
+
+```json
+{
+  "token":"",
+  "schema_id":"",
+  "first_payment":"",
+  "retainage":"",
+  "req_average_monthly_supply":""
+}
+```
+
+response normal:
+
+```json
+{
+  "result":"ok",
+  "first_payment":"",
+  "retainage":{
+    "current":"",
+    "range":{ "min":"", "max":"" }
+  },
+  "month_supply_1st_year":"",
+  "month_supply_retainage_24m":"",
+  "month_supply_retainage_36m":""
+}
+```
+
+response error:
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 5.删除方案
+
+delete-request: /bd/schema
+
+```json
+{
+  token:"",
+  staff_id:"",
+  thread_id:"",
+  schema_id:""
+}
+```
+
+response: success
+
+```json
+{
+  result:"ok"
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+  message:""
+}
+```
+
+
+
+## 五、货源管理
+
+
+
+### 1.按车型查找货源
+
+get-request: /api/index.php/calc/v1.operation/storage
+
+```json
+{
+  "token":"",
+  "model_id":"",
+  "city":""
+}
+```
+
+response normal:
+
+```json
+{
+  "result":"ok",
+  "city":"",
+  "spec":"",
+  "amount":"",
+  "price":"",
+  "supplier":"",
+  "supplier_phone":""
+}
+```
+
+response error:
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 2.货源首页的banner
 
 get-request: /bd/supply_banners
 
@@ -1453,7 +1640,7 @@ response: error
 
 
 
-### 2. 货源列表
+### 3.货源列表
 
 get-request: api/v1.supplies/get_list
 
@@ -1504,7 +1691,7 @@ response: error
 
 
 
-### 3. 货源详情
+### 4.货源详情
 
 get-request:  api/v1.supplies/get_info
 
@@ -1545,7 +1732,7 @@ response: error
 
 
 
-### 4. 运费查询
+### 5.运费查询
 
 get-request: api/v1.supplies/get_transportation_costs
 
@@ -1577,7 +1764,7 @@ response: error
 
 
 
-### 5. 添加或更新货源
+### 6.添加或更新货源
 
 post-request: api/v1.supplies/add_edit
 
@@ -1622,7 +1809,7 @@ response: error
 
 
 
-### 6. 批量上下架货源
+### 7.批量上下架货源
 
 post-request: api/v1.supplies/edit_shelves_type
 
@@ -1653,7 +1840,7 @@ response: error
 
 
 
-### 7. 批量删除货源
+### 8.批量删除货源
 
 delete-request: /bd/my_supplies
 
@@ -1683,11 +1870,271 @@ response: error
 
 
 
-## 五、后台管理接口
+##六、车辆信息
 
 
 
-### 1. 运营平台登录
+###1.品牌列表
+
+get-request: /api/index.php/calc/v1.vehicles/brands
+
+```json
+{
+  "token":"",
+  "hot":""
+}
+```
+
+response normal:
+```json
+{
+  "result":"ok",
+  "brands":[
+    {
+      "id":"",
+      "name":"",
+      "logo":"",
+      "letter_head":""
+    },
+    ...
+  ]
+}
+```
+
+response error:
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+###2.车系列表
+
+get-request: /api/index.php/calc/v1.vehicles/serials
+
+```json
+{
+  "token":"",
+  "brand_id":""
+}
+```
+
+response normal:
+```json
+{
+  "result":"ok",
+  "groups":[
+    {
+      "id":"",
+      "name":"",
+      "letter_head":"",
+      "serials":[
+        {
+          "id":"",
+          "name":"",
+          "letter_head":""
+        },
+        ...
+      ]
+    },
+    ...
+  ]
+}
+```
+
+response error:
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+###3.车型列表
+
+get-request: /api/index.php/calc/v1.vehicles/models
+
+```json
+{
+  "token":"",
+  "brand_id":"",
+  "serial_id":"",
+  "liter":"",
+  "gear":""
+}
+```
+
+response normal:
+```json
+{
+  "result":"ok",
+  "serial":[
+    {
+      "config":{
+        "gears":[],
+        "liters":[] 
+      },
+      "models":[
+        {
+          "id":"",
+          "name":"",
+          "guide_price":"",
+          "gear":"",
+          "liter":""
+        },
+        ...
+      ]
+    }
+  ]
+}
+```
+
+response error:
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+###4.车型信息
+
+get-request: /api/index.php/calc/v1.vehicles/model
+
+```json
+{
+  "token":"",
+  "model_id":"",
+  "city":""
+}
+```
+
+response normal:
+```json
+{
+  "result":"ok",
+  "model":{
+    "id":"",
+    "brand":"",
+    "serial":"",
+    "series_pic":"",                      // 车系图片
+    "model_name":"",
+    "short_name":"",
+    "liter":"",
+    "gear":"",
+    "guide_price":"",
+    "model_year":"",
+    "in_sale_years":["<from-year>","<to-year>"],
+    "discharge_standard":"",              // 排放标准
+    "seat_number":"",
+    "depth":"",
+    "vav_tax":"",                         // 车船税
+    "strong_insurance":"1000",            // 交强险
+    "board_fee":"1000",                   // 上牌费
+    "gps_installation_fee": "2180",       // gps安装费
+    "market_price":"387000",              // 当地市场价
+    "retainage":"314000",                 // 尾款金额，现在上牌5万公里车况良好残值
+    "commercial_insurance": "12500"       // 商业险，调用保险接口取值
+  }
+}
+```
+
+response error:
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+###5.车型参数
+
+get-request: /api/index.php/calc/v1.vehicles/params
+
+```json
+{
+  "token":"",
+  "model_id":""
+}
+```
+
+response normal:
+```json
+{
+  "result":"ok",
+  "params": {
+    "基本参数":{
+      "最高车速km/h":"217",
+      "厂商":"奥迪",
+      ...
+    },
+    ...
+  }
+}
+```
+
+response error:
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+##七、其它信息
+
+
+
+###1.开通业务的城市
+
+get-request: /api/index.php/calc/v1.operation/cities
+
+```json
+{
+  "token":""
+}
+```
+
+response normal:
+```json
+{
+  "result":"ok",
+  "cities":[
+    {
+      "name":"",
+      "letter_head":""
+    },
+    ...
+  ]
+}
+```
+
+response error:
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+## 八、后台管理接口
+
+
+
+### 1.运营平台登录
 
 post-request: /api/v1/bg_login
 
