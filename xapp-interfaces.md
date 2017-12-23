@@ -571,7 +571,7 @@ response: error
 
 
 
-### 15. 客户认证绑定
+### 15.客户认证绑定
 
 post-request: api/v1.user/staff_binding
 
@@ -631,6 +631,38 @@ response normal:
 ```
 
 response error:
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 17.运费查询
+
+post-request: /bd/transportation_cost
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"from_city":"成都",
+	"to_city":"北京"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "base_fee": "800"
+}
+```
+
+response: error
 
 ```json
 {
@@ -793,7 +825,7 @@ response: success
         "mobile": "18010523601",  //客户电话
         "model_name": "2017款 风光580 1.5T CVT豪华型", //车名 型号等
         "avatar": "my_avatar", //头像
-        "follow_data": [{  //跟进记录
+        "follow_data":[{  //跟进记录
             "avatar": "sale'avatar",//销售顾问头像
             "sales_name": "测试", //销售顾问人员头像
             "intention_level": "none", // /意向等级 none low middle high
@@ -1724,9 +1756,7 @@ response: success
       "image":"",
       "title":""
     },
-    {
-      "...":"..."
-    }
+    ...
   ]
 }
 ```
@@ -1742,48 +1772,29 @@ response: error
 
 
 
-<<<<<<< HEAD
+### 3.获取首页货源列表
 
-
-### 3.获取我的货源列表
-=======
-### 3.货源列表
->>>>>>> 6c79e67523d9b60316403a7cbba74b27fc89dc50
-
-get-request: api/v1.supplies/get_list
+get-request: api/v1.supplies/get_goods_list
 
 ```json
 {
-<<<<<<< HEAD
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"staff_id":"19",
-	"shop_id":"9",
 	"page_index":"1",
-	"page_size":"2",
-	"is_shelf_off":"",
-	"vehicle_name_like":"2017款"
-=======
-  "token":"",
-  "city":"",
-  "shop_id":"",
-  "store_id":"",
-  "vehicle_name_like":"",
-  "page_size":"",
-  "page_index":""
->>>>>>> 6c79e67523d9b60316403a7cbba74b27fc89dc50
+	"page_size":"6",
+	"model_id":"",
+	"city":""
 }
 ```
 
-response: success
+response normal:
 
 ```json
 {
-<<<<<<< HEAD
     "result": "ok",
-    "supplies": [
+    "supplies":[
         {
             "id": 8,
-            "series_pic": "http://seriespic.che300.com/60c821b0392deac4334266471e20aeac",
+            "series_pic": "",
             "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
             "price": "350000",
             "outer_color": "红色",
@@ -1792,7 +1803,7 @@ response: success
         },
         {
             "id": 7,
-            "series_pic": "http://seriespic.che300.com/60c821b0392deac4334266471e20aeac",
+            "series_pic": "",
             "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
             "price": "350000",
             "outer_color": "红色",
@@ -1801,27 +1812,62 @@ response: success
         }
       .......
     ]
-=======
-  "result":"ok",
-  "page_size":"",
-  "page_index":"",
-  "supplies":[
-    {
-      "id":"",
-      "is_mine":"",
-      "model_id":"",
-      "full_name":"",
-      "image":"",
-      "city":"",
-      "outer_color":"",
-      "inner_color":"",
-      "trade_price":""
-    },
-    {
-      "...":"..."
-    }
-  ]
->>>>>>> 6c79e67523d9b60316403a7cbba74b27fc89dc50
+}
+```
+
+response error:
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 4.获取我的货源列表
+
+get-request: api/v1.supplies/get_list
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"staff_id":"19",
+	"shop_id":"9",
+	"page_index":"1",
+	"page_size":"2",
+	"is_shelf_off":"",
+	"vehicle_name_like":"2017款"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "supplies":[
+        {
+            "id": 8,
+            "series_pic": "",
+            "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
+            "price": "350000",
+            "outer_color": "红色",
+            "inner_color": "卡其",
+            "city": "成都"
+        },
+        {
+            "id": 7,
+            "series_pic": "",
+            "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
+            "price": "350000",
+            "outer_color": "红色",
+            "inner_color": "卡其",
+            "city": "成都"
+        }
+      .......
+    ]
 }
 ```
 
@@ -1836,20 +1882,14 @@ response: error
 
 
 
-### 4.货源详情
+### 5.货源详情
 
 get-request: api/v1.supplies/get_goods_info
 
 ```json
 {
-<<<<<<< HEAD
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
 	"supply_id":"3"
-=======
-  "token":"",
-  "sales_id":"",
-  "supply_id":""
->>>>>>> 6c79e67523d9b60316403a7cbba74b27fc89dc50
 }
 ```
 
@@ -1857,7 +1897,6 @@ response: success
 
 ```json
 {
-<<<<<<< HEAD
     "result": "ok",
     "id": 3,
     "wxxid": 11,
@@ -1880,76 +1919,7 @@ response: success
     "create_time": "2017-12-18 15:19:37",
     "is_shelf_off": 0,
     "query_number": 0,
-    "series_pic": "http://seriespic.che300.com/60c821b0392deac4334266471e20aeac"
-=======
-  "result":"ok",
-  "supply_id":"",
-  "vehicle":{
-    "model_id":"",
-    "full_name":"",
-    "image":"",
-    "guidance_price":"",
-    "market_price":""
-  },
-  "supplier":{
-    "city":"",
-    "store":"",
-    "name":"",
-    "phone":""
-  },
-  "inventory":{
-    "outer_color":"",
-    "inner_color":"",
-    "amount":"",
-    "trade_price":"",
-    "invoice_type":"",
-    "invoice_price":"",
-    "formalities_delay_days":""
-  }
->>>>>>> 6c79e67523d9b60316403a7cbba74b27fc89dc50
-}
-```
-
-response: error
-
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-
-
-### 5.运费查询
-
-post-request: /bd/transportation_cost
-
-```json
-{
-<<<<<<< HEAD
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"from_city":"成都",
-	"to_city":"北京"
-=======
-  "token":"",
-  "from_city":"",
-  "to_city":""
->>>>>>> 6c79e67523d9b60316403a7cbba74b27fc89dc50
-}
-```
-
-response: success
-
-```json
-{
-<<<<<<< HEAD
-    "result": "ok",
-    "base_fee": "800"
-=======
-  "result":"ok",
-  "fee_of_car":""
->>>>>>> 6c79e67523d9b60316403a7cbba74b27fc89dc50
+    "series_pic": ""
 }
 ```
 
@@ -1970,7 +1940,6 @@ post-request:api/v1.supplies/add_edit
 
 ```json
 {
-<<<<<<< HEAD
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
 	"supply_id":"",
 	"wxxid":"11",
@@ -1988,33 +1957,6 @@ post-request:api/v1.supplies/add_edit
 	"invoice_type":"ZZP",
 	"invoice_price":"3600",
 	"formalities_delay_days":"6"
-=======
-  "token":"",
-  "staff_id":"",
-  "supply_id":"", // just for update
-  "vehicle":{
-    "model_id":"",
-    "full_name":"",
-    "image":"",
-    "guidance_price":"",
-    "market_price":""
-  },
-  "supplier":{
-    "city":"",
-    "store":"",
-    "name":"",
-    "phone":""
-  },
-  "inventory":{
-    "outer_color":"",
-    "inner_color":"",
-    "amount":"",
-    "trade_price":"",
-    "invoice_type":"",
-    "invoice_price":"",
-    "formalities_delay_days":""
-  }
->>>>>>> 6c79e67523d9b60316403a7cbba74b27fc89dc50
 }
 ```
 
@@ -2043,17 +1985,9 @@ post-request: api/v1.supplies/edit_shelves_type
 
 ```json
 {
-<<<<<<< HEAD
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
 	"supply_ids":["1","2"],
 	"is_shelf_off":"1"
-=======
-  "token":"",
-  "staff_id":"",
-  "shop_id":"",
-  "supply_ids":[],
-  "is_shelf_off":""
->>>>>>> 6c79e67523d9b60316403a7cbba74b27fc89dc50
 }
 ```
 
@@ -2082,16 +2016,9 @@ post-request: /api/v1.supplies/del
 
 ```json
 {
-<<<<<<< HEAD
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
 	"supply_ids":["1","2"],
 	"is_shelf_off":"1"
-=======
-  "token":"",
-  "staff_id":"",
-  "shop_id":"",
-  "supply_ids":[]
->>>>>>> 6c79e67523d9b60316403a7cbba74b27fc89dc50
 }
 ```
 
@@ -2111,6 +2038,7 @@ response: error
   "message":""
 }
 ```
+
 
 
 
