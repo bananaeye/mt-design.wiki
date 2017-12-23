@@ -1609,44 +1609,7 @@ response: error
 
 
 
-### 1.按车型查找货源
-
-get-request: /api/index.php/calc/v1.operation/storage
-
-```json
-{
-  "token":"",
-  "model_id":"",
-  "city":""
-}
-```
-
-response normal:
-
-```json
-{
-  "result":"ok",
-  "city":"",
-  "spec":"",
-  "amount":"",
-  "price":"",
-  "supplier":"",
-  "supplier_phone":""
-}
-```
-
-response error:
-
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-
-
-### 2.货源首页的banner
+### 1.货源首页的banner
 
 get-request: /bd/supply_banners
 
@@ -1682,6 +1645,45 @@ response: error
   message:""
 }
 ```
+
+
+
+### 2.获取首页货源列表
+
+get-request: /api/index.php/calc/v1.operation/storage
+
+```json
+{
+  "token":"",
+  "model_id":"",
+  "city":""
+}
+```
+
+response normal:
+
+```json
+{
+  "result":"ok",
+  "city":"",
+  "spec":"",
+  "amount":"",
+  "price":"",
+  "supplier":"",
+  "supplier_phone":""
+}
+```
+
+response error:
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
 
 
 
