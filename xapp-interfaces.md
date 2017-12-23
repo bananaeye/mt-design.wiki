@@ -1650,13 +1650,15 @@ response: error
 
 ### 2.获取首页货源列表
 
-get-request: /api/index.php/calc/v1.operation/storage
+get-request: api/v1.supplies/get_goods_list
 
 ```json
 {
-  "token":"",
-  "model_id":"",
-  "city":""
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"page_index":"1",
+	"page_size":"6",
+	"model_id":"",
+	"city":""
 }
 ```
 
@@ -1664,13 +1666,28 @@ response normal:
 
 ```json
 {
-  "result":"ok",
-  "city":"",
-  "spec":"",
-  "amount":"",
-  "price":"",
-  "supplier":"",
-  "supplier_phone":""
+    "result": "ok",
+    "supplies": [
+        {
+            "id": 8,
+            "series_pic": "http://seriespic.che300.com/60c821b0392deac4334266471e20aeac",
+            "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
+            "price": "350000",
+            "outer_color": "红色",
+            "inner_color": "卡其",
+            "city": "成都"
+        },
+        {
+            "id": 7,
+            "series_pic": "http://seriespic.che300.com/60c821b0392deac4334266471e20aeac",
+            "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
+            "price": "350000",
+            "outer_color": "红色",
+            "inner_color": "卡其",
+            "city": "成都"
+        }
+      .......
+    ]
 }
 ```
 
