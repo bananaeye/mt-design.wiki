@@ -16,8 +16,8 @@ post-request: /api/v1/login
 
 ```json
 {
-  wxxid:"",
-  jscode:""
+  "wxxid":"",
+  "jscode":""
 }
 ```
 
@@ -25,19 +25,21 @@ response: success
 
 ```json
 {
-  result:"ok",
-  token:"",
-  staff_id:"",
-  name:"",
-  avatar:"",
-  services_for_shops:[
+  "result":"ok",
+  "token":"",
+  "staff_id":"",
+  "name":"",
+  "avatar":"",
+  "services_for_shops":[
     {
-      shop_id:"",
-      is_master:"",
-      is_sales:"",
-      is_store_keeper:""
+      "shop_id":"",
+      "is_master":"",
+      "is_sales":"",
+      "is_store_keeper":""
     },
-    ...
+    {
+      "...":"..."
+    }
   ]
 }
 ```
@@ -46,10 +48,10 @@ response: error
 
 ```json
 {
-  result:"fail",
-  redirect_to_apply:"",
-  token:"",
-  message:""
+  "result":"fail",
+  "redirect_to_apply":"",
+  "token":"",
+  "message":""
 }
 ```
 
@@ -61,18 +63,18 @@ put-request: /api/v1/shop/apply
 
 ```json
 {
-  token:"",
-  wxxid:"",
-  shop_name:"",
-  master_name:"",
-  avatar:"",
-  shop_phone:"",
-  city:"",
-  address:"",
-  latitude:"",
-  longitude:"",
-  introduction:"",
-  form_id:""
+  "token":"",
+  "wxxid":"",
+  "shop_name":"",
+  "master_name":"",
+  "avatar":"",
+  "shop_phone":"",
+  "city":"",
+  "address":"",
+  "latitude":"",
+  "longitude":"",
+  "introduction":"",
+  "form_id":""
 }
 ```
 
@@ -80,7 +82,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -88,8 +90,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -101,16 +103,16 @@ put-request: /api/v1/staff/apply
 
 ```json
 {
-  token:"",
-  wxxid:"",
-  name:"",
-  avatar:"",
-  phone:"",
-  shop_phone:"",
-  is_sales:"",
-  is_store_keeper:"",
-  introduction:"",
-  form_id:""
+  "token":"",
+  "wxxid":"",
+  "name":"",
+  "avatar":"",
+  "phone":"",
+  "shop_phone":"",
+  "is_sales":"",
+  "is_store_keeper":"",
+  "introduction":"",
+  "form_id":""
 }
 ```
 
@@ -118,7 +120,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -126,8 +128,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -139,10 +141,10 @@ get-request: /api/v1/staffs
 
 ```json
 {
-  token:"",
-  shop_id:"",
-  page_size:"",
-  page_index:""
+  "token":"",
+  "shop_id":"",
+  "page_size":"",
+  "page_index":""
 }
 ```
 
@@ -150,20 +152,22 @@ response: success
 
 ```json
 {
-  result:"ok",
-  page_size:"",
-  page_index:"",
-  staffs:[
+  "result":"ok",
+  "page_size":"",
+  "page_index":"",
+  "staffs":[
     {
-      id:"",
-      name:"",
-      avatar:"",
-      phone:"",
-      is_master:"",
-      is_sales:"",
-      is_store_keeper:""
+      "id":"",
+      "name":"",
+      "avatar":"",
+      "phone":"",
+      "is_master":"",
+      "is_sales":"",
+      "is_store_keeper":""
     },
-    ...
+    {
+      "...":"..."
+    }
   ]
 }
 ```
@@ -172,8 +176,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -185,10 +189,10 @@ get-request: /api/v1/staff/applies
 
 ```json
 {
-  token:"",
-  shop_id:"",
-  page_size:"",
-  page_index:""
+  "token":"",
+  "shop_id":"",
+  "page_size":"",
+  "page_index":""
 }
 ```
 
@@ -196,21 +200,23 @@ response: success
 
 ```json
 {
-  result:"ok",
-  page_size:"",
-  page_index:"",
-  applies:[
+  "result":"ok",
+  "page_size":"",
+  "page_index":"",
+  "applies":[
     {
-      apply_id:"",
-      name:"",
-      avatar:"",
-      phone:"",
-      is_sales:"",
-      is_store_keeper:"",
-      introduction:"",
-      submit_time:""
+      "apply_id":"",
+      "name":"",
+      "avatar":"",
+      "phone":"",
+      "is_sales":"",
+      "is_store_keeper":"",
+      "introduction":"",
+      "submit_time":""
     },
-    ...
+    {
+      "...":"..."
+    }
   ]
 }
 ```
@@ -219,8 +225,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -232,11 +238,11 @@ post-request: /api/v1/staff/apply/process
 
 ```json
 {
-  token:"",
-  wxxid:"",
-  staff_id:"",
-  apply_id:"",
-  agree:""
+  "token":"",
+  "wxxid":"",
+  "staff_id":"",
+  "apply_id":"",
+  "agree":""
 }
 ```
 
@@ -244,7 +250,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -252,8 +258,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -265,10 +271,10 @@ delete-request: /api/v1/staff/delete
 
 ```json
 {
-  token:"",
-  staff_id:"",
-  shop_id:"",
-  target_staff_id:""
+  "token":"",
+  "staff_id":"",
+  "shop_id":"",
+  "target_staff_id":""
 }
 ```
 
@@ -276,7 +282,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -284,8 +290,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -297,9 +303,9 @@ get-request: /api/v1/staff
 
 ```json
 {
-  token:"",
-  staff_id:"",
-  shop_id:""
+  "token":"",
+  "staff_id":"",
+  "shop_id":""
 }
 ```
 
@@ -307,27 +313,27 @@ response: success
 
 ```json
 {
-  result:"ok",
-  shop_id:"",
-  staff: {
-    id:"",
-    name:"",
-    avatar:"",
-    phone:"",
-    is_master:"",
-    is_sales:"",
-    is_store_keeper:"",
-    sales_achievement: {
-      relation_thread:"",
-      deal_count:"",
-      deal_rate:"",
-      in_store_times:"",
-      follow_up_times:"",
-      give_back_times:""
+  "result":"ok",
+  "shop_id":"",
+  "staff":{
+    "id":"",
+    "name":"",
+    "avatar":"",
+    "phone":"",
+    "is_master":"",
+    "is_sales":"",
+    "is_store_keeper":"",
+    "sales_achievement":{
+      "relation_thread":"",
+      "deal_count":"",
+      "deal_rate":"",
+      "in_store_times":"",
+      "follow_up_times":"",
+      "give_back_times":""
     },
-    store_keeper_achievement: {
-      add_vehicle:"",
-      update_vehicle:""
+    "store_keeper_achievement":{
+      "add_vehicle":"",
+      "update_vehicle":""
     }
   }
 }
@@ -337,8 +343,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -350,12 +356,12 @@ post-request: /api/v1/staff/grant
 
 ```json
 {
-  token:"",
-  staff_id:"",
-  shop_id:"",
-  target_staff_id:"",
-  is_sales:"",
-  is_store_keeper:""
+  "token":"",
+  "staff_id":"",
+  "shop_id":"",
+  "target_staff_id":"",
+  "is_sales":"",
+  "is_store_keeper":""
 }
 ```
 
@@ -363,7 +369,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -371,8 +377,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -384,8 +390,8 @@ get-request: /api/v1/staff/services_shops
 
 ```json
 {
-  token:"",
-  staff_id:""
+  "token":"",
+  "staff_id":""
 }
 ```
 
@@ -393,17 +399,19 @@ response: success
 
 ```json
 {
-  result:"ok",
-  shops:[
+  "result":"ok",
+  "shops":[
     {
-      id:"",
-      name:"",
-      phone:"",
-      logo:"",
-      add_time:"",
-      during_apply:""
+      "id":"",
+      "name":"",
+      "phone":"",
+      "logo":"",
+      "add_time":"",
+      "during_apply":""
     },
-    ...
+    {
+      "...":"..."
+    }
   ]
 }
 ```
@@ -412,8 +420,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -425,9 +433,9 @@ delete-request: /api/v1/staff/stop_services
 
 ```json
 {
-  token:"",
-  staff_id:"",
-  shop_id:""
+  "token":"",
+  "staff_id":"",
+  "shop_id":""
 }
 ```
 
@@ -435,7 +443,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -443,8 +451,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -456,8 +464,8 @@ get-request: /api/v1/stores
 
 ```json
 {
-  token:"",
-  shop_id:""
+  "token":"",
+  "shop_id":""
 }
 ```
 
@@ -465,20 +473,22 @@ response: success
 
 ```json
 {
-  result:"ok",
-  shop_id:"",
-  stores:[
+  "result":"ok",
+  "shop_id":"",
+  "stores":[
     {
-      id:"",
-      logo:"",
-      name:"",
-      city:"",
-      address:"",
-      latitude:"",
-      longitude:"",
-      introduction:""
+      "id":"",
+      "logo":"",
+      "name":"",
+      "city":"",
+      "address":"",
+      "latitude":"",
+      "longitude":"",
+      "introduction":""
     },
-    ...
+    {
+      "...":"..."
+    }
   ]
 }
 ```
@@ -487,8 +497,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -500,18 +510,18 @@ post-request: /api/v1/store/upsert
 
 ```json
 {
-  token:"",
-  wxxid:"",
-  shop_id:"",
-  staff_id:"",
-  store_id:"", // just for update
-  name:"",
-  logo:"",//文件
-  city:"",
-  address:"",
-  latitude:"",
-  longitude:"",
-  introduction:""
+  "token":"",
+  "wxxid":"",
+  "shop_id":"",
+  "staff_id":"",
+  "store_id":"", // just for update
+  "name":"",
+  "logo":"",//文件
+  "city":"",
+  "address":"",
+  "latitude":"",
+  "longitude":"",
+  "introduction":""
 }
 ```
 
@@ -519,7 +529,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -527,8 +537,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -540,9 +550,9 @@ delete-request: /api/v1/store/delete
 
 ```json
 {
-  token:"",
-  staff_id:"",
-  store_id:""
+  "token":"",
+  "staff_id":"",
+  "store_id":""
 }
 ```
 
@@ -550,7 +560,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -558,24 +568,21 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
-
-
-### 15.客户认证绑定
+### 15. 客户认证绑定
 
 post-request: api/v1.user/staff_binding
 
 ```json
 {
-	"staff_id":"32",  
-	"name":"老王",
-	"js_code":"003HEhfE0mPJJd2ldPiE00vvfE0HEhfq",
-	"avatar":"https://wx.qlogo.cn/mmopen/vi_32/H9rLPuz4FpphVvGfrLia0LpPCFozd6N2lWtnElTg9iaKkb8ptlCUiasfKhkz63Cka4IgSzVnWqCGBMuN2dvZyLgtA/0",
-	"check_key":"54934727d8e7caf7bd13f55bd503d3bf" //MD5(staff_id+name+js_code+avatar+201712(当前年月))
+	"staff_id":"",  
+	"name":"",
+	"js_code":"",
+	"avatar":""
 }
 ```
 
@@ -596,8 +603,6 @@ response: error
 }
 ```
 
-
-
 ## 二、线索管理
 
 
@@ -608,9 +613,9 @@ post-request: /api/v1.Clue/thread_amount
 
 ```json
 {
-  token:"",
-  shop_ids:[],
-  for_give_back:""
+  "token":"",
+  "shop_ids":[],
+  "for_give_back":""
 }
 ```
 
@@ -618,8 +623,8 @@ response: success
 
 ```json
 {
-  result:"ok",
-  amount:""
+  "result":"ok",
+  "amount":""
 }
 ```
 
@@ -627,8 +632,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -640,11 +645,11 @@ post-request: /api/v1.Clue/threads
 
 ```json
 {
-  token:"",
-  shop_ids:[],
-  page_size:"",
-  page_index:"",
-  for_give_back:"" //0新   1返还
+  "token":"",
+  "shop_ids":[],
+  "page_size":"",
+  "page_index":"",
+  "for_give_back":"" // 0 新   1返还
 }
 ```
 
@@ -652,32 +657,34 @@ response: success
 
 ```json
 {
-  result:"ok",
-  count：45，//总数（当前条件查询）
-  page_size:"",
-  page_index:"",
-  threads:[
+  "result":"ok",
+  "count":"45",     // 总数（当前条件查询）
+  "page_size":"",
+  "page_index":"",
+  "threads":[
     {
-      id:"",
-      custom:{
-        unionid:"",
-        name:"",
-        avatar:"",
-        phone:""
+      "id":"",
+      "custom":{
+        "unionid":"",
+        "name":"",
+        "avatar":"",
+        "phone":""
       },
-      intentional_vehicle:{
-        model_id:"",
-        full_name:""
+      "intentional_vehicle":{
+        "model_id":"",
+        "full_name":""
       },
-      sales_id:"",
-      is_give_back:"",
-      is_auto_give_back:"",
-      clue_source:"",
-      last_update:"",
-      last_message:"",
-      give_back_times:""
+      "sales_id":"",
+      "is_give_back":"",
+      "is_auto_give_back":"",
+      "clue_source":"",
+      "last_update":"",
+      "last_message":"",
+      "give_back_times":""
     },
-    ...
+    {
+      "...":"..."
+    }
   ]
 }
 ```
@@ -686,8 +693,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -699,9 +706,9 @@ post-request: /api/v1.Clue/snatching_thread
 
 ```json
 {
-  token:"",
-  sales_id:"",
-  thread_id:""
+  "token":"",
+  "sales_id":"",
+  "thread_id":""
 }
 ```
 
@@ -709,7 +716,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -717,9 +724,9 @@ response: error
 
 ```json
 {
-  result:"fail",
-  request_refresh:"",
-  message:""
+  "result":"fail",
+  "request_refresh":"",
+  "message":""
 }
 ```
 
@@ -731,9 +738,9 @@ get-request: /api/v1.clue/info_for_returnClue
 
 ```json
 {
-  token:"",
-  staff_id: ,//抢单人的员工id
-  thread_id:""
+  "token":"",
+  "staff_id":"",  //抢单人的员工id
+  "thread_id":""
 }
 ```
 
@@ -772,8 +779,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -785,10 +792,10 @@ put-request: /bd/give_back_manual
 
 ```json
 {
-  token:"",
-  shop_id:"",
-  sales_id:"",
-  thread_id:""
+  "token":"",
+  "shop_id":"",
+  "sales_id":"",
+  "thread_id":""
 }
 ```
 
@@ -796,7 +803,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -804,8 +811,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -817,9 +824,9 @@ post-request: /api/v1.Client/close_thread
 
 ```json
 {
-  token:"",
-  sales_id:"",
-  thread_id:""
+  "token":"",
+  "sales_id":"",
+  "thread_id":""
 }
 ```
 
@@ -827,7 +834,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -835,8 +842,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -848,11 +855,11 @@ post-request: /api/v1.Client/exchange_Sales_thread
 
 ```json
 {
-  token:"",
-  staff_id:"",
-  thread_id:"",
-  origin_sales_id:"",
-  target_sales_id:""
+  "token":"",
+  "staff_id":"",
+  "thread_id":"",
+  "origin_sales_id":"",
+  "target_sales_id":""
 }
 ```
 
@@ -860,7 +867,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -868,8 +875,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -885,12 +892,12 @@ get-request: /bd/living_customs
 
 ```json
 {
-  token:"",
-  sales_id:"",
-  custom_name_like:"",
-  intentional_level:"",
-  page_size:"",
-  page_index:""
+  "token":"",
+  "sales_id":"",
+  "custom_name_like":"",
+  "intentional_level":"",
+  "page_size":"",
+  "page_index":""
 }
 ```
 
@@ -898,21 +905,23 @@ response: success
 
 ```json
 {
-  result:"ok",
-  page_size:"",
-  page_index:"",
-  threads:[
+  "result":"ok",
+  "page_size":"",
+  "page_index":"",
+  "threads":[
     {
-      id:"",
-      name:"",
-      avatar:"",
-      phone:"",
-      intentional_vehicle:"",
-      sales_id:"",
-      last_update:"",
-      last_message:""
+      "id":"",
+      "name":"",
+      "avatar":"",
+      "phone":"",
+      "intentional_vehicle":"",
+      "sales_id":"",
+      "last_update":"",
+      "last_message":""
     },
-    ...
+    {
+      "...":"..."
+    }
   ]
 }
 ```
@@ -921,8 +930,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -934,9 +943,9 @@ get-request: /bd/custom
 
 ```json
 {
-  token:"",
-  sales_id:"",
-  thread_id:""
+  "token":"",
+  "sales_id":"",
+  "thread_id":""
 }
 ```
 
@@ -944,38 +953,40 @@ response: success
 
 ```json
 {
-  result:"ok",
-  id:"",
-  custom_unionid:"",
-  name:"",
-  avatar:"",
-  phone:"",
-  intentional_vehicle:{
-    model_id:"",
-    full_name:""
+  "result":"ok",
+  "id":"",
+  "custom_unionid":"",
+  "name":"",
+  "avatar":"",
+  "phone":"",
+  "intentional_vehicle":{
+    "model_id":"",
+    "full_name":""
   },
-  schema_id:"",
-  is_schema_computed:"",
-  is_realname_audited:"",
-  status:"",
-  audit_notice:{
-    audit_id:"",
-    result:"",
-    reason:"",
-    message:"",
-    show_tips:""
+  "schema_id":"",
+  "is_schema_computed":"",
+  "is_realname_audited":"",
+  "status":"",
+  "audit_notice":{
+    "audit_id":"",
+    "result":"",
+    "reason":"",
+    "message":"",
+    "show_tips":""
   },
-  follow_up_records:[
+  "follow_up_records":[
     {
-      sales_id:"",
-      sales_name:"",
-      sales_avatar:"",
-      time:"",
-      method:"",
-      intention_level:"",
-      message:""
+      "sales_id":"",
+      "sales_name":"",
+      "sales_avatar":"",
+      "time":"",
+      "method":"",
+      "intention_level":"",
+      "message":""
     },
-    ...
+    {
+      "...":"..."
+    }
   ]
 }
 ```
@@ -984,8 +995,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -997,10 +1008,10 @@ put-request: /api/v1/schema/switch
 
 ```json
 {
-  token:"",
-  staff_id:"",
-  thread_id:"",
-  schema_id:""
+  "token":"",
+  "staff_id":"",
+  "thread_id":"",
+  "schema_id":""
 }
 ```
 
@@ -1008,7 +1019,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -1016,8 +1027,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -1029,18 +1040,18 @@ post-request: /bd/real_name_audit
 
 ```json
 {
-  token:"",
-  sales_id:"",
-  custom_unionid:"",
-  thread_id:"",
-  audit_info:{
-    realname:"",
-    id_card_no:"",
-    bank_no:"",
-    bank_bind_phone:"",
-    id_card_photo:"",
-    bank_card_photo:"",
-    driver_license_photo:
+  "token":"",
+  "sales_id":"",
+  "custom_unionid":"",
+  "thread_id":"",
+  "audit_info":{
+    "realname":"",
+    "id_card_no":"",
+    "bank_no":"",
+    "bank_bind_phone":"",
+    "id_card_photo":"",
+    "bank_card_photo":"",
+    "driver_license_photo":""
   }
 }
 ```
@@ -1049,24 +1060,26 @@ response: success
 
 ```json
 {
-  result:"ok",
-  thread_id:"",
-  schemas:[
+  "result":"ok",
+  "thread_id":"",
+  "schemas":[
     {
-      id:"",
-      is_current:"",
-      model_id:"",
-      model_name:"",
-      vehicle_full_name:"",
-      guidance_price:"",
-      first_payment:"",
-      month_supply_1st_year:"",
-      retainage:"",
-      month_supply_retainage_24m:"",
-      month_supply_retainage_36m:"",
-      update_time:""
+      "id":"",
+      "is_current":"",
+      "model_id":"",
+      "model_name":"",
+      "vehicle_full_name":"",
+      "guidance_price":"",
+      "first_payment":"",
+      "month_supply_1st_year":"",
+      "retainage":"",
+      "month_supply_retainage_24m":"",
+      "month_supply_retainage_36m":"",
+      "update_time":""
     },
-    ...
+    {
+      "...":"..."
+    }
   ]
 }
 ```
@@ -1075,8 +1088,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -1088,13 +1101,13 @@ post-request: /bd/audit_pics
 
 ```json
 {
-  token:"",
-  sales_id:"1",
-  thread_id:"2",
-  bank_no:"6217003810020833938"
-  id_card_photo:"",
-  bank_card_photo:"",
-  driver_license_photo:
+  "token":"",
+  "sales_id":"1",
+  "thread_id":"2",
+  "bank_no":"6217003810020833938",
+  "id_card_photo":"",
+  "bank_card_photo":"",
+  "driver_license_photo":""
 }
 ```
 
@@ -1102,7 +1115,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -1110,8 +1123,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -1123,13 +1136,13 @@ put-request: /bd/follow_up_record
 
 ```json
 {
-  token:"",
-  sale_id:"",
-  thread_id:"",
-  follow_up_record:{
-    method:"",
-    intention_level:"",
-    message:""
+  "token":"",
+  "sale_id":"",
+  "thread_id":"",
+  "follow_up_record":{
+    "method":"",
+    "intention_level":"",
+    "message":""
   }
 }
 ```
@@ -1138,7 +1151,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -1146,8 +1159,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -1159,10 +1172,10 @@ delete-request: /bd/delete_record
 
 ```json
 {
-  token:"",
-  sales_id:"",
-  thread_id:"",
-  follow_up_id:""
+  "token":"",
+  "sales_id":"",
+  "thread_id":"",
+  "follow_up_id":""
 }
 ```
 
@@ -1170,7 +1183,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -1178,8 +1191,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -1190,12 +1203,12 @@ post-request: /bd/schema_audit
 
 ```json
 {
-  token:"",
-  wxxid:"",
-  sales_id:"",
-  thread_id:"",
-  credit_info_id:"",
-  schema_id:""
+  "token":"",
+  "wxxid":"",
+  "sales_id":"",
+  "thread_id":"",
+  "credit_info_id":"",
+  "schema_id":""
 }
 ```
 
@@ -1203,7 +1216,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -1211,8 +1224,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -1224,8 +1237,8 @@ post-request: /api/v1/audit_notice/dismiss
 
 ```json
 {
-  token:"",
-  audit_id:""
+  "token":"",
+  "audit_id":""
 }
 ```
 
@@ -1233,7 +1246,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -1241,8 +1254,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -1254,11 +1267,11 @@ post-request: /api/v1/services_fee_received
 
 ```json
 {
-  token:"",
-  wxxid:"",
-  sales_id:"",
-  thread_id:"",
-  schema_id:""
+  "token":"",
+  "wxxid":"",
+  "sales_id":"",
+  "thread_id":"",
+  "schema_id":""
 }
 ```
 
@@ -1266,7 +1279,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -1274,8 +1287,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -1287,12 +1300,12 @@ get-request: /api/v1/customs/history
 
 ```json
 {
-  token:"",
-  sales_id:"",
-  custom_name_like:"",
-  date_range:"", // data range: yesterday, last-week, last-month
-  page_size:"",
-  page_index:""
+  "token":"",
+  "sales_id":"",
+  "custom_name_like":"",
+  "date_range":"", 				// data range: yesterday, last-week, last-month
+  "page_size":"",
+  "page_index":""
 }
 ```
 
@@ -1300,21 +1313,23 @@ response: success
 
 ```json
 {
-  result:"ok",
-  page_size:"",
-  page_index:"",
-  threads:[
+  "result":"ok",
+  "page_size":"",
+  "page_index":"",
+  "threads":[
     {
-      id:"",
-      name:"",
-      avatar:"",
-      phone:"",
-      intentional_vehicle:"",
-      sales_id:"",
-      last_update:"",
-      last_message:""
+      "id":"",
+      "name":"",
+      "avatar":"",
+      "phone":"",
+      "intentional_vehicle":"",
+      "sales_id":"",
+      "last_update":"",
+      "last_message":""
     },
-    ...
+    {
+      "...":"..."
+    }
   ]
 }
 ```
@@ -1323,8 +1338,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -1340,9 +1355,9 @@ get-request: /api/v1/schemas
 
 ```json
 {
-  token:"",
-  model_name_like:"",
-  thread_id:""
+  "token":"",
+  "model_name_like":"",
+  "thread_id":""
 }
 ```
 
@@ -1350,23 +1365,25 @@ response: success
 
 ```json
 {
-  result:"ok",
-  thread_id:"",
-  schemas:[
+  "result":"ok",
+  "thread_id":"",
+  "schemas":[
     {
-      id:"",
-      is_current:"",
-      model:{
-        id:"",
-        name:"",
-        guide_price:"",
-        market_price:""
+      "id":"",
+      "is_current":"",
+      "model":{
+        "id":"",
+        "name":"",
+        "guide_price":"",
+        "market_price":""
       },
-      first_payment:"",
-      month_supply_1st_year:"",
-      update_time:""
+      "first_payment":"",
+      "month_supply_1st_year":"",
+      "update_time":""
     },
-    ...
+    {
+      "...":"..."
+    }
   ]
 }
 ```
@@ -1375,8 +1392,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -1388,40 +1405,40 @@ post-request: /api/v1/schema/upsert
 
 ```json
 {
-  token:"",
-  wxxid:"",
-  sales_id:"",
-  thread_id:"",
-  schema_id:"", 					// just set it when update
-  is_current:"",
+  "token":"",
+  "wxxid":"",
+  "sales_id":"",
+  "thread_id":"",
+  "schema_id":"", 						// just set it when update
+  "is_current":"",
 
-  model_id:"",						// 车型ID
+  "model_id":"",						// 车型ID
   
-  settled_city:"",					// 落户地
-  market_price:"",					// 采购行情价
+  "settled_city":"",					// 落户地
+  "market_price":"",					// 采购行情价
   
-  upstream_invoice_type:"",			// 上游发票类型
-  upstream_invoice_price:"",		// 上游发票额
+  "upstream_invoice_type":"",			// 上游发票类型
+  "upstream_invoice_price":"",			// 上游发票额
   
-  sales_price:"",					// 实际销售价
-  invoice_price:"",					// 最终落户发票价
+  "sales_price":"",						// 实际销售价
+  "invoice_price":"",					// 最终落户发票价
   
-  profit_financing:"",				// 经销商利润加融
+  "profit_financing":"",				// 经销商利润加融
   
-  freight:"",						// 运费
-  freight_invoice:"",				// 运费发票
-  decoration:"",					// 装饰费
-  decoration_invoice:"",			// 装饰费发票
+  "freight":"",							// 运费
+  "freight_invoice":"",					// 运费发票
+  "decoration":"",						// 装饰费
+  "decoration_invoice":"",				// 装饰费发票
   
-  purchase_tax:"",                  // 购置税
-  vav_tax:"",                       // 车船税
-  strong_insurance:"",              // 交强险
-  commercial_insurance:"",			// 商业险
+  "purchase_tax":"",                  	// 购置税
+  "vav_tax":"",                       	// 车船税
+  "strong_insurance":"",              	// 交强险
+  "commercial_insurance":"",			// 商业险
 
-  first_payment:"",					// 首付
-  retainage:"",						// 尾款
+  "first_payment":"",					// 首付
+  "retainage":"",						// 尾款
   
-  update_time:""
+  "update_time":""
 }
 ```
 
@@ -1429,7 +1446,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -1437,8 +1454,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -1450,8 +1467,8 @@ get-request: /api/v1/schema
 
 ```json
 {
-  token:"",
-  schema_id:""
+  "token":"",
+  "schema_id":""
 }
 ```
 
@@ -1459,64 +1476,64 @@ response: success
 
 ```json
 {
-  result:"ok",
-  thread_id:"",                         // 关联的线索ID
-  car:{
-    brand:"",							// 品牌
-    serial:"",							// 车系
-    model_id:"",						// 车型ID
-    model_name:"",						// 车型名
-    seat:"",							// 座位数
-    liter:"",							// 排量
-    guide_price:"",						// 指导价
-    market_price:"",					// 采购行情价
-    logo:""								// 车型图片
+  "result":"ok",
+  "thread_id":"",                         // 关联的线索ID
+  "car":{
+    "brand":"",							// 品牌
+    "serial":"",							// 车系
+    "model_id":"",						// 车型ID
+    "model_name":"",						// 车型名
+    "seat":"",							// 座位数
+    "liter":"",							// 排量
+    "guide_price":"",						// 指导价
+    "market_price":"",					// 采购行情价
+    "logo":""								// 车型图片
   },
-  schema:{
+  "schema":{
   
-    settled_city:"",                    // 落户地
+    "settled_city":"",                    // 落户地
 
-    upstream_invoice_type:"",           // 上游发票类型
-    upstream_invoice_price:"",          // 上游发票额
-    sales_price:"",                     // 实际销售价
-    invoice_price:"",                   // 最终落户发票额
+    "upstream_invoice_type":"",           // 上游发票类型
+    "upstream_invoice_price":"",          // 上游发票额
+    "sales_price":"",                     // 实际销售价
+    "invoice_price":"",                   // 最终落户发票额
     
-    total_price:"",                     // 打包价
-    total_financing:"",                 // 融资总额
-    first_payment:"",                   // 首付
-    retainage:"",                       // 一年后的尾款
+    "total_price":"",                     // 打包价
+    "total_financing":"",                 // 融资总额
+    "first_payment":"",                   // 首付
+    "retainage":"",                       // 一年后的尾款
     
     // 采购附加费加融，除下列项外，还要计算：实际销售价超过最终落户票的金额部分
     
-    profit_financing:"",                // 经销商利润加融
-    freight:"",                         // 运费
-    freight_invoice:"",                 // 运费发票
-    decoration:"",                      // 附加装饰费
-    decoration_invoice:"",              // 装饰费发票
+    "profit_financing":"",                // 经销商利润加融
+    "freight":"",                         // 运费
+    "freight_invoice":"",                 // 运费发票
+    "decoration":"",                      // 附加装饰费
+    "decoration_invoice":"",              // 装饰费发票
     
-    buying_selling_tax:"",              // 进销税费成本加融：自动计算
+    "buying_selling_tax":"",              // 进销税费成本加融：自动计算
     
-    financial_cost:"",                  // 财务成本
+    "financial_cost":"",                  // 财务成本
     
-    purchase_tax:"",                    // 购置税
-    vav_tax:"",                         // 车船税
-    strong_insurance:"",                // 交强险
-    commercial_insurance:"",
+    "purchase_tax":"",                    // 购置税
+    "vav_tax":"",                         // 车船税
+    "strong_insurance":"",                // 交强险
+    "commercial_insurance":"",
     
     // 其它附加费加融
     
-    gps_installation_fee:"",            // GPS安装费
-    etc_fee:"",                         // ETC费用
-    loss_contact_insurance:"",          // 失联险
+    "gps_installation_fee":"",            // GPS安装费
+    "etc_fee":"",                         // ETC费用
+    "loss_contact_insurance":"",          // 失联险
     
     // 运营成本费加融
     
-    reserve_profit:"",                  // 预留利润
-    charge_for_vehicle:"",              // 上牌费
-    open_shop_subsidy:"",               // 建店补贴
-    marketing_reward:"",                // 营销奖励
+    "reserve_profit":"",                  // 预留利润
+    "charge_for_vehicle":"",              // 上牌费
+    "open_shop_subsidy":"",               // 建店补贴
+    "marketing_reward":"",                // 营销奖励
     
-    financing_addition:""               // 新增加融（优化月供）    
+    "financing_addition":""               // 新增加融（优化月供）    
   }
 }
 ```
@@ -1525,8 +1542,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -1579,10 +1596,10 @@ delete-request: /bd/schema
 
 ```json
 {
-  token:"",
-  staff_id:"",
-  thread_id:"",
-  schema_id:""
+  "token":"",
+  "staff_id":"",
+  "thread_id":"",
+  "schema_id":""
 }
 ```
 
@@ -1590,7 +1607,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -1598,8 +1615,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -1609,56 +1626,15 @@ response: error
 
 
 
-### 1.货源首页的banner
+### 1.按车型查找货源
 
-get-request: /bd/supply_banners
-
-```json
-{
-  token:"",
-  sales_id:""
-}
-```
-
-response: success
+get-request: /api/index.php/calc/v1.operation/storage
 
 ```json
 {
-  result:"ok",
-  banners:[
-    {
-      id:"",
-      link:"",
-      image:"",
-      title:""
-    },
-    ...
-  ]
-}
-```
-
-response: error
-
-```json
-{
-  result:"fail",
-  message:""
-}
-```
-
-
-
-### 2.获取首页货源列表
-
-get-request: api/v1.supplies/get_goods_list
-
-```json
-{
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"page_index":"1",
-	"page_size":"6",
-	"model_id":"",
-	"city":""
+  "token":"",
+  "model_id":"",
+  "city":""
 }
 ```
 
@@ -1666,28 +1642,13 @@ response normal:
 
 ```json
 {
-    "result": "ok",
-    "supplies": [
-        {
-            "id": 8,
-            "series_pic": "http://seriespic.che300.com/60c821b0392deac4334266471e20aeac",
-            "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
-            "price": "350000",
-            "outer_color": "红色",
-            "inner_color": "卡其",
-            "city": "成都"
-        },
-        {
-            "id": 7,
-            "series_pic": "http://seriespic.che300.com/60c821b0392deac4334266471e20aeac",
-            "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
-            "price": "350000",
-            "outer_color": "红色",
-            "inner_color": "卡其",
-            "city": "成都"
-        }
-      .......
-    ]
+  "result":"ok",
+  "city":"",
+  "spec":"",
+  "amount":"",
+  "price":"",
+  "supplier":"",
+  "supplier_phone":""
 }
 ```
 
@@ -1702,21 +1663,14 @@ response error:
 
 
 
+### 2.货源首页的banner
 
-
-### 3.获取我的货源列表
-
-get-request: api/v1.supplies/get_list
+get-request: /bd/supply_banners
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"staff_id":"19",
-	"shop_id":"9",
-	"page_index":"1",
-	"page_size":"2",
-	"is_shelf_off":"",
-	"vehicle_name_like":"2017款"
+  "token":"",
+  "sales_id":""
 }
 ```
 
@@ -1724,6 +1678,69 @@ response: success
 
 ```json
 {
+  "result":"ok",
+  "banners":[
+    {
+      "id":"",
+      "link":"",
+      "image":"",
+      "title":""
+    },
+    {
+      "...":"..."
+    }
+  ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+<<<<<<< HEAD
+
+
+### 3.获取我的货源列表
+=======
+### 3.货源列表
+>>>>>>> 6c79e67523d9b60316403a7cbba74b27fc89dc50
+
+get-request: api/v1.supplies/get_list
+
+```json
+{
+<<<<<<< HEAD
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"staff_id":"19",
+	"shop_id":"9",
+	"page_index":"1",
+	"page_size":"2",
+	"is_shelf_off":"",
+	"vehicle_name_like":"2017款"
+=======
+  "token":"",
+  "city":"",
+  "shop_id":"",
+  "store_id":"",
+  "vehicle_name_like":"",
+  "page_size":"",
+  "page_index":""
+>>>>>>> 6c79e67523d9b60316403a7cbba74b27fc89dc50
+}
+```
+
+response: success
+
+```json
+{
+<<<<<<< HEAD
     "result": "ok",
     "supplies": [
         {
@@ -1746,6 +1763,27 @@ response: success
         }
       .......
     ]
+=======
+  "result":"ok",
+  "page_size":"",
+  "page_index":"",
+  "supplies":[
+    {
+      "id":"",
+      "is_mine":"",
+      "model_id":"",
+      "full_name":"",
+      "image":"",
+      "city":"",
+      "outer_color":"",
+      "inner_color":"",
+      "trade_price":""
+    },
+    {
+      "...":"..."
+    }
+  ]
+>>>>>>> 6c79e67523d9b60316403a7cbba74b27fc89dc50
 }
 ```
 
@@ -1753,8 +1791,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -1766,8 +1804,14 @@ get-request: api/v1.supplies/get_goods_info
 
 ```json
 {
+<<<<<<< HEAD
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
 	"supply_id":"3"
+=======
+  "token":"",
+  "sales_id":"",
+  "supply_id":""
+>>>>>>> 6c79e67523d9b60316403a7cbba74b27fc89dc50
 }
 ```
 
@@ -1775,6 +1819,7 @@ response: success
 
 ```json
 {
+<<<<<<< HEAD
     "result": "ok",
     "id": 3,
     "wxxid": 11,
@@ -1798,6 +1843,32 @@ response: success
     "is_shelf_off": 0,
     "query_number": 0,
     "series_pic": "http://seriespic.che300.com/60c821b0392deac4334266471e20aeac"
+=======
+  "result":"ok",
+  "supply_id":"",
+  "vehicle":{
+    "model_id":"",
+    "full_name":"",
+    "image":"",
+    "guidance_price":"",
+    "market_price":""
+  },
+  "supplier":{
+    "city":"",
+    "store":"",
+    "name":"",
+    "phone":""
+  },
+  "inventory":{
+    "outer_color":"",
+    "inner_color":"",
+    "amount":"",
+    "trade_price":"",
+    "invoice_type":"",
+    "invoice_price":"",
+    "formalities_delay_days":""
+  }
+>>>>>>> 6c79e67523d9b60316403a7cbba74b27fc89dc50
 }
 ```
 
@@ -1805,8 +1876,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -1818,9 +1889,15 @@ post-request: /bd/transportation_cost
 
 ```json
 {
+<<<<<<< HEAD
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
 	"from_city":"成都",
 	"to_city":"北京"
+=======
+  "token":"",
+  "from_city":"",
+  "to_city":""
+>>>>>>> 6c79e67523d9b60316403a7cbba74b27fc89dc50
 }
 ```
 
@@ -1828,8 +1905,13 @@ response: success
 
 ```json
 {
+<<<<<<< HEAD
     "result": "ok",
     "base_fee": "800"
+=======
+  "result":"ok",
+  "fee_of_car":""
+>>>>>>> 6c79e67523d9b60316403a7cbba74b27fc89dc50
 }
 ```
 
@@ -1837,8 +1919,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -1850,6 +1932,7 @@ post-request:api/v1.supplies/add_edit
 
 ```json
 {
+<<<<<<< HEAD
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
 	"supply_id":"",
 	"wxxid":"11",
@@ -1867,6 +1950,33 @@ post-request:api/v1.supplies/add_edit
 	"invoice_type":"ZZP",
 	"invoice_price":"3600",
 	"formalities_delay_days":"6"
+=======
+  "token":"",
+  "staff_id":"",
+  "supply_id":"", // just for update
+  "vehicle":{
+    "model_id":"",
+    "full_name":"",
+    "image":"",
+    "guidance_price":"",
+    "market_price":""
+  },
+  "supplier":{
+    "city":"",
+    "store":"",
+    "name":"",
+    "phone":""
+  },
+  "inventory":{
+    "outer_color":"",
+    "inner_color":"",
+    "amount":"",
+    "trade_price":"",
+    "invoice_type":"",
+    "invoice_price":"",
+    "formalities_delay_days":""
+  }
+>>>>>>> 6c79e67523d9b60316403a7cbba74b27fc89dc50
 }
 ```
 
@@ -1874,7 +1984,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -1882,8 +1992,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -1895,9 +2005,17 @@ post-request: api/v1.supplies/edit_shelves_type
 
 ```json
 {
+<<<<<<< HEAD
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
 	"supply_ids":["1","2"],
 	"is_shelf_off":"1"
+=======
+  "token":"",
+  "staff_id":"",
+  "shop_id":"",
+  "supply_ids":[],
+  "is_shelf_off":""
+>>>>>>> 6c79e67523d9b60316403a7cbba74b27fc89dc50
 }
 ```
 
@@ -1905,7 +2023,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -1913,8 +2031,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -1926,9 +2044,16 @@ post-request: /api/v1.supplies/del
 
 ```json
 {
+<<<<<<< HEAD
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
 	"supply_ids":["1","2"],
 	"is_shelf_off":"1"
+=======
+  "token":"",
+  "staff_id":"",
+  "shop_id":"",
+  "supply_ids":[]
+>>>>>>> 6c79e67523d9b60316403a7cbba74b27fc89dc50
 }
 ```
 
@@ -1936,7 +2061,7 @@ response: success
 
 ```json
 {
-  result:"ok"
+  "result":"ok"
 }
 ```
 
@@ -1944,8 +2069,8 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
 
@@ -1977,7 +2102,9 @@ response normal:
       "logo":"",
       "letter_head":""
     },
-    ...
+    {
+      "...":"..."
+    }
   ]
 }
 ```
@@ -2018,10 +2145,14 @@ response normal:
           "name":"",
           "letter_head":""
         },
-        ...
+        {
+          "...":"..."
+        }
       ]
     },
-    ...
+    {
+      "...":"..."
+    }
   ]
 }
 ```
@@ -2068,7 +2199,9 @@ response normal:
           "gear":"",
           "liter":""
         },
-        ...
+        {
+          "...":"..."
+        }
       ]
     }
   ]
@@ -2156,9 +2289,11 @@ response normal:
     "基本参数":{
       "最高车速km/h":"217",
       "厂商":"奥迪",
-      ...
+      "...":"..."
     },
-    ...
+    "...":{
+      "...":"..."
+    }
   }
 }
 ```
@@ -2196,7 +2331,9 @@ response normal:
       "name":"",
       "letter_head":""
     },
-    ...
+    {
+      "...":"..."
+    }
   ]
 }
 ```
@@ -2221,8 +2358,8 @@ post-request: /api/v1/bg_login
 
 ```json
 {
-  username:"",
-  password:""
+  "username":"",
+  "password":""
 }
 ```
 
@@ -2230,9 +2367,8 @@ response: success
 
 ```json
 {
-  result:"ok",
-  token:"",
-  
+  "result":"ok",
+  "token":""
 }
 ```
 
@@ -2240,7 +2376,7 @@ response: error
 
 ```json
 {
-  result:"fail",
-  message:""
+  "result":"fail",
+  "message":""
 }
 ```
