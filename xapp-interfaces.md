@@ -563,43 +563,6 @@ response: error
 }
 ```
 
-### 15. 客户认证绑定
-
-post-request: api/v1.user/staff_binding
-
-```json
-{
-	"staff_id":"32",  
-	"name":"老王",
-	"js_code":"003HEhfE0mPJJd2ldPiE00vvfE0HEhfq",
-"avatar":"https://wx.qlogo.cn/mmopen/vi_32/H9rLPuz4FpphVvGfrLia0LpPCFozd6N2lWtnElTg9iaKkb8ptlCUiasfKhkz63Cka4IgSzVnWqCGBMuN2dvZyLgtA/0",
-	"check_key":"54934727d8e7caf7bd13f55bd503d3bf" //MD5(staff_id+name+js_code+avatar+201712(当前年月))
-}
-```
-
-response: success
-
-```json
-{
-  result:"ok"
-}
-```
-
-response: error
-
-```json
-{
-  result:"fail",
-  message:""
-}
-```
-
-
-
-
-
-
-
 
 
 ## 二、线索管理
@@ -608,7 +571,7 @@ response: error
 
 ### 1. 线索计数
 
-get-request: /api/v1.Clue/thread_amount
+post-request: /api/v1.Clue/thread_amount
 
 ```json
 {
@@ -640,7 +603,7 @@ response: error
 
 ### 2. 线索列表
 
-get-request: /api/v1.Clue/threads
+post-request: /api/v1.Clue/threads
 
 ```json
 {
@@ -785,7 +748,7 @@ response: error
 
 ### 5. 手动返还客户线索
 
-put-request: /api/v1.Client/give_back_manual
+post-request: /api/v1.Client/give_back_manual
 
 ```json
 {
@@ -817,7 +780,7 @@ response: error
 
 ### 6. 关闭线索
 
-put-request: /api/v1.Client/close_thread
+post-request: /api/v1.Client/close_thread
 
 ```json
 {
@@ -848,7 +811,7 @@ response: error
 
 ### 7. 切换线索的销售顾问
 
-put-request: /api/v1.Client/exchange_Sales_thread
+post-request: /api/v1.Client/exchange_Sales_thread
 
 ```json
 {
@@ -1788,4 +1751,3 @@ response: error
   message:""
 }
 ```
-
