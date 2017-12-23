@@ -242,15 +242,15 @@ response: success
 ```json
 {
     "result": "ok",
-    "id": 9,
-    "wxxid": 11,
-    "name": "奔腾一汽",
-    "phone": "18111674220",
+    "id": 21,
+    "master_staff_id": 33,
+    "shop_name": "奔腾一汽",
+    "master_name": "曾小小",
     "city": "四川省成都市高新区",
-    "address": "银泰城",
+    "address": "高新区天府三街",
+    "phone": "18111674220",
     "logo": "https://wx.qlogo.cn/mmopen/vi_32/H9rLPuz4FpphVvGfrLia0LpPCFozd6N2lWtnElTg9iaKkb8ptlCUiasfKhkz63Cka4IgSzVnWqCGBMuN2dvZyLgtA/0",
-    "introduction": "申请店长",  
-    "create_time": "2017-12-15 14:42:37",
+    "create_time": "2017-12-22 18:42:24",
     "is_head_shop": 0
 }
 ```
@@ -259,7 +259,8 @@ response: error
 
 ```json
 {
-  result:"fail",
+  	"result":"fail",
+  	"message":"",
 }
 ```
 
