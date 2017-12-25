@@ -965,7 +965,7 @@ get-request: /api/v1/customs/following
   "token":"",
   "sales_id":"",
   "req_all_customs":"",		// 1: request all following customs of shop by master
-  							// 0: request customs following by master
+  							// 0: request customs following by sales
   "custom_name_like":"",
   "intentional_level":"",
   "page_size":"",
@@ -1009,7 +1009,58 @@ response: error
 
 
 
-### 2.客户详情
+### 2.历史客户列表
+
+get-request: /api/v1/customs/history
+
+```json
+{
+  "token":"",
+  "sales_id":"",
+  "custom_name_like":"",
+  "date_range":"", 				// data range: yesterday, last-week, last-month
+  "page_size":"",
+  "page_index":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "page_size":"",
+  "page_index":"",
+  "threads":[
+    {
+      "id":"",
+      "name":"",
+      "avatar":"",
+      "phone":"",
+      "intentional_vehicle":"",
+      "sales_id":"",
+      "last_update":"",
+      "last_message":""
+    },
+    {
+      "...":"..."
+    }
+  ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 3.客户详情
 
 get-request: /api/v1/custom
 
@@ -1074,7 +1125,7 @@ response: error
 
 
 
-### 3.切换计算方案
+### 4.切换计算方案
 
 put-request: /api/v1/schema/switch
 
@@ -1106,68 +1157,7 @@ response: error
 
 
 
-### 4.实名认证
-
-post-request: /bd/real_name_audit
-
-```json
-{
-  "token":"",
-  "sales_id":"",
-  "custom_unionid":"",
-  "thread_id":"",
-  "audit_info":{
-    "realname":"",
-    "id_card_no":"",
-    "bank_no":"",
-    "bank_bind_phone":"",
-    "id_card_photo":"",
-    "bank_card_photo":"",
-    "driver_license_photo":""
-  }
-}
-```
-
-response: success
-
-```json
-{
-  "result":"ok",
-  "thread_id":"",
-  "schemas":[
-    {
-      "id":"",
-      "is_current":"",
-      "model_id":"",
-      "model_name":"",
-      "vehicle_full_name":"",
-      "guidance_price":"",
-      "first_payment":"",
-      "month_supply_1st_year":"",
-      "retainage":"",
-      "month_supply_retainage_24m":"",
-      "month_supply_retainage_36m":"",
-      "update_time":""
-    },
-    {
-      "...":"..."
-    }
-  ]
-}
-```
-
-response: error
-
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-
-
-### 4.2 实名认证图片上传
+### 5.实名认证图片上传
 
 post-request: /bd/audit_pics
 
@@ -1202,7 +1192,48 @@ response: error
 
 
 
-### 5.添加跟进
+### 6.实名认证
+
+post-request: /bd/real_name_audit
+
+```json
+{
+  "token":"",
+  "sales_id":"",
+  "custom_unionid":"",
+  "thread_id":"",
+  "audit_info":{
+    "realname":"",
+    "id_card_no":"",
+    "bank_no":"",
+    "bank_bind_phone":"",
+    "id_card_photo":"",
+    "bank_card_photo":"",
+    "driver_license_photo":""
+  }
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 7.添加跟进
 
 put-request: /bd/follow_up_record
 
@@ -1238,7 +1269,7 @@ response: error
 
 
 
-### 6.删除自己的跟进记录
+### 8.删除自己的跟进记录
 
 delete-request: /bd/delete_record
 
@@ -1269,7 +1300,8 @@ response: error
 ```
 
 
-### 7.提交审核
+
+### 9.提交审核
 
 post-request: /bd/schema_audit
 
@@ -1303,7 +1335,7 @@ response: error
 
 
 
-### 8.关闭审核通知
+### 10.关闭审核通知
 
 post-request: /api/v1/audit_notice/dismiss
 
@@ -1333,7 +1365,7 @@ response: error
 
 
 
-### 9.确认收到服务费
+### 11.确认收到服务费
 
 post-request: /api/v1/services_fee_received
 
@@ -1352,57 +1384,6 @@ response: success
 ```json
 {
   "result":"ok"
-}
-```
-
-response: error
-
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-
-
-### 10.历史客户列表
-
-get-request: /api/v1/customs/history
-
-```json
-{
-  "token":"",
-  "sales_id":"",
-  "custom_name_like":"",
-  "date_range":"", 				// data range: yesterday, last-week, last-month
-  "page_size":"",
-  "page_index":""
-}
-```
-
-response: success
-
-```json
-{
-  "result":"ok",
-  "page_size":"",
-  "page_index":"",
-  "threads":[
-    {
-      "id":"",
-      "name":"",
-      "avatar":"",
-      "phone":"",
-      "intentional_vehicle":"",
-      "sales_id":"",
-      "last_update":"",
-      "last_message":""
-    },
-    {
-      "...":"..."
-    }
-  ]
 }
 ```
 
