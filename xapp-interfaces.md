@@ -1856,6 +1856,7 @@ response: success
             "outer_color": "红色",
             "inner_color": "卡其",
             "city": "成都"
+          	"is_shelf_off":"0"
         },
         {
             "id": 7,
@@ -1913,7 +1914,7 @@ response: success
     "outer_color": "红色",
     "inner_color": "卡其",
     "price": "350000",
-    "invoice_type": "ZZP",
+    "invoice_type": "ZZP", //发票类型 ZZP:增值税发票  LHP:落户发票
     "invoice_price": "3600",
     "formalities_delay_days": 6,
     "create_time": "2017-12-18 15:19:37",
@@ -1954,7 +1955,7 @@ post-request:api/v1.supplies/add_edit
 	"outer_color":"红色",
 	"inner_color":"卡其",
 	"price":"350000",
-	"invoice_type":"ZZP",
+	"invoice_type":"ZZP", //发票类型 ZZP:增值税发票  LHP:落户发票
 	"invoice_price":"3600",
 	"formalities_delay_days":"6"
 }
