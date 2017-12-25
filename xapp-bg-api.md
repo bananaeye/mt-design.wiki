@@ -122,7 +122,7 @@ response: error
 }
 ```
 
-### 3.获取审核列表
+### 3. 获取审核列表
 
 get-request: api/v1.Operate_Audit/get_audit_list
 
@@ -161,4 +161,96 @@ response: error
 }
 ```
 
-### 
+### 4. 获取审核列表
+
+get-request: api/v1.Operate_Audit/get_audit_info
+
+```json
+{
+	"token":"75f08c13b588935fb15da5ce8198a5ee",
+	"page":"1",
+	"wxxid":"11",
+	"shop_id":"",
+	"keyword":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "data": [
+        {
+            "id": 1,
+            "vehicle_full_name": null,
+            "vehicle_pic": null,
+            "vehicle_guide_price": null,
+            "vehicle_market_price": null,
+            "first_payment": null,
+            "month_supply_1st_year": null,
+            "shop_name": null,
+            "staffs_name": null,
+            "staffs_phone": null,
+            "thread_name": null,
+            "thread_phone": null,
+            "id_card_photo": null,
+            "driver_license_photo": null
+        },
+   		......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+###   4. 获取审核详情
+
+get-request: api/v1.Operate_Audit/get_audit_info
+
+```json
+{
+	"token":"75f08c13b588935fb15da5ce8198a5ee",
+	"audit_id":"1"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "id": 1,
+    "vehicle_full_name": null,
+    "vehicle_pic": null,
+    "vehicle_guide_price": null,
+    "vehicle_market_price": null,
+    "first_payment": null,
+    "month_supply_1st_year": null,
+    "shop_name": null,
+    "staffs_name": null,
+    "staffs_phone": null,
+    "thread_name": null,
+    "thread_phone": null,
+    "id_card_photo": null,
+    "driver_license_photo": null
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+###  
