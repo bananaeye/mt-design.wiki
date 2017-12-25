@@ -985,6 +985,7 @@ response: success
       "avatar":"",
       "phone":"",
       "intentional_vehicle":"",
+      "intentional_level":"",
       "sales_id":"",
       "last_update":"",
       "last_message":""
@@ -1159,17 +1160,15 @@ response: error
 
 ### 5.实名认证图片上传
 
-post-request: /bd/audit_pics
+post-request: /api/v1/credit_register/upload_image
 
 ```json
 {
   "token":"",
-  "sales_id":"1",
-  "thread_id":"2",
-  "bank_no":"6217003810020833938",
-  "id_card_photo":"",
-  "bank_card_photo":"",
-  "driver_license_photo":""
+  "wxxid":"",
+  "custom_unionid":"",
+  "image_for":"",			// id_card / driver_license / bank_card
+  "file":""
 }
 ```
 
@@ -1177,7 +1176,10 @@ response: success
 
 ```json
 {
-  "result":"ok"
+  "result":"ok",
+  "credit_register_id":"",
+  "image_for":"",			// id_card / driver_license / bank_card
+  "preview_url":""
 }
 ```
 
@@ -1199,18 +1201,16 @@ post-request: /bd/real_name_audit
 ```json
 {
   "token":"",
-  "sales_id":"",
+  "wxxid":"",
+  "credit_register_id":"",	// if has image uploaded.
   "custom_unionid":"",
-  "thread_id":"",
-  "audit_info":{
-    "realname":"",
-    "id_card_no":"",
-    "bank_no":"",
-    "bank_bind_phone":"",
-    "id_card_photo":"",
-    "bank_card_photo":"",
-    "driver_license_photo":""
-  }
+  "realname":"",
+  "id_card_no":"",
+  "bank_no":"",
+  "bank_bind_phone":"",
+  "id_card_photo":"",
+  "bank_card_photo":"",
+  "driver_license_photo":""
 }
 ```
 
@@ -1218,27 +1218,7 @@ response: success
 
 ```json
 {
-  "result":"ok",
-  "thread_id":"",
-  "schemas":[
-    {
-      "id":"",
-      "is_current":"",
-      "model_id":"",
-      "model_name":"",
-      "vehicle_full_name":"",
-      "guidance_price":"",
-      "first_payment":"",
-      "month_supply_1st_year":"",
-      "retainage":"",
-      "month_supply_retainage_24m":"",
-      "month_supply_retainage_36m":"",
-      "update_time":""
-    },
-    {
-      "...":"..."
-    }
-  ]
+  "result":"ok"
 }
 ```
 
