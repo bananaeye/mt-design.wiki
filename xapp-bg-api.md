@@ -211,7 +211,7 @@ response: error
 }
 ```
 
-###   4. 获取审核详情
+###   5. 获取审核详情
 
 get-request: api/v1.Operate_Audit/get_audit_info
 
@@ -249,6 +249,36 @@ response: success
     "retainage": null,
     "month_supply_retainage_24m": null,
     "month_supply_retainage_36m": null
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 6. 修改审核状态
+
+post-request: v1.Operate_Audit/edit_audit_type
+
+```json
+{
+  "token":"75f08c13b588935fb15da5ce8198a5ee",
+  "audit_id":"1",
+  "type":"pause_by_credit" // auditing_2nd,pause_by_credit,stop_by_credit,pause_by_price
+}
+
+```
+
+response: success
+
+```json
+{
+  "result": "ok",
 }
 ```
 
