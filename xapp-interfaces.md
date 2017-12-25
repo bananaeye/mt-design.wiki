@@ -679,7 +679,7 @@ response: error
 
 ### 1.线索计数
 
-post-request: /api/v1.Clue/thread_amount
+post-request: /api/v1.Threads/thread_amount
 
 ```json
 {
@@ -772,7 +772,7 @@ response: error
 
 ### 3.抢线索
 
-post-request: /api/v1.Clue/snatching_thread
+post-request: /api/v1.Threads/snatching_thread
 
 ```json
 {
@@ -804,7 +804,7 @@ response: error
 
 ### 4.线索详情
 
-get-request: /api/v1.clue/info_for_returnClue
+get-request: /api/v1.Threads/info_for_returnClue
 
 ```json
 {
@@ -858,7 +858,7 @@ response: error
 
 ### 5.手动返还线索
 
-put-request: /bd/give_back_manual
+put-request: /api/v1.Threads/give_back_manual
 
 ```json
 {
@@ -890,7 +890,7 @@ response: error
 
 ### 6.关闭线索
 
-post-request: /api/v1.Client/close_thread
+post-request: /api/v1.Threads/close_thread
 
 ```json
 {
@@ -921,7 +921,7 @@ response: error
 
 ### 7.切换线索的销售顾问
 
-post-request: /api/v1.Client/exchange_Sales_thread
+post-request:/api/v1.Threads/exchange_Sales_thread
 
 ```json
 {
