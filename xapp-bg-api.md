@@ -1,4 +1,4 @@
-# 筑梦-小程序 API
+# 筑梦-后台
 
 
 
@@ -10,13 +10,14 @@
 
 
 
-### 1. 获取用户信息
+### 1. 登陆
 
-post-request: api/v1.admin_basics/get_user_info
+post-request: /api/v1.login/bg_login
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02"
+    "username": "admin",
+    "password": "7011ff49a7bf1cda8f534b9787a54533" //密码MD5加密
 }
 ```
 
@@ -25,11 +26,12 @@ response: success
 ```json
 {
     "result": "ok",
-    "name": "test_admin_xjt",
-    "description": "test_admin_xjt", //描述
-    "is_admin": 0, //是否是主管理员
-    "logo": "",
-    "wxxid": "11"
+    "token": "75f08c13b588935fb15da5ce8198a5ee",
+    "base_access": 1,
+    "user_management": 0,
+    "schema_audit": 0,
+    "order_management": 0,
+    "storage_management": 0
 }
 ```
 
@@ -37,74 +39,21 @@ response: error
 
 ```json
 {
-  result:"fail",
+  "result":"fail",
+  "message":""
 }
 ```
 
 
 
-### 2. 获取微信access_token
+## 二、审核管理
 
-post-request: api/v1.admin_basics/get_wx_access_token
+### 1. 获取合作商列表
 
-```json
-{
-	"token":"03cd0f9bf3fd705731b731af6d063b02"
-}
-```
-
-response: success
+get-request: api/v1.Operate_Audit/get_coo_merchant_list
 
 ```json
-{
-    "result": "ok",
-    "access_token": "5_AuySGHcNTnChl49VWzbs3bNYGEF-7a7zsf0uL-Z8ny4FJ2IhguM4hq2MDterGJgdNs3DVK8pHL5gq0RJ2s9Ltxy1v3ztIJDDA6M63yEQCH-4zqgNpU2KJhRUBy6RfRT2zvebrewQ9fvmh4zTTRHcAFAHFV"
-}
-```
 
-response: error
-
-```json
-{
-  	"result":"fail",
-  	"message":""
-}
-```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## 二、店铺管理
-
-
-
-### 1.获取列表
-
-post-request: api/v1.admin_shops/get_shops_list
-
-```json
-{
-	"token":"03cd0f9bf3fd705731b731af6d063b02"
-}
 ```
 
 response: success
@@ -112,36 +61,16 @@ response: success
 ```json
 {
     "result": "ok",
-    "request_list": [
+    "data": [
         {
-            "id": 1,
-            "name": "古月",
-            "phone": "13022223333",
-            "shop_name": "古月车坊",
-            "avatar": "https://wx.qlogo.cn/mmopen/vi_32/4CoLYYnwDBZxZV7bRWKZCMibHcj2MIpniaKuAoDNOUJDFpRA6e6icpwGq8lwW6YdkicSQiaMfg8EBcUslpKlnNjEdUA/0"
+            "wxxid": 9,
+            "name": "新江啼筑梦商城"
+        },
+        {
+            "wxxid": 10,
+            "name": "test_admin"
         },
       ......
-    ],
-    "pass_list": [
-        {
-            "id": 13,
-            "shop_name": "总店",
-            "master_name": null,
-            "phone": "",
-            "logo": null,
-            "is_head_shop": 1,
-            "sales_number": 0
-        },
-        {
-            "id": 14,
-            "shop_name": "啦啦啦",
-            "master_name": "曾哒哒",
-            "phone": "18111674222",
-            "logo": "https://wx.qlogo.cn/mmopen/vi_32/H9rLPuz4FpphVvGfrLia0LpPCFozd6N2lWtnElTg9iaKkb8ptlCUiasfKhkz63Cka4IgSzVnWqCGBMuN2dvZyLgtA/0",
-            "is_head_shop": 0,
-            "sales_number": 1
-        },
-       ......
     ]
 }
 ```
@@ -150,60 +79,18 @@ response: error
 
 ```json
 {
-  result:"fail",
+  "result":"fail",
+  "message":""
 }
 ```
 
+### 2. 获取店铺列表
 
-
-### 2.获取审核店铺详情审核
-
-post-request: api/v1.admin_shops/get_applies_shop_info
+get-request: api/v1.Operate_Audit/get_shop_list
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"applies_shop_id":"8"
-}
-```
-
-response: success
-
-```json
-{
-    "result": "ok",
-    "id": 8,
-    "create_time": "2017-12-22 10:24:11",
-    "shop_name": "南方梦想车",
-    "city": "广东省深圳市福田区",
-    "master_name": "赖敏",
-   "avatar": "https://wx.qlogo.cn/mmopen/vi_32/IBK29XEnJYhAGe13DVEibUXhYib1ib8WrRnwWI8QCUX4lu2ibFC1bamrhvdvicncb0lkNKVusrNnLaxVbia7dS3b3R1Q/0",
-    "phone": "18628280266",
-    "address": "副天店",
-    "introduction": "基地及覅"
-}
-```
-
-response: error
-
-```json
-{
-  	"result":"fail",
-  	"message":""
-}
-```
-
-
-
-### 3.审核店铺
-
-post-request: api/v1.admin_shops/audit_shop
-
-```json
-{
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"applies_shop_id":"7", //审核表id
-	"approved":"0" //审核状态 0:拒绝 1通过
+	"wxxid":"11"
 }
 ```
 
@@ -212,6 +99,17 @@ response: success
 ```json
 {
     "result": "ok",
+    "data": [
+        {
+            "shop_id": 26,
+            "name": "总店"
+        },
+        {
+            "shop_id": 27,
+            "name": "长安街1号"
+        },
+    ......
+    ]
 }
 ```
 
@@ -219,21 +117,19 @@ response: error
 
 ```json
 {
-  	"result":"fail",
-  	"message":""
+  "result":"fail",
+  "message":""
 }
 ```
 
+### 3. 获取审核列表
 
-
-### 4.获取通过审核店铺详情
-
-post-request: api/v1.admin_shops/get_shops_info
+get-request: api/v1.Operate_Audit/get_audit_list
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"shop_id":"9"
+  	"token":""
+	"wxxid":"11"
 }
 ```
 
@@ -242,16 +138,17 @@ response: success
 ```json
 {
     "result": "ok",
-    "id": 21,
-    "master_staff_id": 33,
-    "shop_name": "奔腾一汽",
-    "master_name": "曾小小",
-    "city": "四川省成都市高新区",
-    "address": "高新区天府三街",
-    "phone": "18111674220",
-    "logo": "https://wx.qlogo.cn/mmopen/vi_32/H9rLPuz4FpphVvGfrLia0LpPCFozd6N2lWtnElTg9iaKkb8ptlCUiasfKhkz63Cka4IgSzVnWqCGBMuN2dvZyLgtA/0",
-    "create_time": "2017-12-22 18:42:24",
-    "is_head_shop": 0
+    "data": [
+        {
+            "shop_id": 26,
+            "name": "总店"
+        },
+        {
+            "shop_id": 27,
+            "name": "长安街1号"
+        },
+    ......
+    ]
 }
 ```
 
@@ -259,27 +156,22 @@ response: error
 
 ```json
 {
-  	"result":"fail",
-  	"message":"",
+  "result":"fail",
+  "message":""
 }
 ```
 
+### 4. 获取审核列表
 
-
-### 5.编辑店铺
-
-post-request: api/v1.admin_shops/edit
+get-request: api/v1.Operate_Audit/get_audit_info
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"shop_id":"22",
-	"shop_name":"西南第一店",
-	"city":"上海市,上海市,徐汇区",
-	"address":"中山路1号",
-	"introduction":"店铺介绍店铺介绍店铺介绍店铺介绍店铺介绍店铺介绍店铺介绍店铺介绍店铺介绍",	
-	"phone":"18628280266",
-	"master_name":"赖店长"
+	"token":"75f08c13b588935fb15da5ce8198a5ee",
+	"page":"1",
+	"wxxid":"11",
+	"shop_id":"",
+	"keyword":""
 }
 ```
 
@@ -288,6 +180,25 @@ response: success
 ```json
 {
     "result": "ok",
+    "data": [
+        {
+            "id": 1,
+            "vehicle_full_name": null,
+            "vehicle_pic": null,
+            "vehicle_guide_price": null,
+            "vehicle_market_price": null,
+            "first_payment": null,
+            "month_supply_1st_year": null,
+            "shop_name": null,
+            "staffs_name": null,
+            "staffs_phone": null,
+            "thread_name": null,
+            "thread_phone": null,
+            "id_card_photo": null,
+            "driver_license_photo": null
+        },
+   		......
+    ]
 }
 ```
 
@@ -295,19 +206,19 @@ response: error
 
 ```json
 {
-  	"result":"fail",
-  	"message":"",
+  "result":"fail",
+  "message":""
 }
 ```
 
-### 6.删除店铺
+###   4. 获取审核详情
 
-post-request: api/v1.admin_shops/del_shop
+get-request: api/v1.Operate_Audit/get_audit_info
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"shop_id":"9"
+	"token":"75f08c13b588935fb15da5ce8198a5ee",
+	"audit_id":"1"
 }
 ```
 
@@ -316,6 +227,20 @@ response: success
 ```json
 {
     "result": "ok",
+    "id": 1,
+    "vehicle_full_name": null,
+    "vehicle_pic": null,
+    "vehicle_guide_price": null,
+    "vehicle_market_price": null,
+    "first_payment": null,
+    "month_supply_1st_year": null,
+    "shop_name": null,
+    "staffs_name": null,
+    "staffs_phone": null,
+    "thread_name": null,
+    "thread_phone": null,
+    "id_card_photo": null,
+    "driver_license_photo": null
 }
 ```
 
@@ -323,11 +248,9 @@ response: error
 
 ```json
 {
-  	"result":"fail",
-    "message":""
+  "result":"fail",
+  "message":""
 }
 ```
 
 ###  
-
-
