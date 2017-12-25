@@ -1202,7 +1202,7 @@ response: error
 
 ### 5.添加跟进
 
-put-request: /bd/follow_up_record
+put-request:  /api/v1.Threads/follow_up_record
 
 ```json
 {
