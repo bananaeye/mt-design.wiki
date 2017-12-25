@@ -1850,6 +1850,7 @@ response: success
     "supplies":[
         {
             "id": 8,
+          	"store_name":"一号仓库",
             "series_pic": "",
             "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
             "price": "350000",
@@ -1859,6 +1860,7 @@ response: success
         },
         {
             "id": 7,
+            "store_name":"一号仓库",
             "series_pic": "",
             "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
             "price": "350000",

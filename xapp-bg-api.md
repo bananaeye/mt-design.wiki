@@ -228,19 +228,27 @@ response: success
 {
     "result": "ok",
     "id": 1,
+    "status": "prepare", //状态 'prepare','auditing_1st','auditing_2nd','pass'
+    "not_pass_reason": "", //未通过原因 'pause_by_credit','stop_by_credit','pause_by_price'
+    "shop_name": null,
+    "master_name": null,
+    "master_phone": null,
+    "thread_name": null,
+    "thread_phone": null,
+    "id_card_no": null,
+    "id_card_photo": null,
+    "bank_card_photo": null,
+    "driver_license_photo": null,
     "vehicle_full_name": null,
     "vehicle_pic": null,
     "vehicle_guide_price": null,
     "vehicle_market_price": null,
+    "price_1st_year": null,
     "first_payment": null,
     "month_supply_1st_year": null,
-    "shop_name": null,
-    "staffs_name": null,
-    "staffs_phone": null,
-    "thread_name": null,
-    "thread_phone": null,
-    "id_card_photo": null,
-    "driver_license_photo": null
+    "retainage": null,
+    "month_supply_retainage_24m": null,
+    "month_supply_retainage_36m": null
 }
 ```
 
