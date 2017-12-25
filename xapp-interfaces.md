@@ -984,7 +984,7 @@ response: success
       "name":"",
       "avatar":"",
       "phone":"",
-      "intentional_vehicle":"",
+      "model_name":"",
       "intentional_level":"",
       "sales_id":"",
       "last_update":"",
