@@ -711,7 +711,7 @@ response: error
 
 ### 2.线索列表
 
-post-request: /api/v1.Clue/threads
+post-request: /api/v1.Threads/threads
 
 ```json
 {
