@@ -128,45 +128,6 @@ get-request: api/v1.Operate_Audit/get_audit_list
 
 ```json
 {
-  	"token":""
-	"wxxid":"11"
-}
-```
-
-response: success
-
-```json
-{
-    "result": "ok",
-    "data": [
-        {
-            "shop_id": 26,
-            "name": "总店"
-        },
-        {
-            "shop_id": 27,
-            "name": "长安街1号"
-        },
-    ......
-    ]
-}
-```
-
-response: error
-
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-### 4. 获取审核列表
-
-get-request: api/v1.Operate_Audit/get_audit_info
-
-```json
-{
 	"token":"75f08c13b588935fb15da5ce8198a5ee",
 	"page":"1",
 	"wxxid":"11",
@@ -211,7 +172,7 @@ response: error
 }
 ```
 
-###   5. 获取审核详情
+###   4. 获取审核详情
 
 get-request: api/v1.Operate_Audit/get_audit_info
 
@@ -261,7 +222,7 @@ response: error
 }
 ```
 
-### 6. 修改审核状态
+### 5. 修改审核状态
 
 post-request: v1.Operate_Audit/edit_audit_type
 
