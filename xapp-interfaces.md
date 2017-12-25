@@ -958,14 +958,12 @@ response: error
 
 ### 1.跟进的客户列表
 
-get-request: /api/v1/customs/following
+get-request: /bd/living_customs
 
 ```json
 {
   "token":"",
   "sales_id":"",
-  "req_all_customs":"",			// 1: request all following customs of shop by master
-  								// 0: request customs following by sales
   "custom_name_like":"",
   "intentional_level":"",
   "page_size":"",
@@ -1009,62 +1007,9 @@ response: error
 
 
 
-### 2.历史客户列表
+### 2.客户详情
 
-get-request: /api/v1/customs/history
-
-```json
-{
-  "token":"",
-  "sales_id":"",
-  "req_all_customs":"",			// 1: request all following customs of shop by master
-  								// 0: request customs following by sales
-  "custom_name_like":"",
-  "date_range":"", 				// data range: yesterday, last-week, last-month
-  "page_size":"",
-  "page_index":""
-}
-```
-
-response: success
-
-```json
-{
-  "result":"ok",
-  "page_size":"",
-  "page_index":"",
-  "threads":[
-    {
-      "id":"",
-      "name":"",
-      "avatar":"",
-      "phone":"",
-      "intentional_vehicle":"",
-      "sales_id":"",
-      "last_update":"",
-      "last_message":""
-    },
-    {
-      "...":"..."
-    }
-  ]
-}
-```
-
-response: error
-
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-
-
-### 3.客户详情
-
-get-request: /api/v1/custom
+get-request: /bd/custom
 
 ```json
 {
@@ -1127,7 +1072,7 @@ response: error
 
 
 
-### 4.切换计算方案
+### 3.切换计算方案
 
 put-request: /api/v1/schema/switch
 
@@ -1159,7 +1104,68 @@ response: error
 
 
 
-### 5.实名认证图片上传
+### 4.实名认证
+
+post-request: /bd/real_name_audit
+
+```json
+{
+  "token":"",
+  "sales_id":"",
+  "custom_unionid":"",
+  "thread_id":"",
+  "audit_info":{
+    "realname":"",
+    "id_card_no":"",
+    "bank_no":"",
+    "bank_bind_phone":"",
+    "id_card_photo":"",
+    "bank_card_photo":"",
+    "driver_license_photo":""
+  }
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "thread_id":"",
+  "schemas":[
+    {
+      "id":"",
+      "is_current":"",
+      "model_id":"",
+      "model_name":"",
+      "vehicle_full_name":"",
+      "guidance_price":"",
+      "first_payment":"",
+      "month_supply_1st_year":"",
+      "retainage":"",
+      "month_supply_retainage_24m":"",
+      "month_supply_retainage_36m":"",
+      "update_time":""
+    },
+    {
+      "...":"..."
+    }
+  ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 4.2 实名认证图片上传
 
 post-request: /bd/audit_pics
 
@@ -1194,48 +1200,7 @@ response: error
 
 
 
-### 6.实名认证
-
-post-request: /bd/real_name_audit
-
-```json
-{
-  "token":"",
-  "sales_id":"",
-  "custom_unionid":"",
-  "thread_id":"",
-  "audit_info":{
-    "realname":"",
-    "id_card_no":"",
-    "bank_no":"",
-    "bank_bind_phone":"",
-    "id_card_photo":"",
-    "bank_card_photo":"",
-    "driver_license_photo":""
-  }
-}
-```
-
-response: success
-
-```json
-{
-  "result":"ok"
-}
-```
-
-response: error
-
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-
-
-### 7.添加跟进
+### 5.添加跟进
 
 put-request: /bd/follow_up_record
 
@@ -1271,7 +1236,7 @@ response: error
 
 
 
-### 8.删除自己的跟进记录
+### 6.删除自己的跟进记录
 
 delete-request: /bd/delete_record
 
@@ -1302,8 +1267,7 @@ response: error
 ```
 
 
-
-### 9.提交审核
+### 7.提交审核
 
 post-request: /bd/schema_audit
 
@@ -1337,7 +1301,7 @@ response: error
 
 
 
-### 10.关闭审核通知
+### 8.关闭审核通知
 
 post-request: /api/v1/audit_notice/dismiss
 
@@ -1367,7 +1331,7 @@ response: error
 
 
 
-### 11.确认收到服务费
+### 9.确认收到服务费
 
 post-request: /api/v1/services_fee_received
 
@@ -1386,6 +1350,57 @@ response: success
 ```json
 {
   "result":"ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 10.历史客户列表
+
+get-request: /api/v1/customs/history
+
+```json
+{
+  "token":"",
+  "sales_id":"",
+  "custom_name_like":"",
+  "date_range":"", 				// data range: yesterday, last-week, last-month
+  "page_size":"",
+  "page_index":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "page_size":"",
+  "page_index":"",
+  "threads":[
+    {
+      "id":"",
+      "name":"",
+      "avatar":"",
+      "phone":"",
+      "intentional_vehicle":"",
+      "sales_id":"",
+      "last_update":"",
+      "last_message":""
+    },
+    {
+      "...":"..."
+    }
+  ]
 }
 ```
 
@@ -1842,6 +1857,7 @@ response: success
             "outer_color": "红色",
             "inner_color": "卡其",
             "city": "成都"
+          	"is_shelf_off":"0"
         },
         {
             "id": 7,
@@ -1900,7 +1916,7 @@ response: success
     "outer_color": "红色",
     "inner_color": "卡其",
     "price": "350000",
-    "invoice_type": "ZZP",
+    "invoice_type": "ZZP", //发票类型 ZZP:增值税发票  LHP:落户发票
     "invoice_price": "3600",
     "formalities_delay_days": 6,
     "create_time": "2017-12-18 15:19:37",
@@ -1941,7 +1957,7 @@ post-request:api/v1.supplies/add_edit
 	"outer_color":"红色",
 	"inner_color":"卡其",
 	"price":"350000",
-	"invoice_type":"ZZP",
+	"invoice_type":"ZZP", //发票类型 ZZP:增值税发票  LHP:落户发票
 	"invoice_price":"3600",
 	"formalities_delay_days":"6"
 }
