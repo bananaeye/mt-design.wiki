@@ -964,8 +964,8 @@ get-request: /api/v1/customs/following
 {
   "token":"",
   "sales_id":"",
-  "req_all_customs":"",		// 1: request all following customs of shop by master
-  							// 0: request customs following by sales
+  "req_all_customs":"",			// 1: request all following customs of shop by master
+  								// 0: request customs following by sales
   "custom_name_like":"",
   "intentional_level":"",
   "page_size":"",
@@ -1017,6 +1017,8 @@ get-request: /api/v1/customs/history
 {
   "token":"",
   "sales_id":"",
+  "req_all_customs":"",			// 1: request all following customs of shop by master
+  								// 0: request customs following by sales
   "custom_name_like":"",
   "date_range":"", 				// data range: yesterday, last-week, last-month
   "page_size":"",
