@@ -735,7 +735,7 @@ response: success
     {
       "id":"",
       "custom":{
-        "unionid":"",
+        "custom_unionid":"",
         "name":"",
         "avatar":"",
         "phone":""
@@ -1828,7 +1828,7 @@ response error:
 
 ### 4.获取我的货源列表
 
-get-request: api/v1.supplies/get_my_goods_list
+get-request: api/v1.supplies/get_list
 
 ```json
 {
@@ -1850,7 +1850,6 @@ response: success
     "supplies":[
         {
             "id": 8,
-          	"store_name":"一号仓库",
             "series_pic": "",
             "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
             "price": "350000",
@@ -1861,7 +1860,6 @@ response: success
         },
         {
             "id": 7,
-            "store_name":"一号仓库",
             "series_pic": "",
             "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
             "price": "350000",
