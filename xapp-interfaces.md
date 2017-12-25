@@ -1020,7 +1020,7 @@ get-request: /api/v1/customs/history
   "req_all_customs":"",			// 1: request all following customs of shop by master
   								// 0: request customs following by sales
   "custom_name_like":"",
-  "date_range":"", 				// data range: yesterday, last-week, last-month
+  "date_range":"", 				// data range: yesterday, last-3days, last-week, last-month
   "page_size":"",
   "page_index":""
 }
@@ -1242,13 +1242,12 @@ put-request: /bd/follow_up_record
 ```json
 {
   "token":"",
+  "wxxid":"",
   "sale_id":"",
   "thread_id":"",
-  "follow_up_record":{
-    "method":"",
-    "intention_level":"",
-    "message":""
-  }
+  "method":"",
+  "intention_level":"",
+  "message":""
 }
 ```
 
@@ -1377,6 +1376,7 @@ post-request: /api/v1/services_fee_received
   "wxxid":"",
   "sales_id":"",
   "thread_id":"",
+  "custom_name":"",
   "schema_id":""
 }
 ```
