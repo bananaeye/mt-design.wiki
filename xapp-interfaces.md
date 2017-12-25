@@ -958,12 +958,14 @@ response: error
 
 ### 1.跟进的客户列表
 
-get-request: /bd/living_customs
+get-request: /api/v1/customs/following
 
 ```json
 {
   "token":"",
   "sales_id":"",
+  "req_all_customs":"",		// 1: request all following customs of shop by master
+  							// 0: request customs following by master
   "custom_name_like":"",
   "intentional_level":"",
   "page_size":"",
@@ -1009,7 +1011,7 @@ response: error
 
 ### 2.客户详情
 
-get-request: /bd/custom
+get-request: /api/v1/custom
 
 ```json
 {
