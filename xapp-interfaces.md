@@ -742,7 +742,7 @@ response: success
       },
       "intentional_vehicle":{
         "model_id":"",
-        "full_name":""
+        "model_name":""
       },
       "sales_id":"",
       "is_give_back":"",
@@ -1086,7 +1086,7 @@ response: success
   "phone":"",
   "intentional_vehicle":{
     "model_id":"",
-    "full_name":""
+    "model_name":""
   },
   "schema_id":"",
   "is_schema_computed":"",
@@ -1829,22 +1829,13 @@ response normal:
         {
             "id": 8,
             "series_pic": "",
-            "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
+            "model_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
             "price": "350000",
             "outer_color": "红色",
             "inner_color": "卡其",
             "city": "成都"
         },
-        {
-            "id": 7,
-            "series_pic": "",
-            "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
-            "price": "350000",
-            "outer_color": "红色",
-            "inner_color": "卡其",
-            "city": "成都"
-        }
-      .......
+      ...
     ]
 }
 ```
@@ -1885,23 +1876,14 @@ response: success
         {
             "id": 8,
             "series_pic": "",
-            "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
+            "model_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
             "price": "350000",
             "outer_color": "红色",
             "inner_color": "卡其",
             "city": "成都"
           	"is_shelf_off":"0"
         },
-        {
-            "id": 7,
-            "series_pic": "",
-            "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
-            "price": "350000",
-            "outer_color": "红色",
-            "inner_color": "卡其",
-            "city": "成都"
-        }
-      .......
+      ...
     ]
 }
 ```
@@ -1939,7 +1921,7 @@ response: success
     "shop_id": 9,
     "staff_id": 19,
     "store_id": 6,
-    "vehicle_full_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
+    "model_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
     "vehicle_guide_price": "350000.00",
     "vehicle_general_price": "340000.00",
     "city": "成都",
@@ -1982,7 +1964,7 @@ post-request:api/v1.supplies/add_edit
 	"shop_id":"9",
 	"staff_id":"19",
 	"store_id":"6",
-	"vehicle_full_name":"2017款 奥迪A3 Sportback 35 TFSI 进取型",
+	"model_name":"2017款 奥迪A3 Sportback 35 TFSI 进取型",
 	"vehicle_guide_price":"350000",
 	"vehicle_general_price":"340000",
 	"city":"成都",
