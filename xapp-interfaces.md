@@ -461,7 +461,7 @@ get-request: /api/v1/stores
 ```json
 {
   "token":"",
-  "shop_id":""
+  "shop_ids":[]
 }
 ```
 
@@ -470,21 +470,26 @@ response: success
 ```json
 {
   "result":"ok",
-  "shop_id":"",
-  "stores":[
+  "shops":[
     {
-      "id":"",
-      "logo":"",
-      "name":"",
-      "city":"",
-      "address":"",
-      "latitude":"",
-      "longitude":"",
-      "introduction":""
+      "shop_id":"",
+      "stores":[
+        {
+          "id":"",
+          "logo":"",
+          "name":"",
+          "city":"",
+          "address":"",
+          "latitude":"",
+          "longitude":"",
+          "introduction":""
+        },
+        {
+          "...":"..."
+        }
+      ]
     },
-    {
-      "...":"..."
-    }
+    ...
   ]
 }
 ```
@@ -643,7 +648,7 @@ response error:
 
 ### 17.运费查询
 
-post-request: /bd/transportation_cost
+post-request: /bd/freight_cost
 
 ```json
 {
@@ -659,6 +664,14 @@ response: success
 {
     "result": "ok",
     "base_fee": "800"
+}
+```
+
+response: no-data
+
+```json
+{
+    "result": "no-data"
 }
 ```
 
@@ -1089,6 +1102,7 @@ response: success
     "model_name":""
   },
   "schema_id":"",
+  "is_auditing":"",
   "is_schema_computed":"",
   "is_realname_audited":"",
   "status":"",
@@ -1475,12 +1489,10 @@ response: success
     {
       "id":"",
       "is_current":"",
-      "model":{
-        "id":"",
-        "name":"",
-        "guide_price":"",
-        "market_price":""
-      },
+      "model_id":"",
+      "model_name":"",
+      "guide_price":"",
+      "market_price":""
       "first_payment":"",
       "month_supply_1st_year":"",
       "update_time":""
@@ -1529,17 +1541,17 @@ post-request: /api/v1/schema/upsert
   
   "profit_financing":"",				// 经销商利润加融
   
-  "freight":"",							// 运费
+  "freight":"",							// 运费，同城500，其它的按运费表查
   "freight_invoice":"",					// 运费发票
-  "decoration":"",						// 装饰费
+  "decoration_suite":"",				// 装饰费
   "decoration_invoice":"",				// 装饰费发票
   
-  "purchase_tax":"",                  	// 购置税
-  "vav_tax":"",                       	// 车船税
-  "strong_insurance":"",              	// 交强险
-  "commercial_insurance":"",			// 商业险
+  "purchase_tax":"",                  	// 购置税，推荐值
+  "vav_tax":"",                       	// 车船税，推荐值
+  "strong_insurance":"",              	// 交强险，推荐值
+  "commercial_insurance":"",			// 商业险，推荐值
 
-  "first_payment":"",					// 首付
+  "first_payment":"",					// 首付，推荐值
   "retainage":"",						// 尾款
   
   "update_time":""
@@ -1622,27 +1634,17 @@ response: success
     "purchase_tax":"",                    	// 购置税
     "vav_tax":"",                         	// 车船税
     "strong_insurance":"",                	// 交强险
-    "commercial_insurance":"",
+    "commercial_insurance":"",				// 商业险
     
     // 其它附加费加融
     
     "gps_installation_fee":"",            	// GPS安装费
     "etc_fee":"",                         	// ETC费用
     "loss_contact_insurance":"",          	// 失联险
+
+    // 新增加融
     
-    // 运营成本费加融
-    
-    "reserve_profit":"",                  	// 预留利润
-    "vehicle_license_regist":"",            // 上牌费
-    "open_shop_subsidy":"",               	// 建店补贴
-    "marketing_reward":"",                	// 营销奖励
-    
-    "financing_addition":"",               	// 新增加融（优化月供）
-    
-    // 支付方案
-    
-    "first_payment":"",						// 首付
-    "retainage":""							// 尾款
+    "financing_addition":""               	// 新增加融（优化月供）
   }
 }
 ```
@@ -2083,17 +2085,17 @@ response normal:
 ```json
 {
   "result":"ok",
-  "brands":[
-    {
+  "letter_head_groups":{
+    'A':{
       "id":"",
       "name":"",
       "logo":"",
       "letter_head":""
     },
-    {
+    'B':{
       "...":"..."
     }
-  ]
+  }
 }
 ```
 
