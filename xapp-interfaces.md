@@ -470,21 +470,26 @@ response: success
 ```json
 {
   "result":"ok",
-  "shop_id":"",
-  "stores":[
+  "shops":[
     {
-      "id":"",
-      "logo":"",
-      "name":"",
-      "city":"",
-      "address":"",
-      "latitude":"",
-      "longitude":"",
-      "introduction":""
+      "shop_id":"",
+      "stores":[
+        {
+          "id":"",
+          "logo":"",
+          "name":"",
+          "city":"",
+          "address":"",
+          "latitude":"",
+          "longitude":"",
+          "introduction":""
+        },
+        {
+          "...":"..."
+        }
+      ]
     },
-    {
-      "...":"..."
-    }
+    ...
   ]
 }
 ```
