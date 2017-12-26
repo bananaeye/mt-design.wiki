@@ -987,6 +987,7 @@ response: success
       "model_name":"",
       "intentional_level":"",
       "sales_id":"",
+      "sales_name":"",
       "last_update":"",
       "last_message":""
     },
@@ -1204,7 +1205,8 @@ post-request: /bd/real_name_audit
   "wxxid":"",
   "credit_register_id":"",	// if has image uploaded.
   "custom_unionid":"",
-  "realname":"",
+  "name":"",
+  "phone":"",
   "id_card_no":"",
   "bank_no":"",
   "bank_bind_phone":"",
@@ -1219,6 +1221,56 @@ response: success
 ```json
 {
   "result":"ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 7.实名认证记录
+
+get-request: /api/v1/credit_register
+
+```json
+{
+  "token":"",
+  "wxxid":"",
+  "custom_unionid":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "wxxid":"",
+  "custom_unionid":""
+  "credit_register_id":"",
+  "name":"",
+  "phone":"",
+  "id_card_no":"",
+  "bank_no":"",
+  "bank_bind_phone":"",
+  "id_card_photo":"",
+  "bank_card_photo":"",
+  "driver_license_photo":""
+}
+```
+
+response: no-record
+
+```json
+{
+  "result":"no-data"
 }
 ```
 
