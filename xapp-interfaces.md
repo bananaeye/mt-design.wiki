@@ -1307,7 +1307,7 @@ put-request:  /api/v1.Threads/follow_up_record
 {
   "token":"",
   "wxxid":"",
-  "sale_id":"",
+  "sales_id":"",
   "thread_id":"",
   "method":"",
   "intention_level":"",
@@ -2086,15 +2086,20 @@ response normal:
 {
   "result":"ok",
   "letter_head_groups":{
-    'A':{
-      "id":"",
-      "name":"",
-      "logo":"",
-      "letter_head":""
-    },
-    'B':{
-      "...":"..."
-    }
+    'A':[
+      "brand":{
+        "id":"",
+        "name":"",
+        "logo":"",
+        "letter_head":""
+      },
+      {
+      	"...":"..."
+      }
+    ],
+    'B':[
+      "..."
+    ]
   }
 }
 ```
