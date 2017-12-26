@@ -2435,3 +2435,42 @@ response: error
 }
 ```
 
+
+
+### 4.消息查看
+
+post-request: /api/v1.Messages/read_message
+
+```json
+{
+  "token":""，
+  "message_id":433,
+  "staff_id":40
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "message":{
+      "title":"",
+      "message":"",
+      "creat_time":2017-12-23 16:23:06
+    
+  }
+  }
+  
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":"消息查看失败"
+}
+```
+
