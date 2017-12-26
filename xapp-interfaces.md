@@ -461,7 +461,7 @@ get-request: /api/v1/stores
 ```json
 {
   "token":"",
-  "shop_id":""
+  "shop_ids":[]
 }
 ```
 
