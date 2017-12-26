@@ -2328,3 +2328,110 @@ response: error
   "message":""
 }
 ```
+
+
+
+## 八、消息中心接口
+
+
+
+### 1.消息计数
+
+post-request: /api/v1.Messages/message_amount
+
+```json
+{
+  "token":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "count":10，
+  "count_for_new":10
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 2.消息列表
+
+post-request: /api/v1.Messages/message_list
+
+```json
+{
+  "token":""，
+  "page_size":10,
+  "page_index":0
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "message_list":{
+      "sender_avatar":"",
+      "title":"",
+      "message":"",
+      "creat_time":""
+  }
+  
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 3.消息列表删除
+
+post-request: /api/v1.Messages/delete_message
+
+```json
+{
+  "token":""，
+  "message_ids":[10,145],
+  "staff_id":40
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
+  }
+  
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":"删除失败"
+}
+```
+
