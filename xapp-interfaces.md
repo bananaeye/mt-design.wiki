@@ -1285,7 +1285,7 @@ response: error
 
 
 
-### 7.添加跟进
+### 8.添加跟进
 
 put-request:  /api/v1.Threads/follow_up_record
 
@@ -1320,7 +1320,7 @@ response: error
 
 
 
-### 8.删除自己的跟进记录
+### 9.删除自己的跟进记录
 
 delete-request: /bd/delete_record
 
@@ -1351,7 +1351,7 @@ response: error
 ```
 
 
-### 9.提交审核
+### 10.提交审核
 
 post-request: /bd/schema_audit
 
@@ -1385,7 +1385,7 @@ response: error
 
 
 
-### 10.关闭审核通知
+### 11.关闭审核通知
 
 post-request: /api/v1/audit_notice/dismiss
 
@@ -1415,7 +1415,7 @@ response: error
 
 
 
-### 11.确认收到服务费
+### 12.确认收到服务费
 
 post-request: /api/v1/services_fee_received
 
