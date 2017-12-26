@@ -1612,7 +1612,7 @@ response: success
     "profit_financing":"",                	// 经销商利润加融
     "freight":"",                         	// 运费
     "freight_invoice":"",                 	// 运费发票
-    "decoration":"",                      	// 附加装饰费
+    "decoration_suite":"",                 	// 附加装饰费
     "decoration_invoice":"",              	// 装饰费发票
     
     "buying_selling_tax":"",              	// 进销税费成本加融：自动计算
@@ -1633,11 +1633,16 @@ response: success
     // 运营成本费加融
     
     "reserve_profit":"",                  	// 预留利润
-    "charge_for_vehicle":"",              	// 上牌费
+    "vehicle_license_regist":"",            // 上牌费
     "open_shop_subsidy":"",               	// 建店补贴
     "marketing_reward":"",                	// 营销奖励
     
-    "financing_addition":""               	// 新增加融（优化月供）    
+    "financing_addition":"",               	// 新增加融（优化月供）
+    
+    // 支付方案
+    
+    "first_payment":"",						// 首付
+    "retainage":""							// 尾款
   }
 }
 ```
