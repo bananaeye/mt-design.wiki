@@ -2474,3 +2474,46 @@ response: error
 }
 ```
 
+
+
+## 九、PC后台接口
+
+
+
+### 1.成交记录
+
+post-request: /api/v1.Messages/read_message
+
+```json
+{
+  "token":""，
+  "message_id":433,
+  "staff_id":40
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "list_for_deal":{
+      "shop_name":"", //店铺名称
+      "name":"",  //客户名
+      "model_name":""//车型 名称
+    
+  }
+  }
+  
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
