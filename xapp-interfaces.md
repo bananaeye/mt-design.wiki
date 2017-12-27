@@ -2166,7 +2166,6 @@ get-request: /api/index.php/calc/v1.vehicles/models
 ```json
 {
   "token":"",
-  "brand_id":"",
   "serial_id":"",
   "liter":"",
   "gear":""
@@ -2177,25 +2176,20 @@ response normal:
 ```json
 {
   "result":"ok",
-  "serial":[
-    {
-      "config":{
-        "gears":[],
-        "liters":[] 
+  "year_groups":[
+    "2017":[
+      {
+        "id":"",
+    	"model_name":"",
+    	"model_price":"",
+    	"gear_type":"",
+    	"liter":""
       },
-      "models":[
-        {
-          "id":"",
-          "name":"",
-          "guide_price":"",
-          "gear":"",
-          "liter":""
-        },
-        {
-          "...":"..."
-        }
-      ]
-    }
+      {
+        "...":""
+      }
+    ]
+  "...":[]
   ]
 }
 ```
