@@ -29,6 +29,7 @@ response: success
   "services_for_shops":[
     {
       "shop_id":"",
+      "shop_name":"",
       "is_master":"",
       "is_sales":"",
       "is_store_keeper":""
@@ -2074,8 +2075,7 @@ get-request: /api/index.php/calc/v1.vehicles/brands
 
 ```json
 {
-  "token":"",
-  "hot":""
+  "token":""
 }
 ```
 
@@ -2127,26 +2127,20 @@ response normal:
 ```json
 {
   "result":"ok",
-  "groups":[
-    {
-      "id":"",
-      "name":"",
-      "letter_head":"",
-      "serials":[
-        {
-          "id":"",
-          "name":"",
-          "letter_head":""
-        },
-        {
-          "...":"..."
-        }
-      ]
-    },
-    {
-      "...":"..."
-    }
-  ]
+  "groups":{
+    "一汽奥迪":[
+      {
+        "id":"",
+        "name":"",
+        "letter_head":""
+      }
+      ,
+      {
+        "...":"..."
+      }
+    ],
+    "...":[]
+  }
 }
 ```
 
