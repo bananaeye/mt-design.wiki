@@ -29,6 +29,7 @@ response: success
   "services_for_shops":[
     {
       "shop_id":"",
+      "shop_name":"",
       "is_master":"",
       "is_sales":"",
       "is_store_keeper":""
@@ -1168,6 +1169,7 @@ post-request: /api/v1/credit_register/upload_image
   "token":"",
   "wxxid":"",
   "custom_unionid":"",
+  "credit_register_id":"",	// if has image uploaded
   "image_for":"",			// id_card / driver_license / bank_card
   "file":""
 }
@@ -1209,7 +1211,6 @@ post-request: /bd/real_name_audit
   "phone":"",
   "id_card_no":"",
   "bank_no":"",
-  "bank_bind_phone":"",
   "id_card_photo":"",
   "bank_card_photo":"",
   "driver_license_photo":""
@@ -1293,7 +1294,7 @@ put-request:  /api/v1.Threads/follow_up_record
 {
   "token":"",
   "wxxid":"",
-  "sale_id":"",
+  "sales_id":"",
   "thread_id":"",
   "method":"",
   "intention_level":"",
@@ -1637,12 +1638,15 @@ response: success
     "open_shop_subsidy":"",               	// 建店补贴
     "marketing_reward":"",                	// 营销奖励
     
-    "financing_addition":"",               	// 新增加融（优化月供）
+    "financing_addition":""               	// 新增加融（优化月供）
     
-    // 支付方案
+    // 校验
     
-    "first_payment":"",						// 首付
-    "retainage":""							// 尾款
+    "vehicle_price_validate":"",			// 裸车价校验结果
+    "vehicle_price_add_space":"",			// 裸车价可提高空间
+    
+    "invoice_validate":"",					// 发票校验结果
+    "invoice_tax_diff":"",					// 差额
   }
 }
 ```
@@ -2074,8 +2078,7 @@ get-request: /api/index.php/calc/v1.vehicles/brands
 
 ```json
 {
-  "token":"",
-  "hot":""
+  "token":""
 }
 ```
 
@@ -2083,17 +2086,22 @@ response normal:
 ```json
 {
   "result":"ok",
-  "brands":[
-    {
-      "id":"",
-      "name":"",
-      "logo":"",
-      "letter_head":""
-    },
-    {
-      "...":"..."
-    }
-  ]
+  "letter_head_groups":{
+    'A':[
+      "brand":{
+        "id":"",
+        "name":"",
+        "logo":"",
+        "letter_head":""
+      },
+      {
+      	"...":"..."
+      }
+    ],
+    'B':[
+      "..."
+    ]
+  }
 }
 ```
 
@@ -2122,26 +2130,22 @@ response normal:
 ```json
 {
   "result":"ok",
-  "groups":[
-    {
-      "id":"",
-      "name":"",
-      "letter_head":"",
-      "serials":[
-        {
-          "id":"",
-          "name":"",
-          "letter_head":""
-        },
-        {
-          "...":"..."
-        }
-      ]
-    },
-    {
-      "...":"..."
-    }
-  ]
+  "groups":{
+    "一汽奥迪":[
+      {
+        "id":"",
+        "name":"",
+        "letter_head":"",
+        "gears":['自动', '手动'],
+        "liters":['1.6T', '2.0L']
+      }
+      ,
+      {
+        "...":"..."
+      }
+    ],
+    "...":[]
+  }
 }
 ```
 
@@ -2328,3 +2332,192 @@ response: error
   "message":""
 }
 ```
+
+
+
+## 八、消息中心接口
+
+
+
+### 1.消息计数
+
+post-request: /api/v1.Messages/message_amount
+
+```json
+{
+  "token":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "count":10，
+  "count_for_new":10
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 2.消息列表
+
+post-request: /api/v1.Messages/message_list
+
+```json
+{
+  "token":""，
+  "page_size":10,
+  "page_index":0
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "message_list":{
+      "sender_avatar":"",
+      "title":"",
+      "message":"",
+      "creat_time":""
+  }
+  
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 3.消息列表删除
+
+post-request: /api/v1.Messages/delete_message
+
+```json
+{
+  "token":""，
+  "message_ids":[10,145],
+  "staff_id":40
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
+  }
+  
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":"删除失败"
+}
+```
+
+
+
+### 4.消息查看
+
+post-request: /api/v1.Messages/read_message
+
+```json
+{
+  "token":""，
+  "message_id":433,
+  "staff_id":40
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "message":{
+      "title":"",
+      "message":"",
+      "creat_time":2017-12-23 16:23:06
+    
+  }
+  }
+  
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":"消息查看失败"
+}
+```
+
+
+
+## 九、PC后台接口
+
+
+
+### 1.成交记录
+
+post-request: /api/v1.Messages/read_message
+
+```json
+{
+  "token":""，
+  "message_id":433,
+  "staff_id":40
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "list_for_deal":{
+      "shop_name":"", //店铺名称
+      "name":"",  //客户名
+      "model_name":""//车型 名称
+    
+  }
+  }
+  
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
