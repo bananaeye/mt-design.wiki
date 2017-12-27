@@ -1589,7 +1589,7 @@ response: success
 {
   "result":"ok",
   "thread_id":"",                         	// 关联的线索ID
-  "car":{
+  "vehicle":{
     "brand":"",								// 品牌
     "serial":"",							// 车系
     "model_id":"",							// 车型ID
@@ -1622,8 +1622,6 @@ response: success
     "decoration_suite":"",                 	// 附加装饰费
     "decoration_invoice":"",              	// 装饰费发票
     
-    "buying_selling_tax":"",              	// 进销税费成本加融：自动计算
-    
     "financial_cost":"",                  	// 财务成本
     
     "purchase_tax":"",                    	// 购置税
@@ -1646,10 +1644,45 @@ response: success
     
     "financing_addition":"",               	// 新增加融（优化月供）
     
+<<<<<<< HEAD
     // 支付方案
     
     "first_payment":"",						// 首付
     "retainage":""							// 尾款
+=======
+    // 合计项
+    
+    "buying_saling_fee_addition":"",		// 采购附加费
+    "other_fee_addition":"",				// 其它附加费
+    "operation_fee_addition":"",			// 运营成本附加费
+    "buying_selling_tax":"",              	// 进销税费成本加融：自动计算
+
+    // 校验
+    
+    "vehicle_price_validate":"",			// 裸车价校验结果
+    "vehicle_price_add_space":"",			// 裸车价可提高空间
+    
+    "invoice_validate":"",					// 发票校验结果
+    "invoice_tax_diff":"",					// 差额
+
+    "insurance_validate":"",				// 保险校验结果
+    "insurance_diff":"",					// 差额
+
+    "financing_validate":"",				// 加融校验结果
+    "financing_diff":"",					// 差额
+
+    "financing_validate":"",				// 加融校验结果
+    "financing_diff":"",					// 差额
+
+    "financing_addition_validate":"",		// 新增加融校验结果
+    "financing_addition_diff":"",			// 差额
+
+    "month_supply_1st_year":"",				// 首年月供
+    "gross_profit":"",						// 毛利润
+    
+    "need_financing_price":"",				// 期望融资
+    "total_financing_price_in_limit":""		// 限制内容融资额
+>>>>>>> db77d1aa272df9bb5bd2767bfe4695b033a0ea2c
   }
 }
 ```
@@ -2221,7 +2254,7 @@ get-request: /api/index.php/calc/v1.vehicles/model
 {
   "token":"",
   "model_id":"",
-  "city":""
+  "city":""			// just for local price
 }
 ```
 
@@ -2229,29 +2262,19 @@ response normal:
 ```json
 {
   "result":"ok",
-  "model":{
-    "id":"",
-    "brand":"",
-    "serial":"",
-    "series_pic":"",                      // 车系图片
-    "model_name":"",
-    "short_name":"",
-    "liter":"",
-    "gear":"",
-    "guide_price":"",
-    "model_year":"",
-    "in_sale_years":["<from-year>","<to-year>"],
-    "discharge_standard":"",              // 排放标准
-    "seat_number":"",
-    "depth":"",
-    "vav_tax":"",                         // 车船税
-    "strong_insurance":"1000",            // 交强险
-    "board_fee":"1000",                   // 上牌费
-    "gps_installation_fee": "2180",       // gps安装费
-    "market_price":"387000",              // 当地市场价
-    "retainage":"314000",                 // 尾款金额，现在上牌5万公里车况良好残值
-    "commercial_insurance": "12500"       // 商业险，调用保险接口取值
-  }
+  "id":"",
+  "brand":"",
+  "serial":"",
+  "seriel_image":"",                      // 车系图片
+  "model_name":"",
+  "liter":"",
+  "gear":"",
+  "model_price":"",
+  "model_year":"",
+  "in_sale_years":["<from-year>","<to-year>"],
+  "discharge_standard":"",              // 排放标准
+  "seat_number":"",
+  "market_price":""
 }
 ```
 
