@@ -2482,7 +2482,7 @@ response: error
 
 ### 1.成交记录
 
-post-request: /api/v1.Messages/read_message
+post-request: /api/v1.AdminOrder/list_for_deal
 
 ```json
 {
@@ -2503,8 +2503,6 @@ response: success
       "model_name":""//车型 名称
     
   }
-  }
-  
 }
 ```
 
@@ -2514,6 +2512,90 @@ response: error
 {
   "result":"fail",
   "message":""
+}
+```
+
+
+
+## 十、PC运营后台用户管理接口
+
+
+
+### 1.运营后台用户列表
+
+post-add 、alter: /api/v1.OperateUser/list_for_user
+
+```json
+{
+  "token":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "users":{
+      "id":"", //账号id
+      "username":"",  //客户名
+      "phone":""，
+      "base_access":"", 
+      "schema_audit":"",  
+      "user_management":""
+      "order_management":"",  //客户名
+      "storage_management":""，
+      "status":enable // 'enable'使用   'disable'禁用
+    
+  }
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 2.添加/修改用户
+
+post-add 、alter: /api/v1.OperateUser/list_for_user
+
+```json
+{
+  "token":""，
+  "add":1 // 表示添加 修改可传0 或不传
+  "id":12, //账号id 修改时传
+  "username":"",  //客户名
+  "password":"",
+  "phone":""，
+  "base_access":"", 
+  "schema_audit":"",  
+  "user_management":""
+  "order_management":"",  //客户名
+  "storage_management":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":"此用户处理失败"
 }
 ```
 
