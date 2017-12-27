@@ -1169,6 +1169,7 @@ post-request: /api/v1/credit_register/upload_image
   "token":"",
   "wxxid":"",
   "custom_unionid":"",
+  "credit_register_id":"",	// if has image uploaded
   "image_for":"",			// id_card / driver_license / bank_card
   "file":""
 }
@@ -1210,7 +1211,6 @@ post-request: /bd/real_name_audit
   "phone":"",
   "id_card_no":"",
   "bank_no":"",
-  "bank_bind_phone":"",
   "id_card_photo":"",
   "bank_card_photo":"",
   "driver_license_photo":""
@@ -1638,12 +1638,15 @@ response: success
     "open_shop_subsidy":"",               	// 建店补贴
     "marketing_reward":"",                	// 营销奖励
     
-    "financing_addition":"",               	// 新增加融（优化月供）
+    "financing_addition":""               	// 新增加融（优化月供）
     
-    // 支付方案
+    // 校验
     
-    "first_payment":"",						// 首付
-    "retainage":""							// 尾款
+    "vehicle_price_validate":"",			// 裸车价校验结果
+    "vehicle_price_add_space":"",			// 裸车价可提高空间
+    
+    "invoice_validate":"",					// 发票校验结果
+    "invoice_tax_diff":"",					// 差额
   }
 }
 ```
@@ -2132,7 +2135,9 @@ response normal:
       {
         "id":"",
         "name":"",
-        "letter_head":""
+        "letter_head":"",
+        "gears":['自动', '手动'],
+        "liters":['1.6T', '2.0L']
       }
       ,
       {
