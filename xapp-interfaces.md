@@ -2184,7 +2184,7 @@ response normal:
     {
       "config":{
         "gears":[],
-        "liters":[] 
+        "liters":[]
       },
       "models":[
         {
@@ -2333,5 +2333,273 @@ response: error
 {
   "result":"fail",
   "message":""
+}
+```
+
+## 八、消息中心接口
+
+
+
+### 1.消息计数
+
+post-request: /api/v1.Messages/message_amount
+
+```json
+{
+  "token":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "count":10，
+  "count_for_new":10
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 2.消息列表
+
+post-request: /api/v1.Messages/message_list
+
+```json
+{
+  "token":""，
+  "page_size":10,
+  "page_index":0
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "message_list":{
+      "sender_avatar":"",
+      "title":"",
+      "message":"",
+      "creat_time":""
+  }
+  
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 3.消息列表删除
+
+post-request: /api/v1.Messages/delete_message
+
+```json
+{
+  "token":""，
+  "message_ids":[10,145],
+  "staff_id":40
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
+  }
+  
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":"删除失败"
+}
+```
+
+
+
+### 4.消息查看
+
+post-request: /api/v1.Messages/read_message
+
+```json
+{
+  "token":""，
+  "message_id":433,
+  "staff_id":40
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "message":{
+      "title":"",
+      "message":"",
+      "creat_time":2017-12-23 16:23:06
+    
+  }
+  }
+  
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":"消息查看失败"
+}
+```
+
+
+
+## 九、PC后台接口
+
+
+
+### 1.成交记录
+
+post-request: /api/v1.AdminOrder/list_for_deal
+
+```json
+{
+  "token":""，
+  "message_id":433,
+  "staff_id":40
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "list_for_deal":{
+      "shop_name":"", //店铺名称
+      "name":"",  //客户名
+      "model_name":""//车型 名称
+    
+  }
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+## 十、PC运营后台用户管理接口
+
+
+
+### 1.运营后台用户列表
+
+post-add 、alter: /api/v1.OperateUser/list_for_user
+
+```json
+{
+  "token":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "users":{
+      "id":"", //账号id
+      "username":"",  //客户名
+      "phone":""，
+      "base_access":"", 
+      "schema_audit":"",  
+      "user_management":""
+      "order_management":"",  //客户名
+      "storage_management":""，
+      "status":enable // 'enable'使用   'disable'禁用
+    
+  }
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 2.添加/修改用户
+
+post-add 、alter: /api/v1.OperateUser/list_for_user
+
+```json
+{
+  "token":""，
+  "add":1 // 表示添加 修改可传0 或不传
+  "id":12, //账号id 修改时传
+  "username":"",  //客户名
+  "password":"",
+  "phone":""，
+  "base_access":"", 
+  "schema_audit":"",  
+  "user_management":""
+  "order_management":"",  //客户名
+  "storage_management":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":"此用户处理失败"
 }
 ```
