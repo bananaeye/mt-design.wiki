@@ -1919,29 +1919,30 @@ response: success
 
 ```json
 {
-    "result": "ok",
-    "id": 3,
-    "wxxid": 11,
-    "model_id": 1128962,
-    "shop_id": 9,
-    "staff_id": 19,
-    "store_id": 6,
-    "model_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
-    "vehicle_guide_price": "350000.00",
-    "vehicle_general_price": "340000.00",
-    "city": "成都",
-    "supplier_name": null,
-    "supplier_phone": "",
-    "outer_color": "红色",
-    "inner_color": "卡其",
-    "price": "350000",
-    "invoice_type": "ZZP", //发票类型 ZZP:增值税发票  LHP:落户发票
-    "invoice_price": "3600",
-    "formalities_delay_days": 6,
-    "create_time": "2017-12-18 15:19:37",
-    "is_shelf_off": 0,
-    "query_number": 0,
-    "series_pic": ""
+  "result": "ok",
+  "id": 3,
+  "wxxid": 11,
+  "model_id": 1128962,
+  "shop_id": 9,
+  "staff_id": 19,
+  "store_id": 6,
+  "model_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
+  "vehicle_guide_price": "350000.00",
+  "vehicle_general_price": "340000.00",
+  "city": "成都",
+  "supplier_name": null,
+  "supplier_phone": "",
+  "outer_color": "红色",
+  "inner_color": "卡其",
+  "price": "350000",
+  "invoice_type": "ZZP", //发票类型 ZZP:增值税发票  LHP:落户发票
+  "invoice_price": "3600",
+  "formalities_delay_days": 6,
+  "create_time": "2017-12-18 15:19:37",
+  "is_shelf_off": 0,
+  "query_number": 0,
+  "series_pic": "",
+  "guide_price": "360000" //指导价
 }
 ```
 
@@ -1970,8 +1971,7 @@ post-request:api/v1.supplies/add_edit
 	"staff_id":"19",
 	"store_id":"6",
 	"model_name":"2017款 奥迪A3 Sportback 35 TFSI 进取型",
-	"vehicle_guide_price":"350000",
-	"vehicle_general_price":"340000",
+	"stock":"35", //库存
 	"city":"成都",
 	"outer_color":"红色",
 	"inner_color":"卡其",
