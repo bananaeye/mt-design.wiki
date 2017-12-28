@@ -1099,6 +1099,13 @@ response: success
     "message":"",
     "show_tips":""
   },
+  "credit_info": {
+    "credit_info_id": ,
+    "name": "",
+    "phone": "",
+    "bank_card_no": "",
+    "id_card_no": ""
+  },
   "follow_up_records":[
     {
       "sales_id":"",
@@ -1293,7 +1300,7 @@ put-request:  /api/v1.Threads/follow_up_record
 {
   "token":"",
   "wxxid":"",
-  "sales_id":"",
+  "sale_id":"",
   "thread_id":"",
   "method":"",
   "intention_level":"",
@@ -1582,7 +1589,7 @@ response: success
 {
   "result":"ok",
   "thread_id":"",                         	// 关联的线索ID
-  "car":{
+  "vehicle":{
     "brand":"",								// 品牌
     "serial":"",							// 车系
     "model_id":"",							// 车型ID
@@ -1615,8 +1622,6 @@ response: success
     "decoration_suite":"",                 	// 附加装饰费
     "decoration_invoice":"",              	// 装饰费发票
     
-    "buying_selling_tax":"",              	// 进销税费成本加融：自动计算
-    
     "financial_cost":"",                  	// 财务成本
     
     "purchase_tax":"",                    	// 购置税
@@ -1639,10 +1644,45 @@ response: success
     
     "financing_addition":"",               	// 新增加融（优化月供）
     
+<<<<<<< HEAD
     // 支付方案
     
     "first_payment":"",						// 首付
     "retainage":""							// 尾款
+=======
+    // 合计项
+    
+    "buying_saling_fee_addition":"",		// 采购附加费
+    "other_fee_addition":"",				// 其它附加费
+    "operation_fee_addition":"",			// 运营成本附加费
+    "buying_selling_tax":"",              	// 进销税费成本加融：自动计算
+
+    // 校验
+    
+    "vehicle_price_validate":"",			// 裸车价校验结果
+    "vehicle_price_add_space":"",			// 裸车价可提高空间
+    
+    "invoice_validate":"",					// 发票校验结果
+    "invoice_tax_diff":"",					// 差额
+
+    "insurance_validate":"",				// 保险校验结果
+    "insurance_diff":"",					// 差额
+
+    "financing_validate":"",				// 加融校验结果
+    "financing_diff":"",					// 差额
+
+    "financing_validate":"",				// 加融校验结果
+    "financing_diff":"",					// 差额
+
+    "financing_addition_validate":"",		// 新增加融校验结果
+    "financing_addition_diff":"",			// 差额
+
+    "month_supply_1st_year":"",				// 首年月供
+    "gross_profit":"",						// 毛利润
+    
+    "need_financing_price":"",				// 期望融资
+    "total_financing_price_in_limit":""		// 限制内容融资额
+>>>>>>> db77d1aa272df9bb5bd2767bfe4695b033a0ea2c
   }
 }
 ```
@@ -1919,29 +1959,30 @@ response: success
 
 ```json
 {
-    "result": "ok",
-    "id": 3,
-    "wxxid": 11,
-    "model_id": 1128962,
-    "shop_id": 9,
-    "staff_id": 19,
-    "store_id": 6,
-    "model_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
-    "vehicle_guide_price": "350000.00",
-    "vehicle_general_price": "340000.00",
-    "city": "成都",
-    "supplier_name": null,
-    "supplier_phone": "",
-    "outer_color": "红色",
-    "inner_color": "卡其",
-    "price": "350000",
-    "invoice_type": "ZZP", //发票类型 ZZP:增值税发票  LHP:落户发票
-    "invoice_price": "3600",
-    "formalities_delay_days": 6,
-    "create_time": "2017-12-18 15:19:37",
-    "is_shelf_off": 0,
-    "query_number": 0,
-    "series_pic": ""
+  "result": "ok",
+  "id": 3,
+  "wxxid": 11,
+  "model_id": 1128962,
+  "shop_id": 9,
+  "staff_id": 19,
+  "store_id": 6,
+  "model_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
+  "vehicle_guide_price": "350000.00",
+  "vehicle_general_price": "340000.00",
+  "city": "成都",
+  "supplier_name": null,
+  "supplier_phone": "",
+  "outer_color": "红色",
+  "inner_color": "卡其",
+  "price": "350000",
+  "invoice_type": "ZZP", //发票类型 ZZP:增值税发票  LHP:落户发票
+  "invoice_price": "3600",
+  "formalities_delay_days": 6,
+  "create_time": "2017-12-18 15:19:37",
+  "is_shelf_off": 0,
+  "query_number": 0,
+  "series_pic": "",
+  "guide_price": "360000" //指导价
 }
 ```
 
@@ -1970,8 +2011,7 @@ post-request:api/v1.supplies/add_edit
 	"staff_id":"19",
 	"store_id":"6",
 	"model_name":"2017款 奥迪A3 Sportback 35 TFSI 进取型",
-	"vehicle_guide_price":"350000",
-	"vehicle_general_price":"340000",
+	"stock":"35", //库存
 	"city":"成都",
 	"outer_color":"红色",
 	"inner_color":"卡其",
@@ -2177,7 +2217,7 @@ response normal:
     {
       "config":{
         "gears":[],
-        "liters":[] 
+        "liters":[]
       },
       "models":[
         {
@@ -2214,7 +2254,7 @@ get-request: /api/index.php/calc/v1.vehicles/model
 {
   "token":"",
   "model_id":"",
-  "city":""
+  "city":""			// just for local price
 }
 ```
 
@@ -2222,29 +2262,19 @@ response normal:
 ```json
 {
   "result":"ok",
-  "model":{
-    "id":"",
-    "brand":"",
-    "serial":"",
-    "series_pic":"",                      // 车系图片
-    "model_name":"",
-    "short_name":"",
-    "liter":"",
-    "gear":"",
-    "guide_price":"",
-    "model_year":"",
-    "in_sale_years":["<from-year>","<to-year>"],
-    "discharge_standard":"",              // 排放标准
-    "seat_number":"",
-    "depth":"",
-    "vav_tax":"",                         // 车船税
-    "strong_insurance":"1000",            // 交强险
-    "board_fee":"1000",                   // 上牌费
-    "gps_installation_fee": "2180",       // gps安装费
-    "market_price":"387000",              // 当地市场价
-    "retainage":"314000",                 // 尾款金额，现在上牌5万公里车况良好残值
-    "commercial_insurance": "12500"       // 商业险，调用保险接口取值
-  }
+  "id":"",
+  "brand":"",
+  "serial":"",
+  "seriel_image":"",                      // 车系图片
+  "model_name":"",
+  "liter":"",
+  "gear":"",
+  "model_price":"",
+  "model_year":"",
+  "in_sale_years":["<from-year>","<to-year>"],
+  "discharge_standard":"",              // 排放标准
+  "seat_number":"",
+  "market_price":""
 }
 ```
 
@@ -2328,8 +2358,6 @@ response: error
   "message":""
 }
 ```
-
-
 
 ## 八、消息中心接口
 
@@ -2598,4 +2626,3 @@ response: error
   "message":"此用户处理失败"
 }
 ```
-
