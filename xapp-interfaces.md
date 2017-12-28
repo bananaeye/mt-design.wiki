@@ -1609,8 +1609,6 @@ response: success
     "sales_price":"",                     	// 实际销售价
     "invoice_price":"",                   	// 最终落户发票额
     
-    "total_price":"",                     	// 打包价
-    "total_financing":"",                 	// 融资总额
     "first_payment":"",                   	// 首付
     "retainage":"",                       	// 一年后的尾款
     
@@ -1661,9 +1659,6 @@ response: success
 
     "insurance_validate":"",				// 保险校验结果
     "insurance_diff":"",					// 差额
-
-    "financing_validate":"",				// 加融校验结果
-    "financing_diff":"",					// 差额
 
     "financing_validate":"",				// 加融校验结果
     "financing_diff":"",					// 差额
