@@ -1609,8 +1609,6 @@ response: success
     "sales_price":"",                     	// 实际销售价
     "invoice_price":"",                   	// 最终落户发票额
     
-    "total_price":"",                     	// 打包价
-    "total_financing":"",                 	// 融资总额
     "first_payment":"",                   	// 首付
     "retainage":"",                       	// 一年后的尾款
     
@@ -1644,12 +1642,6 @@ response: success
     
     "financing_addition":"",               	// 新增加融（优化月供）
     
-<<<<<<< HEAD
-    // 支付方案
-    
-    "first_payment":"",						// 首付
-    "retainage":""							// 尾款
-=======
     // 合计项
     
     "buying_saling_fee_addition":"",		// 采购附加费
@@ -1671,9 +1663,6 @@ response: success
     "financing_validate":"",				// 加融校验结果
     "financing_diff":"",					// 差额
 
-    "financing_validate":"",				// 加融校验结果
-    "financing_diff":"",					// 差额
-
     "financing_addition_validate":"",		// 新增加融校验结果
     "financing_addition_diff":"",			// 差额
 
@@ -1682,7 +1671,6 @@ response: success
     
     "need_financing_price":"",				// 期望融资
     "total_financing_price_in_limit":""		// 限制内容融资额
->>>>>>> db77d1aa272df9bb5bd2767bfe4695b033a0ea2c
   }
 }
 ```
@@ -1718,10 +1706,8 @@ response normal:
 {
   "result":"ok",
   "first_payment":"",
-  "retainage":{
-    "current":"",
-    "range":{ "min":"", "max":"" }
-  },
+  "retainage":"";
+  "retainage_range":["<min>", "<max>"],
   "month_supply_1st_year":"",
   "month_supply_retainage_24m":"",
   "month_supply_retainage_36m":""
