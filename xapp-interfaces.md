@@ -1644,12 +1644,6 @@ response: success
     
     "financing_addition":"",               	// 新增加融（优化月供）
     
-<<<<<<< HEAD
-    // 支付方案
-    
-    "first_payment":"",						// 首付
-    "retainage":""							// 尾款
-=======
     // 合计项
     
     "buying_saling_fee_addition":"",		// 采购附加费
@@ -1682,7 +1676,6 @@ response: success
     
     "need_financing_price":"",				// 期望融资
     "total_financing_price_in_limit":""		// 限制内容融资额
->>>>>>> db77d1aa272df9bb5bd2767bfe4695b033a0ea2c
   }
 }
 ```
