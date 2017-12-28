@@ -29,7 +29,6 @@ response: success
   "services_for_shops":[
     {
       "shop_id":"",
-      "shop_name":"",
       "is_master":"",
       "is_sales":"",
       "is_store_keeper":""
@@ -1169,7 +1168,6 @@ post-request: /api/v1/credit_register/upload_image
   "token":"",
   "wxxid":"",
   "custom_unionid":"",
-  "credit_register_id":"",	// if has image uploaded
   "image_for":"",			// id_card / driver_license / bank_card
   "file":""
 }
@@ -1211,6 +1209,7 @@ post-request: /bd/real_name_audit
   "phone":"",
   "id_card_no":"",
   "bank_no":"",
+  "bank_bind_phone":"",
   "id_card_photo":"",
   "bank_card_photo":"",
   "driver_license_photo":""
@@ -1638,15 +1637,12 @@ response: success
     "open_shop_subsidy":"",               	// 建店补贴
     "marketing_reward":"",                	// 营销奖励
     
-    "financing_addition":""               	// 新增加融（优化月供）
+    "financing_addition":"",               	// 新增加融（优化月供）
     
-    // 校验
+    // 支付方案
     
-    "vehicle_price_validate":"",			// 裸车价校验结果
-    "vehicle_price_add_space":"",			// 裸车价可提高空间
-    
-    "invoice_validate":"",					// 发票校验结果
-    "invoice_tax_diff":"",					// 差额
+    "first_payment":"",						// 首付
+    "retainage":""							// 尾款
   }
 }
 ```
@@ -1923,30 +1919,29 @@ response: success
 
 ```json
 {
-  "result": "ok",
-  "id": 3,
-  "wxxid": 11,
-  "model_id": 1128962,
-  "shop_id": 9,
-  "staff_id": 19,
-  "store_id": 6,
-  "model_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
-  "vehicle_guide_price": "350000.00",
-  "vehicle_general_price": "340000.00",
-  "city": "成都",
-  "supplier_name": null,
-  "supplier_phone": "",
-  "outer_color": "红色",
-  "inner_color": "卡其",
-  "price": "350000",
-  "invoice_type": "ZZP", //发票类型 ZZP:增值税发票  LHP:落户发票
-  "invoice_price": "3600",
-  "formalities_delay_days": 6,
-  "create_time": "2017-12-18 15:19:37",
-  "is_shelf_off": 0,
-  "query_number": 0,
-  "series_pic": "",
-  "guide_price": "360000" //指导价
+    "result": "ok",
+    "id": 3,
+    "wxxid": 11,
+    "model_id": 1128962,
+    "shop_id": 9,
+    "staff_id": 19,
+    "store_id": 6,
+    "model_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
+    "vehicle_guide_price": "350000.00",
+    "vehicle_general_price": "340000.00",
+    "city": "成都",
+    "supplier_name": null,
+    "supplier_phone": "",
+    "outer_color": "红色",
+    "inner_color": "卡其",
+    "price": "350000",
+    "invoice_type": "ZZP", //发票类型 ZZP:增值税发票  LHP:落户发票
+    "invoice_price": "3600",
+    "formalities_delay_days": 6,
+    "create_time": "2017-12-18 15:19:37",
+    "is_shelf_off": 0,
+    "query_number": 0,
+    "series_pic": ""
 }
 ```
 
@@ -1975,7 +1970,8 @@ post-request:api/v1.supplies/add_edit
 	"staff_id":"19",
 	"store_id":"6",
 	"model_name":"2017款 奥迪A3 Sportback 35 TFSI 进取型",
-	"stock":"35", //库存
+	"vehicle_guide_price":"350000",
+	"vehicle_general_price":"340000",
 	"city":"成都",
 	"outer_color":"红色",
 	"inner_color":"卡其",
@@ -2078,7 +2074,8 @@ get-request: /api/index.php/calc/v1.vehicles/brands
 
 ```json
 {
-  "token":""
+  "token":"",
+  "hot":""
 }
 ```
 
@@ -2086,22 +2083,17 @@ response normal:
 ```json
 {
   "result":"ok",
-  "letter_head_groups":{
-    'A':[
-      "brand":{
-        "id":"",
-        "name":"",
-        "logo":"",
-        "letter_head":""
-      },
-      {
-      	"...":"..."
-      }
-    ],
-    'B':[
-      "..."
-    ]
-  }
+  "brands":[
+    {
+      "id":"",
+      "name":"",
+      "logo":"",
+      "letter_head":""
+    },
+    {
+      "...":"..."
+    }
+  ]
 }
 ```
 
@@ -2130,22 +2122,26 @@ response normal:
 ```json
 {
   "result":"ok",
-  "groups":{
-    "一汽奥迪":[
-      {
-        "id":"",
-        "name":"",
-        "letter_head":"",
-        "gears":['自动', '手动'],
-        "liters":['1.6T', '2.0L']
-      }
-      ,
-      {
-        "...":"..."
-      }
-    ],
-    "...":[]
-  }
+  "groups":[
+    {
+      "id":"",
+      "name":"",
+      "letter_head":"",
+      "serials":[
+        {
+          "id":"",
+          "name":"",
+          "letter_head":""
+        },
+        {
+          "...":"..."
+        }
+      ]
+    },
+    {
+      "...":"..."
+    }
+  ]
 }
 ```
 
@@ -2166,6 +2162,7 @@ get-request: /api/index.php/calc/v1.vehicles/models
 ```json
 {
   "token":"",
+  "brand_id":"",
   "serial_id":"",
   "liter":"",
   "gear":""
@@ -2176,20 +2173,25 @@ response normal:
 ```json
 {
   "result":"ok",
-  "year_groups":[
-    "2017":[
-      {
-        "id":"",
-    	"model_name":"",
-    	"model_price":"",
-    	"gear_type":"",
-    	"liter":""
+  "serial":[
+    {
+      "config":{
+        "gears":[],
+        "liters":[] 
       },
-      {
-        "...":""
-      }
-    ]
-  "...":[]
+      "models":[
+        {
+          "id":"",
+          "name":"",
+          "guide_price":"",
+          "gear":"",
+          "liter":""
+        },
+        {
+          "...":"..."
+        }
+      ]
+    }
   ]
 }
 ```
