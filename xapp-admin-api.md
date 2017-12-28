@@ -330,4 +330,41 @@ response: error
 
 ###  
 
+### 7.成交记录
+
+post-request: /api/v1.AdminOrder/list_for_deal
+
+```json
+{
+  "token":""，
+  "message_id":433,
+  "staff_id":40,
+  "time_range":20 , //时间范围 天(可不传)
+  "shop_name":"洪鑫", // (可不传)
+  "key_words":"关键字查询" //(可不传)
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "list_for_deal":{
+      "shop_name":"", //店铺名称
+      "name":"",  //客户名
+      "model_name":""//车型 名称
+    
+  }
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
 
