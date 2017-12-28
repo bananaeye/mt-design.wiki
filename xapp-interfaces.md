@@ -1718,10 +1718,8 @@ response normal:
 {
   "result":"ok",
   "first_payment":"",
-  "retainage":{
-    "current":"",
-    "range":{ "min":"", "max":"" }
-  },
+  "retainage":"";
+  "retainage_range":["<min>", "<max>"],
   "month_supply_1st_year":"",
   "month_supply_retainage_24m":"",
   "month_supply_retainage_36m":""
