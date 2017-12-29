@@ -398,8 +398,100 @@ response: error
 }
 ```
 
-
 ## 三、线索分配
+
+### 1.线索列表
+
+post-request: api/v1.admin_threads/get_threads_list
+
+```json
+{
+  "token":""，
+  "message_id":433,
+  "staff_id":40,
+  "time_range":20 , //时间范围 天(可不传)
+  "shop_name":"洪鑫", // (可不传)
+  "key_words":"关键字查询" //(可不传)
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "list_for_deal":{
+      "shop_name":"", //店铺名称
+      "name":"",  //客户名
+      "model_name":""//车型 名称
+    
+  }
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 2.线索详情
+
+post-request: api/v1.admin_threads/get_threads_list
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"thread_id":"117"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "thread_info": {
+        "id": 117,
+        "avatar": "", //头像
+        "name": "0", //名字
+        "create_time": "2017-12-23 14:26:24",
+        "shop_name": null, //店铺
+        "phone": "0", //电话
+        "model_name": "2016款 RAV4 2.0L CVT两驱都市版",
+        "demand": null, //意向
+        "clue_source": "other",  //来源
+        "give_back_times": 0  //返还次数
+    },
+    "follow_up_records": [
+        {
+            "name": "测试",
+            "intention_level": "middle",
+            "message": "我的跟进"
+        },
+        {
+            "name": "测试",
+            "intention_level": "middle",
+            "message": "我的跟进"
+        },
+      ......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+## 
 
 ## 四、货源管理
 
