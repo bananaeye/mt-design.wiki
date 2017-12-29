@@ -2233,7 +2233,7 @@ response error:
 
 ###4.车型信息
 
-get-request: /api/index.php/calc/v1.vehicles/model
+get-request: /api/v1/vehicles/model
 
 ```json
 {
@@ -2275,7 +2275,7 @@ response error:
 
 ###5.车型参数
 
-get-request: /api/index.php/calc/v1.vehicles/params
+get-request: /api/v1/vehicles/params
 
 ```json
 {
