@@ -605,7 +605,7 @@ response: error
 
 ### 16.开通业务的城市
 
-get-request: /api/index.php/calc/v1.operation/cities
+get-request:api/v1.operations/opening_cities
 
 ```json
 {
