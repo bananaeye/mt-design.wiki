@@ -2188,7 +2188,6 @@ get-request: /api/index.php/calc/v1.vehicles/models
 ```json
 {
   "token":"",
-  "brand_id":"",
   "serial_id":"",
   "liter":"",
   "gear":""
