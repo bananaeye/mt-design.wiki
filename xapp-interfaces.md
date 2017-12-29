@@ -1574,7 +1574,7 @@ response: error
 
 ### 3.方案明细
 
-get-request: /api/v1/schema
+get-request: /api/v1/schema/detail
 
 ```json
 {
@@ -1688,7 +1688,7 @@ response: error
 
 ### 4.方案分期计算
 
-get-request: /api/index.php/calc/v1.schemas/installment_plan
+get-request: /api/v1/schema/installment_plan
 
 ```json
 {
