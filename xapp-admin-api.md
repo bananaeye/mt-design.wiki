@@ -71,6 +71,36 @@ response: error
 }
 ```
 
+### 3. 获取小程序二维码
+
+post-request: api/v1.admin_basics/get_wxa_code_un_limit
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"scene":"staff_id=15",
+	"page":"pages/index/index"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "path": ""
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
 
 
 
