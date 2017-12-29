@@ -1727,7 +1727,7 @@ response error:
 
 ### 5.删除方案
 
-delete-request: /bd/schema
+delete-request: /v1/schema/delete
 
 ```json
 {
