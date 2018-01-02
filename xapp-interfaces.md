@@ -1893,7 +1893,7 @@ response error:
 
 ### 4.获取我的货源列表
 
-get-request: api/v1.supplies/get_list
+get-request: api/v1.supplies/get_my_goods_list
 
 ```json
 {
