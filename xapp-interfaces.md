@@ -711,15 +711,15 @@ response: error
 
 ### 2.线索列表
 
-post-request: /api/v1.Threads/threads
+post-request: /api/v1.threads/get_thread_list
 
 ```json
 {
-  "token":"",
-  "shop_ids":[],
-  "page_size":"",
-  "page_index":"",
-  "for_give_back":"" // 0 新   1返还
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"wxxid":"11",
+	"page_index":"1",
+	"page_size":"10",
+	"for_give_back":"0"	//0 新线索  1返还线索
 }
 ```
 
@@ -727,35 +727,40 @@ response: success
 
 ```json
 {
-  "result":"ok",
-  "count":"45",     // 总数（当前条件查询）
-  "page_size":"",
-  "page_index":"",
-  "threads":[
-    {
-      "id":"",
-      "custom":{
-        "custom_unionid":"",
-        "name":"",
-        "avatar":"",
-        "phone":""
-      },
-      "intentional_vehicle":{
-        "model_id":"",
-        "model_name":""
-      },
-      "sales_id":"",
-      "is_give_back":"",
-      "is_auto_give_back":"",
-      "clue_source":"",
-      "last_update":"",
-      "last_message":"",
-      "give_back_times":""
-    },
-    {
-      "...":"..."
-    }
-  ]
+    "result": "ok",
+    "page_index": "1",
+    "page_size": "10",
+    "thread_list": [
+        {
+            "id": 347,
+            "custom_unionid": null,
+            "name": "啵儿",
+            "avatar": "",
+            "phone": "15612345678",
+            "model_id": 32607,
+            "model_name": "2016款 ALPINA B4 BITURBO Coupe",
+            "is_auto_give_back": 0,
+            "clue_source": "other",
+            "last_update": "2017-12-26 19:18:08",
+            "give_back_times": 0,
+            "last_message": "再次跟进"
+        },
+        {
+            "id": 228,
+            "custom_unionid": null,
+            "name": "啵儿",
+            "avatar": "",
+            "phone": "15612345678",
+            "model_id": 32607,
+            "model_name": "2016款 ALPINA B4 BITURBO Coupe",
+            "is_auto_give_back": 0,
+            "clue_source": "other",
+            "last_update": "2017-12-26 19:18:08",
+            "give_back_times": 0,
+            "last_message": "再次跟进"
+        },
+      ......
+    ]
 }
 ```
 
