@@ -1,4 +1,4 @@
-# 筑梦-小程序 API
+# 筑梦-小程序 API111
 
 
 ## 一、基础事务
@@ -2109,7 +2109,7 @@ response: error
 
 ###1.品牌列表
 
-get-request: /api/index.php/calc/v1.vehicles/brands
+get-request: /api/index.php/v1/vehicles/brands
 
 ```json
 {
@@ -2148,7 +2148,7 @@ response error:
 
 ###2.车系列表
 
-get-request: /api/index.php/calc/v1.vehicles/serials
+get-request: /api/index.php/v1/vehicles/serials
 
 ```json
 {
@@ -2196,7 +2196,7 @@ response error:
 
 ###3.车型列表
 
-get-request: /api/index.php/calc/v1.vehicles/models
+get-request: /api/index.php/v1/vehicles/models
 
 ```json
 {
