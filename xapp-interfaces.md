@@ -1490,6 +1490,7 @@ response: success
       "model_id":"",
       "model_name":"",
       "model_price":"",
+      "logo":"",
       "market_price":"",
       "first_payment":"",
       "month_supply_1st_year":"",
