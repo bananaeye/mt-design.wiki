@@ -491,7 +491,7 @@ response: error
 }
 ```
 
-## 2.指派店铺
+### 3.指派店铺
 
 post-request: api/v1.admin_threads/get_threads_list
 
@@ -520,7 +520,48 @@ response: error
 }
 ```
 
-## 
+### 4.关闭线索
+
+post-request: api/v1.admin_threads/close_threads
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"target_shop_id":"15",
+	"thread_ids":[106,109,117,121]
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+##  
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## 四、货源管理
 
