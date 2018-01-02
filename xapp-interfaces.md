@@ -1487,12 +1487,10 @@ response: success
     {
       "id":"",
       "is_current":"",
-      "model":{
-        "id":"",
-        "name":"",
-        "guide_price":"",
-        "market_price":""
-      },
+      "model_id":"",
+      "model_name":"",
+      "model_price":"",
+      "market_price":"",
       "first_payment":"",
       "month_supply_1st_year":"",
       "update_time":""
@@ -1562,7 +1560,8 @@ response: success
 
 ```json
 {
-  "result":"ok"
+  "result":"ok",
+  "schema_id":""
 }
 ```
 
