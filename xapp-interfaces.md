@@ -1763,7 +1763,7 @@ response: error
 
 ### 1.按车型查找货源
 
-get-request: /api/index.php/calc/v1.operation/storage
+get-request: /api/v1/supply/storage
 
 ```json
 {
@@ -1778,12 +1778,21 @@ response normal:
 ```json
 {
   "result":"ok",
-  "city":"",
-  "spec":"",
-  "amount":"",
-  "price":"",
-  "supplier":"",
-  "supplier_phone":""
+  "supplies":[
+    {
+      "id":"",
+      "city":"",
+	  "outer_color":"",
+      "inner_color":"",
+	  "stock":"",
+	  "price":"",
+	  "supplier_name":"",
+	  "supplier_phone":""
+  	},
+    {
+      "...":""
+    }
+  ]
 }
 ```
 
