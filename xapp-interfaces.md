@@ -2212,27 +2212,27 @@ get-request: /api/index.php/v1/vehicles/models
 response normal:
 ```json
 {
-  "result":"ok",
-  "serial":[
-    {
-      "config":{
-        "gears":[],
-        "liters":[]
-      },
-      "models":[
-        {
-          "id":"",
-          "name":"",
-          "guide_price":"",
-          "gear":"",
-          "liter":""
-        },
-        {
-          "...":"..."
-        }
-      ]
-    }
-  ]
+	"result":"ok",
+	"year_groups":[
+		{
+			"year":"2017",
+			"models":[
+				{
+					"id":"",
+					"model_name":"",
+					"model_price":"",
+					"gear_type":"",
+					"liter":""
+				},
+				{
+					"...":""
+				}
+			]
+		},
+		{
+		"...":""
+		}
+	]
 }
 ```
 
