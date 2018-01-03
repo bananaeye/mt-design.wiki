@@ -1737,7 +1737,8 @@ get-request: /api/v1/schema/installment_plan
   "schema_id":"",
   "first_payment":"",
   "retainage":"",
-  "$average_monthly_supply_phase":"24"
+  "last_adjust_factor":"",				// first_payment / retainage
+  "average_monthly_supply_phase":"24"
 }
 ```
 
