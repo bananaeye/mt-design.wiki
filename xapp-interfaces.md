@@ -1370,7 +1370,7 @@ response: error
 
 ### 10.删除自己的跟进记录
 
-delete-request: /bd/delete_record
+delete-request: api/v1.customs/delete_follow_up_by_self
 
 ```json
 {
