@@ -1068,7 +1068,42 @@ response: error
 
 
 
-### 3.客户详情
+### 3.手动添加客户
+
+post-request: api/v1.customs/add_customer
+
+```json
+{
+	"token":"0615f6047f7fc12ebfa953d5bf7bc03d",
+	"wxxid":"11",
+	"name":"张三",
+	"phone":"13000000000",
+	"model_id":"30452",
+	"model_name":"2016款 奥迪A3 Sportback 35 TFSI 进取型",
+	"demand":"想买车的很"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 4.客户详情
 
 get-request: /api/v1/custom
 
@@ -1140,7 +1175,7 @@ response: error
 
 
 
-### 4.切换计算方案
+### 5.切换计算方案
 
 put-request: /api/v1/schema/switch
 
@@ -1172,7 +1207,7 @@ response: error
 
 
 
-### 5.实名认证图片上传
+### 6.实名认证图片上传
 
 post-request: /api/v1/credit_register/upload_image
 
@@ -1208,7 +1243,7 @@ response: error
 
 
 
-### 6.实名认证
+### 7.实名认证
 
 post-request: /bd/real_name_audit
 
@@ -1248,7 +1283,7 @@ response: error
 
 
 
-### 7.实名认证记录
+### 8.实名认证记录
 
 get-request: /api/v1/credit_register
 
@@ -1298,7 +1333,7 @@ response: error
 
 
 
-### 8.添加跟进
+### 9.添加跟进
 
 put-request:  /api/v1.Threads/follow_up_record
 
@@ -1333,7 +1368,7 @@ response: error
 
 
 
-### 9.删除自己的跟进记录
+### 10.删除自己的跟进记录
 
 delete-request: /bd/delete_record
 
@@ -1364,7 +1399,7 @@ response: error
 ```
 
 
-### 10.提交审核
+### 11.提交审核
 
 post-request: /bd/schema_audit
 
@@ -1398,7 +1433,7 @@ response: error
 
 
 
-### 11.关闭审核通知
+### 12.关闭审核通知
 
 post-request: /api/v1/audit_notice/dismiss
 
@@ -1428,7 +1463,7 @@ response: error
 
 
 
-### 12.确认收到服务费
+### 13.确认收到服务费
 
 post-request: /api/v1/services_fee_received
 
