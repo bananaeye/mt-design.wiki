@@ -715,7 +715,7 @@ post-request: /api/v1.threads/get_thread_list
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"wxxid":"11",
+	"shop_id":"32",
 	"page_index":"1",
 	"page_size":"10",
 	"for_give_back":"0"	//0 新线索  1返还线索
