@@ -101,6 +101,40 @@ response: error
 }
 ```
 
+### 4. 获取基础统计
+
+post-request: api/v1.admin_tally/get_basics_tally
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "shop_times": 4,
+    "applies_shop_times": 0,
+    "living_threads_times": 5,
+    "sure_threads_times": 154,
+    "goods_times": 4
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
+
+
 
 
 
