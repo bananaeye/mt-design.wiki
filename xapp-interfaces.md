@@ -1658,7 +1658,7 @@ response: success
     "profit_financing":"",                	// 经销商利润加融
     "freight":"",                         	// 运费
     "freight_invoice":"",                 	// 运费发票
-    "decoration_suite":"",                 	// 附加装饰费
+    "decoration":"", 	                	// 附加装饰费
     "decoration_invoice":"",              	// 装饰费发票
     
     "financial_cost":"",                  	// 财务成本
