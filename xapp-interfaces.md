@@ -1527,6 +1527,8 @@ response: success
       "model_name":"",
       "model_price":"",
       "logo":"",
+      "brand":"",
+      "serial":"",
       "market_price":"",
       "first_payment":"",
       "month_supply_1st_year":"",
