@@ -1560,6 +1560,7 @@ post-request: /api/v1/schema/upsert
 {
   "token":"",
   "wxxid":"",
+  "for_validate":"",					// 1: for price validate, otherwise for upsert
   "sales_id":"",
   "thread_id":"",
   "schema_id":"", 						// just set it when update
@@ -1592,6 +1593,22 @@ post-request: /api/v1/schema/upsert
   "retainage":"",						// 尾款
   
   "update_time":""
+}
+```
+
+response: validate-result
+
+```json
+{
+  "result":"validate",
+  "invoice_validate":"",				// 发票校验
+  "invoice_tax_diff":"",				// 可提高额度
+  "insurance_validate":"",				// 保险校验
+  "insurance_diff":"",					// 可提高额度
+  "financing_validate":"",				// 加融校验结果
+  "financing_diff":"",					// 可提高额度
+  "financing_addition_validate":"",		// 新增加融校验结果
+  "financing_addition_diff":""			// 可提高额度
 }
 ```
 
