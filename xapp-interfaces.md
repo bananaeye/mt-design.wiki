@@ -1257,8 +1257,7 @@ post-request: /bd/real_name_audit
   "name":"",
   "phone":"",
   "id_card_no":"",
-  "bank_no":"",
-  "bank_bind_phone":"",
+  "bank_card_no":"",
   "id_card_photo":"",
   "bank_card_photo":"",
   "driver_license_photo":""
@@ -1307,8 +1306,7 @@ response: success
   "name":"",
   "phone":"",
   "id_card_no":"",
-  "bank_no":"",
-  "bank_bind_phone":"",
+  "bank_card_no":"",
   "id_card_photo":"",
   "bank_card_photo":"",
   "driver_license_photo":""
@@ -1592,8 +1590,6 @@ post-request: /api/v1/schema/upsert
 
   "first_payment":"",					// 首付
   "retainage":"",						// 尾款
-  
-  "update_time":""
 }
 ```
 
