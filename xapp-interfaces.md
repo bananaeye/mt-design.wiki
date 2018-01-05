@@ -1182,7 +1182,7 @@ response: error
 
 ### 5.切换计算方案
 
-put-request: /api/v1/schema/switch
+post-request: /api/v1/schemas/switch
 
 ```json
 {
