@@ -2386,7 +2386,10 @@ response normal:
   "in_sale_years":["<from-year>","<to-year>"],
   "discharge_standard":"",              // 排放标准
   "seat_number":"",
-  "market_price":""
+  "market_price":"",
+  "purchase_tax":"",					// 购置税
+  "vav_tax":"",							// 车船税
+  "strong_insurance":"",				// 交强险
 }
 ```
 
