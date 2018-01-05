@@ -1577,6 +1577,7 @@ post-request: /api/v1/schema/upsert
   "model_id":"",						// 车型ID
   
   "settled_city":"",					// 落户地
+  "model_price":"",						// 指导价
   "market_price":"",					// 采购行情价
   
   "upstream_invoice_type":"",			// 上游发票类型
