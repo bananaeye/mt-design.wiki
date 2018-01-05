@@ -1975,7 +1975,8 @@ get-request: api/v1.supplies/get_goods_list
 	"page_index":"1",
 	"page_size":"6",
 	"model_id":"",
-	"city":""
+	"city":"成都",
+  	"vehicle_name_like":"奥迪A3"
 }
 ```
 
