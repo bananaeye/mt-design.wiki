@@ -1080,6 +1080,7 @@ post-request: api/v1.customs/add_customer
 	"wxxid":"11",
 	"name":"张三",
 	"phone":"13000000000",
+  	"shop_id":"22",
 	"model_id":"30452",
 	"model_name":"2016款 奥迪A3 Sportback 35 TFSI 进取型",
 	"demand":"想买车的很"
