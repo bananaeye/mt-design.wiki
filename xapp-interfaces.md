@@ -1985,7 +1985,8 @@ get-request: api/v1.supplies/get_goods_list
 	"page_size":"6",
 	"model_id":"",
 	"city":"成都",
-  	"vehicle_name_like":"奥迪A3"
+  	"brand_name":"奥迪"
+  	"vehicle_name_like":"A3"
 }
 ```
 
@@ -2032,6 +2033,7 @@ get-request: api/v1.supplies/get_my_goods_list
 	"page_index":"1",
 	"page_size":"2",
 	"is_shelf_off":"",
+  	"brand_name":"奥迪"
 	"vehicle_name_like":"2017款"
 }
 ```
