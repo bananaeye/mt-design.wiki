@@ -1679,7 +1679,8 @@ response: success
     "gross_profit":"",						// 毛利润
     
     "need_financing_price":"",				// 期望融资
-    "total_financing_price_in_limit":""		// 限制内容融资额
+    "total_financing_price_in_limit":"",	// 限制内容融资额
+    "month_supply_1st_year":""				// 首年月供
   }
 }
 ```
@@ -1793,7 +1794,8 @@ response: success
     "gross_profit":"",						// 毛利润
     
     "need_financing_price":"",				// 期望融资
-    "total_financing_price_in_limit":""		// 限制内容融资额
+    "total_financing_price_in_limit":"",	// 限制内容融资额
+    "month_supply_1st_year":""				// 首年月供
   }
 }
 ```
