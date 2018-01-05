@@ -1595,28 +1595,85 @@ post-request: /api/v1/schema/upsert
 }
 ```
 
-response: validate-result
-
-```json
-{
-  "result":"validate",
-  "invoice_validate":"",				// 发票校验
-  "invoice_tax_diff":"",				// 可提高额度
-  "insurance_validate":"",				// 保险校验
-  "insurance_diff":"",					// 可提高额度
-  "financing_validate":"",				// 加融校验结果
-  "financing_diff":"",					// 可提高额度
-  "financing_addition_validate":"",		// 新增加融校验结果
-  "financing_addition_diff":""			// 可提高额度
-}
-```
-
 response: success
 
 ```json
 {
   "result":"ok",
-  "schema_id":""
+  "schema_detail":{
+  
+    "id":"",
+    
+    "settled_city":"",                    	// 落户地
+
+    "upstream_invoice_type":"",           	// 上游发票类型
+    "upstream_invoice_price":"",          	// 上游发票额
+    "sales_price":"",                     	// 实际销售价
+    "invoice_price":"",                   	// 最终落户发票额
+    
+    "first_payment":"",                   	// 首付
+    "retainage":"",                       	// 一年后的尾款
+    
+    // 采购附加费加融，除下列项外，还要计算：实际销售价超过最终落户票的金额部分
+    
+    "profit_financing":"",                	// 经销商利润加融
+    "freight":"",                         	// 运费
+    "freight_invoice":"",                 	// 运费发票
+    "decoration":"", 	                	// 附加装饰费
+    "decoration_invoice":"",              	// 装饰费发票
+    
+    "financial_cost":"",                  	// 财务成本
+    
+    "purchase_tax":"",                    	// 购置税
+    "vav_tax":"",                         	// 车船税
+    "strong_insurance":"",                	// 交强险
+    "commercial_insurance":"",
+    
+    // 其它附加费加融
+    
+    "gps_installation_fee":"",            	// GPS安装费
+    "etc_fee":"",                         	// ETC费用
+    "loss_contact_insurance":"",          	// 失联险
+    
+    // 运营成本费加融
+    
+    "reserve_profit":"",                  	// 预留利润
+    "vehicle_license_regist":"",            // 上牌费
+    "open_shop_subsidy":"",               	// 建店补贴
+    "marketing_reward":"",                	// 营销奖励
+    
+    "financing_addition":"",               	// 新增加融（优化月供）
+    
+    // 合计项
+    
+    "buying_saling_fee_addition":"",		// 采购附加费
+    "other_fee_addition":"",				// 其它附加费
+    "operation_fee_addition":"",			// 运营成本附加费
+    "buying_selling_tax":"",              	// 进销税费成本加融：自动计算
+
+    // 校验
+    
+    "vehicle_price_validate":"",			// 裸车价校验结果
+    "vehicle_price_add_space":"",			// 裸车价可提高空间
+    
+    "invoice_validate":"",					// 发票校验结果
+    "invoice_tax_diff":"",					// 差额
+
+    "insurance_validate":"",				// 保险校验结果
+    "insurance_diff":"",					// 差额
+
+    "financing_validate":"",				// 加融校验结果
+    "financing_diff":"",					// 差额
+
+    "financing_addition_validate":"",		// 新增加融校验结果
+    "financing_addition_diff":"",			// 差额
+
+    "month_supply_1st_year":"",				// 首年月供
+    "gross_profit":"",						// 毛利润
+    
+    "need_financing_price":"",				// 期望融资
+    "total_financing_price_in_limit":""		// 限制内容融资额
+  }
 }
 ```
 
