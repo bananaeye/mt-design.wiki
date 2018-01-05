@@ -1512,7 +1512,9 @@ get-request: /api/v1/schemas
 {
   "token":"",
   "model_name_like":"",
-  "thread_id":""
+  "thread_id":"",
+  "page_size":"",
+  "page_index":""
 }
 ```
 
@@ -1522,6 +1524,9 @@ response: success
 {
   "result":"ok",
   "thread_id":"",
+  "page_size":"",
+  "page_index":"",
+  "total_amount":"",
   "schemas":[
     {
       "id":"",
