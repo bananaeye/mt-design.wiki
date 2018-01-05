@@ -1577,6 +1577,7 @@ post-request: /api/v1/schema/upsert
   "model_id":"",						// 车型ID
   
   "settled_city":"",					// 落户地
+  "model_price":"",						// 指导价
   "market_price":"",					// 采购行情价
   
   "upstream_invoice_type":"",			// 上游发票类型
@@ -1679,7 +1680,8 @@ response: success
     "gross_profit":"",						// 毛利润
     
     "need_financing_price":"",				// 期望融资
-    "total_financing_price_in_limit":""		// 限制内容融资额
+    "total_financing_price_in_limit":"",	// 限制内容融资额
+    "month_supply_1st_year":""				// 首年月供
   }
 }
 ```
@@ -1719,7 +1721,7 @@ response: success
     "model_name":"",						// 车型名
     "seat":"",								// 座位数
     "liter":"",								// 排量
-    "guide_price":"",						// 指导价
+    "model_price":"",						// 指导价
     "market_price":"",						// 采购行情价
     "logo":""								// 车型图片
   },
@@ -1793,7 +1795,8 @@ response: success
     "gross_profit":"",						// 毛利润
     
     "need_financing_price":"",				// 期望融资
-    "total_financing_price_in_limit":""		// 限制内容融资额
+    "total_financing_price_in_limit":"",	// 限制内容融资额
+    "month_supply_1st_year":""				// 首年月供
   }
 }
 ```
@@ -2398,6 +2401,7 @@ response normal:
   "purchase_tax":"",					// 购置税
   "vav_tax":"",							// 车船税
   "strong_insurance":"",				// 交强险
+  "retainage_of_evaluation":""			// 1年后的估算残值
 }
 ```
 
