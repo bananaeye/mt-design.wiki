@@ -1719,7 +1719,7 @@ response: success
     "model_name":"",						// 车型名
     "seat":"",								// 座位数
     "liter":"",								// 排量
-    "guide_price":"",						// 指导价
+    "model_price":"",						// 指导价
     "market_price":"",						// 采购行情价
     "logo":""								// 车型图片
   },
