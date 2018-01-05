@@ -2401,6 +2401,7 @@ response normal:
   "purchase_tax":"",					// 购置税
   "vav_tax":"",							// 车船税
   "strong_insurance":"",				// 交强险
+  "retainage_of_evaluation":""			// 1年后的估算残值
 }
 ```
 
