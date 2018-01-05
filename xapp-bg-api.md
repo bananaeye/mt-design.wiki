@@ -124,11 +124,11 @@ response: error
 
 ### 3. 获取审核列表
 
-get-request: api/v1.Operate_Audit/get_audit_list
+get-request:  v1/audit_schemas
 
 ```json
 {
-	"token":"75f08c13b588935fb15da5ce8198a5ee",
+	"token":"1f51463912691b80032a38d9d6ba0063",
 	"page":"1",
 	"wxxid":"11",
 	"shop_id":"",
@@ -143,11 +143,8 @@ response: success
     "result": "ok",
     "data": [
         {
-            "id": 1,
-            "vehicle_full_name": null,
-            "vehicle_pic": null,
-            "vehicle_guide_price": null,
-            "vehicle_market_price": null,
+      		"id": 2,
+            "model_name": null,
             "first_payment": null,
             "month_supply_1st_year": null,
             "shop_name": null,
@@ -174,12 +171,12 @@ response: error
 
 ###   4. 获取审核详情
 
-get-request: api/v1.Operate_Audit/get_audit_info
+get-request: v1/audit_schemas/:id
 
 ```json
 {
 	"token":"75f08c13b588935fb15da5ce8198a5ee",
-	"audit_id":"1"
+	"id":"1"
 }
 ```
 
@@ -189,8 +186,8 @@ response: success
 {
     "result": "ok",
     "id": 1,
-    "status": "prepare", //状态 'prepare','auditing_1st','auditing_2nd','pass'
-    "not_pass_reason": "", //未通过原因 'pause_by_credit','stop_by_credit','pause_by_price'
+    "status": "auditing_1st",//状态 'prepare','auditing_1st','auditing_2nd','pass'
+    "not_pass_reason": "",//未通过原因 'pause_by_credit','stop_by_credit','pause_by_price'
     "shop_name": null,
     "master_name": null,
     "master_phone": null,
@@ -200,17 +197,15 @@ response: success
     "id_card_photo": null,
     "bank_card_photo": null,
     "driver_license_photo": null,
-    "vehicle_full_name": null,
-    "vehicle_pic": null,
-    "vehicle_guide_price": null,
-    "vehicle_market_price": null,
-    "price_1st_year": null,
+    "model_name": null,
+    "model_price": null,
+    "market_price": null,
+    "retainage_of_evaluation": null,
     "first_payment": null,
-    "month_supply_1st_year": null,
     "retainage": null,
-    "month_supply_retainage_24m": null,
-    "month_supply_retainage_36m": null
+    "month_supply_1st_year": null
 }
+
 ```
 
 response: error
@@ -224,12 +219,12 @@ response: error
 
 ### 5. 修改审核状态
 
-post-request: v1.Operate_Audit/edit_audit_type
+post-request: v1/audit_schemas/:id
 
 ```json
 {
   "token":"75f08c13b588935fb15da5ce8198a5ee",
-  "audit_id":"1",
+  "id":"1",
   "type":"pause_by_credit" // auditing_2nd,pause_by_credit,stop_by_credit,pause_by_price
 }
 
