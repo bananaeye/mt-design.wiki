@@ -130,6 +130,7 @@ get-request:  v1/audit_schemas
 {
 	"token":"1f51463912691b80032a38d9d6ba0063",
 	"page":"1",
+  	"status":"prepare",//'prepare','auditing_1st','auditing_2nd','pass'
 	"wxxid":"11",
 	"shop_id":"",
 	"keyword":""
@@ -143,17 +144,16 @@ response: success
     "result": "ok",
     "data": [
         {
-      		"id": 2,
-            "model_name": null,
-            "first_payment": null,
-            "month_supply_1st_year": null,
-            "shop_name": null,
-            "staffs_name": null,
-            "staffs_phone": null,
+       		"id": 2,
+            "submit_time": "2018-01-04 17:11:57",
+            "status": "prepare",
             "thread_name": null,
             "thread_phone": null,
-            "id_card_photo": null,
-            "driver_license_photo": null
+            "model_name": null,
+            "operator_name": "新江啼",
+            "shop_name": null,
+            "first_payment": null,
+            "month_supply_1st_year": null
         },
    		......
     ]
