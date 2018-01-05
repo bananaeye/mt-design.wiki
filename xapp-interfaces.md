@@ -1906,7 +1906,8 @@ response normal:
 	  "stock":"",
 	  "price":"",
 	  "supplier_name":"",
-	  "supplier_phone":""
+	  "supplier_phone":"",
+      "freight_cost":"",
   	},
     {
       "...":""
