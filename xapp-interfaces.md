@@ -1091,7 +1091,8 @@ response: success
 
 ```json
 {
-    "result": "ok"
+    "result": "ok",
+  	"thread_id":"106"
 }
 ```
 
