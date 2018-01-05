@@ -185,27 +185,11 @@ response: success
 ```json
 {
     "result": "ok",
-    "id": 1,
-    "status": "auditing_1st",//状态 'prepare','auditing_1st','auditing_2nd','pass'
-    "not_pass_reason": "",//未通过原因 'pause_by_credit','stop_by_credit','pause_by_price'
-    "shop_name": null,
-    "master_name": null,
-    "master_phone": null,
-    "thread_name": null,
-    "thread_phone": null,
-    "id_card_no": null,
-    "id_card_photo": null,
-    "bank_card_photo": null,
-    "driver_license_photo": null,
-    "model_name": null,
-    "model_price": null,
-    "market_price": null,
-    "retainage_of_evaluation": null,
-    "first_payment": null,
-    "retainage": null,
-    "month_supply_1st_year": null
+    "wxxid": 11,
+    "thread_id": 423,
+    "credit_register": null,
+    "schemas_id": 0
 }
-
 ```
 
 response: error
