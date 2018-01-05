@@ -1182,7 +1182,7 @@ response: error
 
 ### 5.切换计算方案
 
-put-request: /api/v1/schema/switch
+post-request: /api/v1/schemas/switch
 
 ```json
 {
@@ -2495,11 +2495,12 @@ response: error
 
 ### 1.消息计数
 
-post-request: /api/v1.Messages/message_amount
+get-request: /api/v1/messages/amount
 
 ```json
 {
-  "token":""
+  "token":"",
+  "staff_id":""
 }
 ```
 
@@ -2508,8 +2509,7 @@ response: success
 ```json
 {
   "result":"ok",
-  "count":10，
-  "count_for_new":10
+  "amount":10
 }
 ```
 
@@ -2526,11 +2526,12 @@ response: error
 
 ### 2.消息列表
 
-post-request: /api/v1.Messages/message_list
+get-request: /api/v1/messages
 
 ```json
 {
-  "token":""，
+  "token":"",
+  "staff_id":"",
   "page_size":10,
   "page_index":0
 }
@@ -2541,13 +2542,16 @@ response: success
 ```json
 {
   "result":"ok",
-  "message_list":{
+  "page_size":"",
+  "page_index":"",
+  "messages":{
+      "id":"",
+      "sender":"",
       "sender_avatar":"",
       "title":"",
       "message":"",
-      "creat_time":""
+      "create_time":""
   }
-  
 }
 ```
 
@@ -2564,7 +2568,7 @@ response: error
 
 ### 3.消息列表删除
 
-post-request: /api/v1.Messages/delete_message
+delete-request: /api/v1/messages/delete
 
 ```json
 {
@@ -2579,8 +2583,6 @@ response: success
 ```json
 {
   "result":"ok"
-  }
-  
 }
 ```
 
@@ -2589,13 +2591,13 @@ response: error
 ```json
 {
   "result":"fail",
-  "message":"删除失败"
+  "message":""
 }
 ```
 
 
 
-### 4.消息查看
+### 4.标记消息已读状态
 
 post-request: /api/v1.Messages/read_message
 
@@ -2611,15 +2613,7 @@ response: success
 
 ```json
 {
-  "result":"ok",
-  "message":{
-      "title":"",
-      "message":"",
-      "creat_time":2017-12-23 16:23:06
-    
-  }
-  }
-  
+  "result":"ok"
 }
 ```
 
@@ -2628,7 +2622,7 @@ response: error
 ```json
 {
   "result":"fail",
-  "message":"消息查看失败"
+  "message":""
 }
 ```
 
