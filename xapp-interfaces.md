@@ -742,7 +742,8 @@ response: success
             "clue_source": "other",
             "last_update": "2017-12-26 19:18:08",
             "give_back_times": 0,
-            "last_message": "再次跟进"
+            "last_message": "再次跟进",
+            "demand": null
         },
         {
             "id": 228,
@@ -757,6 +758,7 @@ response: success
             "last_update": "2017-12-26 19:18:08",
             "give_back_times": 0,
             "last_message": "再次跟进"
+            "demand": null
         },
       ......
     ]
@@ -1336,7 +1338,7 @@ response: error
 
 ### 9.添加跟进
 
-put-request:  /api/v1.Threads/follow_up_record
+put-request:  /v1/follow_up
 
 ```json
 {
