@@ -1299,10 +1299,7 @@ post-request: /bd/real_name_audit
   "name":"",
   "phone":"",
   "id_card_no":"",
-  "bank_card_no":"",
-  "id_card_photo":"",
-  "bank_card_photo":"",
-  "driver_license_photo":""
+  "bank_card_no":""
 }
 ```
 
