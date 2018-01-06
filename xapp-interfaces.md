@@ -642,7 +642,7 @@ response error:
 
 ### 17.运费查询
 
-post-request: /bd/transportation_cost
+post-request: api/v1.supplies/get_transportation_costs
 
 ```json
 {
