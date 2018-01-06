@@ -1257,6 +1257,7 @@ post-request: /api/v1/credit_register/upload_image
 {
   "token":"",
   "wxxid":"",
+  "credit_register_id":"",	// if has
   "custom_unionid":"",
   "image_for":"",			// id_card / driver_license / bank_card
   "file":""
