@@ -209,7 +209,7 @@ post-request: v1/audit_schemas/:id
 {
   "token":"75f08c13b588935fb15da5ce8198a5ee",
   "id":"1",
-  "type":"pause_by_credit" // auditing_2nd,pause_by_credit,stop_by_credit,pause_by_price
+  "type":"audit_2nd" //audit_2nd,fail
 }
 
 ```
