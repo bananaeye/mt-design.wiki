@@ -1288,7 +1288,7 @@ response: error
 
 ### 7.实名认证
 
-post-request: /api/v1/credit_register/submit
+post-request: /bd/real_name_audit
 
 ```json
 {
