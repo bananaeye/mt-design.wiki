@@ -572,7 +572,7 @@ response: error
 
 ### 15.客户认证绑定
 
-post-request: api/v1.staffs/staff_binding
+post-request: api/v1.staffs/binding
 
 ```json
 {
