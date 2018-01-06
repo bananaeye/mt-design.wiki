@@ -1251,7 +1251,7 @@ response: error
 
 ### 6.实名认证图片上传
 
-post-request: /api/v1/credit_register/upload_image
+post-request: /api/v1/credit_register/upload_photo
 
 ```json
 {
@@ -1439,7 +1439,7 @@ response: error
 
 ### 11.提交审核
 
-post-request: /bd/schema_audit
+put-request: /api/v1/custom/schema_audit
 
 ```json
 {
