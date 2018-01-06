@@ -572,11 +572,11 @@ response: error
 
 ### 15.客户认证绑定
 
-post-request: api/v1.user/staff_binding
+post-request: api/v1.staffs/staff_binding
 
 ```json
 {
-	"staff_id":"",  
+	"key":"",  
 	"name":"",
 	"js_code":"",
 	"avatar":""
@@ -669,6 +669,43 @@ response: error
   "message":""
 }
 ```
+
+### 18.店员身份绑定提示消息
+
+post-request: api/v1.staffs/binding_prompt
+
+```json
+{
+	"key":"0615f6047f7fc12ebfa953d5bf7bc03d"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "operator_name": "新江啼",
+    "shop_name": "总店"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+
+
+
+
+
 
 
 
