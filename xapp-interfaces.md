@@ -1773,6 +1773,8 @@ response: success
     
     "first_payment":"",                   	// 首付
     "retainage":"",                       	// 一年后的尾款
+    "retainage_of_evaluation":"",           // 一年后的尾款评估值
+
     
     // 采购附加费加融，除下列项外，还要计算：实际销售价超过最终落户票的金额部分
     
