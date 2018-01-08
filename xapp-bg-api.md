@@ -238,13 +238,39 @@ response: error
 get-request: v1/bg_users
 
 ```json
-
+{
+  "token":"",
+  "page":"",
+  "size":"",
+  "staus":""
+}
 ```
 
 response: success
 
 ```json
-
+{
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 2
+    },
+    "models": [
+        {
+            "id": 4,
+            "username": "test",
+            "phone": "0",
+            "base_access": 1,
+            "schema_audit": 0,
+            "user_management": 0,
+            "order_management": 0,
+            "storage_management": 0,
+            "status": "enable"
+        },
+   		.......
+    ]
+}
 ```
 
 response: error
