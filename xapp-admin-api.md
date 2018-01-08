@@ -572,6 +572,188 @@ response: error
 }
 ```
 
+## 四、货源管理
+
+### 1.货源管理列表
+
+get-request: v1/supplies
+
+```json
+{
+  	"token"="03cd0f9bf3fd705731b731af6d063b02",
+	"page"=1,
+  	"page_size"=20,
+  	"city"="成都",
+  	"model_id"=21,
+  	"is_my_goods"=0 //是否是我的店铺 0 1
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "page_size": 20,
+        "total": 9
+    },
+    "models": [
+        {
+            "id": 71,
+            "store_name": "成都第一店铺",
+            "series_pic": "http://seriespic.che300.com/6f792c0181bf43a6af288ba926c657fa",
+            "model_name": "2017款 奥迪A6L 30 FSI 舒适型",
+            "price": "45000",
+            "outer_color": "黑色",
+            "inner_color": "棕色",
+            "city": "成都市",
+            "is_shelf_off": 1,
+            "model_info": "黑色/棕色"
+        },
+		......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 2.货源详情
+
+get-request: v1/supplies/:id
+
+```json
+{
+  	"token"="03cd0f9bf3fd705731b731af6d063b02",
+	"id"=70,
+
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "id": 70,
+    "wxxid": 11,
+    "model_id": 32939,
+    "shop_id": 33,
+    "staff_id": 45,
+    "store_id": 80,
+    "model_name": "2017款 奥迪A6L 30 FSI 技术型",
+    "city": "成都市",
+    "supplier_name": null,
+    "supplier_phone": "",
+    "outer_color": "红色",
+    "inner_color": "绿色",
+    "price": "874110",
+    "stock": 12,
+    "invoice_type": "ZZP",
+    "invoice_price": "1514545",
+    "formalities_delay_days": 3,
+    "create_time": "2018-01-02 14:22:47",
+    "is_shelf_off": 0,
+    "query_number": 0,
+    "series_pic": "http://seriespic.che300.com/6f792c0181bf43a6af288ba926c657fa",
+    "guide_price": 438800
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 3.修改货源详情
+
+post-request: v1/supplies/:id
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"id": 70,
+	"model_id": 32939,
+	"model_name": "2017款 奥迪A6L 30 FSI 技术型",
+	"city": "成都市",
+	"outer_color": "红色",
+    "inner_color": "绿色",
+    "price": "874110",
+    "stock":"32",
+    "invoice_type": "ZZP",
+    "invoice_price": "1514545",
+    "formalities_delay_days": 3
+}
+
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+###  4.批量上传excel
+
+post-request: v1/supplies/excel_import
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"excel": 
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+}
+```
+
+response: error
+
+```json
+{
+    "result": "fail",
+    "message": "信息匹配有误",
+    "details": [
+        "第2行未查找到匹配店铺!",
+        "第2行未查找到匹配仓库!",
+        "第3行未查找到匹配店铺!",
+        "第3行未查找到匹配仓库!",
+        "第4行未查找到匹配店铺!",
+        "第4行未查找到匹配仓库!",
+        "第5行未查找到匹配店铺!",
+        "第5行未查找到匹配仓库!"
+    ]
+}
+```
+
 ##  
 
 
@@ -581,11 +763,5 @@ response: error
 
 
 
-
-
-
-
-
-## 四、货源管理
 
 ## 五、成交记录
