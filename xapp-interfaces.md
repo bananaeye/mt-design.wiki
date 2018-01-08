@@ -322,7 +322,9 @@ response: success
       "relation_thread":"",
       "deal_count":"",
       "deal_rate":"",
+      "deal_price_total":"",
       "in_store_times":"",
+      "following_threads":"",
       "follow_up_times":"",
       "give_back_times":""
     },
@@ -715,7 +717,7 @@ response: error
 
 ### 1.线索计数
 
-post-request: /api/v1.Threads/thread_amount
+get-request: /api/v1/threads/amount
 
 ```json
 {
@@ -747,12 +749,12 @@ response: error
 
 ### 2.线索列表
 
-post-request: /api/v1.threads/get_thread_list
+list-request: /api/v1/threads
 
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"shop_id":"32",
+	"shop_ids":[1,2],
 	"page_index":"1",
 	"page_size":"10",
 	"for_give_back":"0"	//0 新线索  1返还线索
@@ -766,24 +768,11 @@ response: success
     "result": "ok",
     "page_index": "1",
     "page_size": "10",
-    "thread_list": [
+    "count":"",
+    "threads": [
         {
             "id": 347,
-            "custom_unionid": null,
-            "name": "啵儿",
-            "avatar": "",
-            "phone": "15612345678",
-            "model_id": 32607,
-            "model_name": "2016款 ALPINA B4 BITURBO Coupe",
-            "is_auto_give_back": 0,
-            "clue_source": "other",
-            "last_update": "2017-12-26 19:18:08",
-            "give_back_times": 0,
-            "last_message": "再次跟进",
-            "demand": null
-        },
-        {
-            "id": 228,
+            "shop_id":"",
             "custom_unionid": null,
             "name": "啵儿",
             "avatar": "",
@@ -866,8 +855,7 @@ response: success
     "phone": "13985869999",
     "model_name": "2017款 揽胜极光 2.0T SE PLUS 智享版",
     "give_back_times": 1,
-    "follow_times": 4,
-    "follow_data": [
+    "follow_up_records": [
         {
             "avatar": "",
             "sales_name": "测试",
@@ -876,18 +864,9 @@ response: success
             "create_time": "2017-12-15 11:01:13",
             "message": "测试好运抢到了此条线索"
         },
-        {
-            "avatar": "",
-            "sales_name": "测试",
-            "intention_level": "none",//意向等级 none low middle high
-            "method": "phone", // 跟进方式 (phone wechat sms in-store  gen  ex-schema give-back auto-give-back')
-            "create_time": "2017-12-17 20:10:32",
-            "message": null //销售人员备注跟进记录
-        },
 		......
     ]
 }    
-
 ```
 
 response: error
