@@ -8,11 +8,9 @@
 
 ## 一、基础事务
 
-
-
 ### 1. 获取用户信息
 
-post-request: api/v1.admin_basics/get_user_info
+get-request: v1/admin_basics/user
 
 ```json
 {
@@ -163,7 +161,7 @@ response: error
 
 ### 1.获取列表
 
-post-request: api/v1.admin_shops/get_shops_list
+get-request: v1/shops
 
 ```json
 {
@@ -182,7 +180,7 @@ response: success
             "name": "古月",
             "phone": "13022223333",
             "shop_name": "古月车坊",
-            "avatar": "https://wx.qlogo.cn/mmopen/vi_32/4CoLYYnwDBZxZV7bRWKZCMibHcj2MIpniaKuAoDNOUJDFpRA6e6icpwGq8lwW6YdkicSQiaMfg8EBcUslpKlnNjEdUA/0"
+            "avatar": ""
         },
       ......
     ],
@@ -195,15 +193,6 @@ response: success
             "logo": null,
             "is_head_shop": 1,
             "sales_number": 0
-        },
-        {
-            "id": 14,
-            "shop_name": "啦啦啦",
-            "master_name": "曾哒哒",
-            "phone": "18111674222",
-            "logo": "https://wx.qlogo.cn/mmopen/vi_32/H9rLPuz4FpphVvGfrLia0LpPCFozd6N2lWtnElTg9iaKkb8ptlCUiasfKhkz63Cka4IgSzVnWqCGBMuN2dvZyLgtA/0",
-            "is_head_shop": 0,
-            "sales_number": 1
         },
        ......
     ]
@@ -222,12 +211,12 @@ response: error
 
 ### 2.获取审核店铺详情审核
 
-post-request: api/v1.admin_shops/get_applies_shop_info
+get-request: v1/applies_shops/:id
 
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"applies_shop_id":"8"
+	"id":"8"
 }
 ```
 
@@ -241,7 +230,7 @@ response: success
     "shop_name": "南方梦想车",
     "city": "广东省深圳市福田区",
     "master_name": "赖敏",
-   "avatar": "https://wx.qlogo.cn/mmopen/vi_32/IBK29XEnJYhAGe13DVEibUXhYib1ib8WrRnwWI8QCUX4lu2ibFC1bamrhvdvicncb0lkNKVusrNnLaxVbia7dS3b3R1Q/0",
+   	"avatar": "",
     "phone": "18628280266",
     "address": "副天店",
     "introduction": "基地及覅"
@@ -261,12 +250,12 @@ response: error
 
 ### 3.审核店铺
 
-post-request: api/v1.admin_shops/audit_shop
+post-request: v1/applies_shops/:id/applies
 
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"applies_shop_id":"7", //审核表id
+	"id":"7", //审核表id
 	"approved":"0" //审核状态 0:拒绝 1通过
 }
 ```
@@ -292,12 +281,12 @@ response: error
 
 ### 4.获取通过审核店铺详情
 
-post-request: api/v1.admin_shops/get_shops_info
+get-request: v1/shops/:id
 
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"shop_id":"9"
+	"id":"9"
 }
 ```
 
@@ -332,7 +321,7 @@ response: error
 
 ### 5.编辑店铺
 
-post-request: api/v1.admin_shops/edit
+post-request: v1/shops/:id
 
 ```json
 {
@@ -366,12 +355,12 @@ response: error
 
 ### 6.删除店铺
 
-post-request: api/v1.admin_shops/del_shop
+delet-request: v1/shops/:id
 
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"shop_id":"9"
+	"id":"9"
 }
 ```
 
