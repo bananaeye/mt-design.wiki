@@ -231,4 +231,113 @@ response: error
 }
 ```
 
-###  
+##  三.用户管理
+
+### 1. 列表
+
+get-request: v1/bg_users
+
+```json
+
+```
+
+response: success
+
+```json
+
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+###  2. 详情
+
+get-request: v1/bg_users/:id
+
+```json
+
+
+```
+
+response: success
+
+```json
+{
+  "result": "ok",
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+###  3. 添加修改
+
+post-request: v1/bg_users/:id
+
+```json
+{
+  
+}
+
+```
+
+response: success
+
+```json
+{
+  "result": "ok",
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 4.删除
+
+```
+delete-request: v1/bg_users/:id
+```
+
+```json
+{
+  
+}
+
+```
+
+response: success
+
+```json
+{
+  
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+##  
