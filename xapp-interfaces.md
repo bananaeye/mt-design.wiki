@@ -804,7 +804,7 @@ response: error
 
 ### 3.抢线索
 
-post-request: /api/v1.Threads/snatching_thread
+post-request: /api/v1/thread/snatching
 
 ```json
 {
@@ -836,12 +836,13 @@ response: error
 
 ### 4.线索详情
 
-get-request: /api/v1.threads/get_thread_info
+get-request: /api/v1/thread
 
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"thread_id":"49"
+	"thread_id":"49",
+    "for_give_back":""
 }
 ```
 
@@ -882,7 +883,7 @@ response: error
 
 ### 5.手动返还线索
 
-put-request: /api/v1.Threads/give_back_manual
+put-request: /api/v1/thread/give_back_manual
 
 ```json
 {
@@ -914,7 +915,7 @@ response: error
 
 ### 6.关闭线索
 
-post-request: /api/v1.Threads/close_thread
+post-request: /api/v1/thread/close
 
 ```json
 {
