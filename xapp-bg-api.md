@@ -287,15 +287,26 @@ response: error
 get-request: v1/bg_users/:id
 
 ```json
-
-
+{
+  "token":"",
+  "id":""
+}
 ```
 
 response: success
 
 ```json
 {
-  "result": "ok",
+    "result": "ok",
+    "id": 1,
+    "username": "admin",
+    "phone": "0",
+    "base_access": 1,
+    "schema_audit": 1,
+    "user_management": 1,
+    "order_management": 1,
+    "storage_management": 1,
+    "status": "enable"  //enable 启用    disable 关闭
 }
 ```
 
@@ -314,9 +325,18 @@ post-request: v1/bg_users/:id
 
 ```json
 {
-  
+  "token":"",
+  "id":""//有为跟新 无为添加
+  "username":"",
+  "password":"",//MD5 加密后
+  "phone":"",
+  "base_access":0,//基础权限
+  "schema_audit":1,//审核权限
+  "user_management":1,//用户管理
+  "order_management":1,//订单管理
+  "storage_management":0//仓库管理
+  "status":"" //enable 启用(默认)   disable 关闭 
 }
-
 ```
 
 response: success
@@ -344,16 +364,16 @@ delete-request: v1/bg_users/:id
 
 ```json
 {
-  
+  "token":"",
+  "id":""
 }
-
 ```
 
 response: success
 
 ```json
 {
-  
+  "result":"ok",
 }
 ```
 
