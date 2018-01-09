@@ -12,8 +12,7 @@ post-request: /api/v1/login
 ```json
 {
   "wxxid":"",
-  "jscode":"",
-  "form_id":""
+  "jscode":""
 }
 ```
 
@@ -1484,7 +1483,7 @@ response: error
 
 ### 13.确认收到服务费
 
-post-request: /api/v1/services_fee_received
+post-request: /api/v1/custom/deal
 
 ```json
 {
