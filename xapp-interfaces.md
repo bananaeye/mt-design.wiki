@@ -12,7 +12,8 @@ post-request: /api/v1/login
 ```json
 {
   "wxxid":"",
-  "jscode":""
+  "jscode":"",
+  "form_id":""
 }
 ```
 
@@ -2616,7 +2617,7 @@ response: error
 
 ### 4.标记消息已读状态
 
-post-request: /api/v1.Messages/read_message
+post-request: /api/v1/message/mark_read_already
 
 ```json
 {
