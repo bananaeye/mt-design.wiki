@@ -1491,7 +1491,6 @@ post-request: /api/v1/custom/deal
   "wxxid":"",
   "sales_id":"",
   "thread_id":"",
-  "custom_name":"",
   "schema_id":""
 }
 ```
