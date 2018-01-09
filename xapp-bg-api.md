@@ -386,4 +386,64 @@ response: error
 }
 ```
 
-##  
+##  四.订单跟进
+
+### 1列表
+
+get-request: v1/orders
+
+```json
+{
+  	"token":"",
+	"page":"",
+  	"status":"",//enable 启用    disable 关闭
+  	"keyword":"",
+  	"wxxid":"",  
+  	"shop_id":"",
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 2
+    },
+    "models": [
+        {
+            "id": 2,
+            "wxxid": 11,
+            "shop_id": 32,
+            "sales_id": 44,
+            "audit_schema_id": 4,
+            "shop_name": "奔腾一汽",
+            "model_name": "2017款 奔驰C级 改款 C180L 动感型运动版",
+            "first_payment": null,
+            "sales_price": "280000",
+            "sales_name": "曾小小",
+            "sales_phone": "18111674220",
+            "thread_name": "",
+            "thread_phone": "",
+            "create_time": "2018-01-08 17:35:15",
+            "\r\ndeal_time": "0000-00-00 00:00:00",
+            "status": "normal"
+        },
+ 		......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 
