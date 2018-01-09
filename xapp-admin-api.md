@@ -381,20 +381,24 @@ response: error
 }
 ```
 
-## 二、客户跟进
+## 二、客户/线索
 
-### 7.成交记录
+### 1.列表
 
-post-request: /api/v1.AdminOrder/list_for_deal
+get-request: api/v1/admin_threads
 
 ```json
 {
   "token":""，
-  "message_id":433,
-  "staff_id":40,
-  "time_range":20 , //时间范围 天(可不传)
-  "shop_name":"洪鑫", // (可不传)
-  "key_words":"关键字查询" //(可不传)
+  "page":1,
+  "size":20,//默认20
+  "is_follow_up":0 //是否跟进 1跟进(客户)   0未跟进(线索)
+  "shop_id":2,//店铺id
+  "status":"living", //订单状态 living deal closed
+  "create_time":"2017-3-12 00:00:00"//创建时间  返回此时间后的数据(线索+)
+  "give_back_times":2 //返还次数 包含(线索+)
+  "intention_level":"none" // 意向等级 none low middle high (客户+)
+  
 }
 ```
 
@@ -402,13 +406,28 @@ response: success
 
 ```json
 {
-  "result":"ok",
-  "list_for_deal":{
-      "shop_name":"", //店铺名称
-      "name":"",  //客户名
-      "model_name":""//车型 名称
-    
-  }
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 160
+    },
+    "models": [
+        {
+            "id": 127,
+            "avatar": "",
+            "name": "娜娜",
+            "phone": "18710296745",
+            "model_name": "2003款 奥迪A6 1.8T 自动基本型",
+            "shop_name": "总店",
+            "clue_source": "other",
+            "give_back_times": 0,
+            "create_time": "2017-12-23 14:26:24",
+            "last_update": "2018-01-05 09:50:15",
+            "intention_level": "high"
+        },
+		......
+    ]
 }
 ```
 
@@ -421,54 +440,14 @@ response: error
 }
 ```
 
-## 三、线索分配
+### 2.详情
 
-### 1.线索列表
-
-post-request: api/v1.admin_threads/get_threads_list
-
-```json
-{
-  "token":""，
-  "message_id":433,
-  "staff_id":40,
-  "time_range":20 , //时间范围 天(可不传)
-  "shop_name":"洪鑫", // (可不传)
-  "key_words":"关键字查询" //(可不传)
-}
-```
-
-response: success
-
-```json
-{
-  "result":"ok",
-  "list_for_deal":{
-      "shop_name":"", //店铺名称
-      "name":"",  //客户名
-      "model_name":""//车型 名称
-    
-  }
-}
-```
-
-response: error
-
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-### 2.线索详情
-
-post-request: api/v1.admin_threads/get_threads_list
+get-request: v1/admin_threads/:id
 
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"thread_id":"117"
+	"id":"117"
 }
 ```
 
@@ -516,7 +495,7 @@ response: error
 
 ### 3.指派店铺
 
-post-request: api/v1.admin_threads/get_threads_list
+post-request: v1/admin_threads/assign
 
 ```json
 {
@@ -545,7 +524,7 @@ response: error
 
 ### 4.关闭线索
 
-post-request: api/v1.admin_threads/close_threads
+post-request: v1/admin_threads/close
 
 ```json
 {
