@@ -381,74 +381,51 @@ response: error
 }
 ```
 
-## 二、客户跟进
+## 二、客户/线索
 
-### 7.成交记录
+### 1.列表
 
-post-request: /api/v1.AdminOrder/list_for_deal
+get-request: api/v1/admin_threads
 
 ```json
 {
   "token":""，
-  "message_id":433,
-  "staff_id":40,
-  "time_range":20 , //时间范围 天(可不传)
-  "shop_name":"洪鑫", // (可不传)
-  "key_words":"关键字查询" //(可不传)
-}
+  "page":1,
+  "size":20,//默认20
+  "shop_id":2,//店铺id
+  "sales_id":18 ,//顾问id staff_id
+  "create_time":"2017-3-12 00:00:00"//创建时间  返回此时间后的数据
+  "give_back_times":[0,1] //返还次数 包含
+  "intention_level":"none", // 意向等级 none low middle high (可不传)
+  "status":"living" //订单状态 living deal closed
 ```
 
 response: success
 
 ```json
 {
-  "result":"ok",
-  "list_for_deal":{
-      "shop_name":"", //店铺名称
-      "name":"",  //客户名
-      "model_name":""//车型 名称
-    
-  }
-}
-```
-
-response: error
-
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-## 三、线索分配
-
-### 1.线索列表
-
-post-request: api/v1.admin_threads/get_threads_list
-
-```json
-{
-  "token":""，
-  "message_id":433,
-  "staff_id":40,
-  "time_range":20 , //时间范围 天(可不传)
-  "shop_name":"洪鑫", // (可不传)
-  "key_words":"关键字查询" //(可不传)
-}
-```
-
-response: success
-
-```json
-{
-  "result":"ok",
-  "list_for_deal":{
-      "shop_name":"", //店铺名称
-      "name":"",  //客户名
-      "model_name":""//车型 名称
-    
-  }
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 160
+    },
+    "models": [
+        {
+            "id": 127,
+            "avatar": "",
+            "name": "娜娜",
+            "phone": "18710296745",
+            "model_name": "2003款 奥迪A6 1.8T 自动基本型",
+            "shop_name": "总店",
+            "clue_source": "other",
+            "give_back_times": 0,
+            "create_time": "2017-12-23 14:26:24",
+            "last_update": "2018-01-05 09:50:15",
+            "intention_level": "high"
+        },
+		......
+    ]
 }
 ```
 
