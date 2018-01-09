@@ -438,14 +438,14 @@ response: error
 }
 ```
 
-### 2.线索详情
+### 2.详情
 
-post-request: api/v1.admin_threads/get_threads_list
+get-request: v1/admin_threads/:id
 
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"thread_id":"117"
+	"id":"117"
 }
 ```
 
@@ -493,7 +493,7 @@ response: error
 
 ### 3.指派店铺
 
-post-request: api/v1.admin_threads/get_threads_list
+post-request: v1/admin_threads/assign
 
 ```json
 {
@@ -522,7 +522,7 @@ response: error
 
 ### 4.关闭线索
 
-post-request: api/v1.admin_threads/close_threads
+post-request: v1/admin_threads/close
 
 ```json
 {
