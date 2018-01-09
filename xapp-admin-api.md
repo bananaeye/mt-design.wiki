@@ -392,12 +392,14 @@ get-request: api/v1/admin_threads
   "token":""，
   "page":1,
   "size":20,//默认20
+  "is_follow_up":0 //是否跟进 1跟进(客户)   0未跟进(线索)
   "shop_id":2,//店铺id
-  "sales_id":18 ,//顾问id staff_id
-  "create_time":"2017-3-12 00:00:00"//创建时间  返回此时间后的数据
-  "give_back_times":[0,1] //返还次数 包含
-  "intention_level":"none", // 意向等级 none low middle high (可不传)
-  "status":"living" //订单状态 living deal closed
+  "status":"living", //订单状态 living deal closed
+  "create_time":"2017-3-12 00:00:00"//创建时间  返回此时间后的数据(线索+)
+  "give_back_times":2 //返还次数 包含(线索+)
+  "intention_level":"none" // 意向等级 none low middle high (客户+)
+  
+}
 ```
 
 response: success
