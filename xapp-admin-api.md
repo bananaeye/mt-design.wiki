@@ -101,7 +101,7 @@ response: error
 
 ### 4. 获取基础统计
 
-post-request: api/v1.admin_tally/get_basics_tally
+get-request: v1/admin_tally/basics
 
 ```json
 {
@@ -114,11 +114,13 @@ response: success
 ```json
 {
     "result": "ok",
-    "shop_times": 4,
-    "applies_shop_times": 0,
-    "living_threads_times": 5,
-    "sure_threads_times": 154,
-    "goods_times": 4
+    "shop_times": 0,
+    "applies_shop_number": 0,
+    "staff_times": 0,
+    "applies_staff_number": 0,
+    "living_threads_times": 0,
+    "sure_threads_times": 0,
+    "supplies_times": 0
 }
 ```
 
@@ -131,27 +133,136 @@ response: error
 }
 ```
 
+### 5. 获取店铺业绩折线图
 
+get-request: v1/admin_tally/shops_line
 
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02"
+}
+```
 
+response: success
 
+```json
+{
+    "result": "ok",
+    "data": {
+        "deal_price": [
+            "49111.00",
+            "11943.00",
+            "7619.00"
+        ],
+        "deal_order": [
+            "3",
+            "10",
+            "3"
+        ],
+        "date": [
+            "2018-01-08",
+            "2018-01-09",
+            "2018-01-10"
+        ]
+    }
+}
+```
 
+response: error
 
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
 
+### 6. 店铺销售额饼状图
 
+get-request: v1/admin_tally/shops_pie
 
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02"
+}
+```
 
+response: success
 
+```json
+{
+    "result": "ok",
+    "data": [
+        {
+            "shop_id": 31,
+            "shop_name": "奔腾一汽",
+            "value": "20080000"
+        },
+        {
+            "shop_id": 32,
+            "shop_name": "奔腾一汽",
+            "value": "840000"
+        }
+    ]
+}
+```
 
+response: error
 
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
 
+### 7. 业绩表格统计
 
+get-request:v1/admin_tally/shops_count
 
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02"
+}
+```
 
+response: success
 
+```json
+{
+    "result": "ok",
+    "data": [
+        {
+            "shop_id": 31,
+            "shop_name": "总店",
+            "sales_times": 0,
+            "living_threads_times": 1,
+            "turnover_sum": "20080000",
+            "return_threads_times": 0,
+            "goods_supplies_times": 0
+        },
+        {
+            "shop_id": 32,
+            "shop_name": "奔腾一汽",
+            "sales_times": 2,
+            "living_threads_times": 3,
+            "turnover_sum": "840000",
+            "return_threads_times": 0,
+            "goods_supplies_times": 0
+        }
+		......
+    ]
+}
+```
 
+response: error
 
-
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
 
 
 
