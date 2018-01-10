@@ -222,7 +222,8 @@ get-request:v1/admin_tally/shops_count
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02"
+	"token":"03cd0f9bf3fd705731b731af6d063b02".
+    "time_type":1 //1昨天 2 一周 3一个月
 }
 ```
 
