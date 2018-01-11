@@ -1614,6 +1614,7 @@ post-request: /api/v1/schema/upsert
 
   "first_payment":"",					// 首付
   "retainage":"",						// 尾款
+  "average_month_supply_phase"			// 平均月供的尾款期数
 }
 ```
 
@@ -1839,7 +1840,7 @@ get-request: /api/v1/schema/installment_plan
   "first_payment":"",
   "retainage":"",
   "last_adjust_factor":"",				// first_payment / retainage
-  "average_monthly_supply_phase":"24"
+  "average_monthly_supply_phase":"36"
 }
 ```
 
@@ -1852,8 +1853,8 @@ response normal:
   "retainage":"";
   "retainage_range":["<min>", "<max>"],
   "month_supply_1st_year":"",
-  "month_supply_retainage_24m":"",
-  "month_supply_retainage_36m":""
+  "month_supply_retainage_36m":"",
+  "month_supply_retainage_48m":""
 }
 ```
 
