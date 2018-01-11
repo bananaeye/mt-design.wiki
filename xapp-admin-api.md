@@ -71,7 +71,7 @@ response: error
 
 ### 3. 获取小程序二维码
 
-post-request: api/v1.admin_basics/get_wxa_code_un_limit
+post-request: v1/admin_basics/wxa_code
 
 ```json
 {

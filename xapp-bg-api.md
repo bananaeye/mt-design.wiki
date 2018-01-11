@@ -12,7 +12,7 @@
 
 ### 1. 登陆
 
-post-request: /api/v1.login/bg_login
+post-request: v1/bg_login
 
 ```json
 {
@@ -26,12 +26,14 @@ response: success
 ```json
 {
     "result": "ok",
-    "token": "75f08c13b588935fb15da5ce8198a5ee",
-    "base_access": 1,
-    "user_management": 0,
-    "schema_audit": 0,
-    "order_management": 0,
-    "storage_management": 0
+    "token": "ae41e1c9419e5fbca7e6348c5e2cd234",
+    "roles": {
+        "base_access": 1,
+        "user_management": 1,
+        "schema_audit": 1,
+        "order_management": 1,
+        "storage_management": 1
+    }
 }
 ```
 
