@@ -188,9 +188,14 @@ response: success
 {
     "result": "ok",
     "wxxid": 11,
-    "thread_id": 423,
-    "credit_register": null,
-    "schemas_id": 0
+    "shop_name": "奔腾一汽",
+    "sales_name": "曾小小",
+    "sales_phone": "18111674220",
+    "custom_unionid": "6",
+    "thread_id": 99,
+    "schemas_id": 79,
+    "credit_info_id": 48,
+    "submit_time": "2018-01-08 16:36:03"
 }
 ```
 
