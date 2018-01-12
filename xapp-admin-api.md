@@ -640,7 +640,6 @@ post-request: v1/admin_threads/close
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"target_shop_id":"15",
 	"thread_ids":[106,109,117,121]
 }
 ```
@@ -855,3 +854,74 @@ response: error
 
 
 ## 五、成交记录
+
+### 1.列表
+
+get-request: v1/admin_orders
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 7
+    },
+    "models": [
+        {
+            "id": 8,
+            "wxxid": 11,
+            "shop_id": 39,
+            "sales_id": 51,
+            "thread_id": 0,
+            "audit_schema_id": 9,
+            "wxapp_name": "梦想车_筑梦",
+            "shop_name": "福特4s店",
+            "model_name": "2017款 奥迪A3 Sportback 35 TFSI 时尚型",
+            "first_payment": "21260",
+            "month_supply_1st_year": "0",
+            "sales_price": "180000",
+            "sales_name": "肖俐",
+            "sales_phone": "17313029653",
+            "thread_name": "周杰伦",
+            "thread_phone": "18625250233",
+            "create_time": "2018-01-12 11:45:00",
+            "service_charge_accept": 0,
+            "service_charge_accept_time": "2018-01-12 11:45:00",
+            "first_payment_accept": 0,
+            "first_payment_accept_time": null,
+            "thread_avatar": null
+        },
+		......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+    "result": "fail",
+    "message": "信息匹配有误",
+    "details": [
+        "第2行未查找到匹配店铺!",
+        "第2行未查找到匹配仓库!",
+        "第3行未查找到匹配店铺!",
+        "第3行未查找到匹配仓库!",
+        "第4行未查找到匹配店铺!",
+        "第4行未查找到匹配仓库!",
+        "第5行未查找到匹配店铺!",
+        "第5行未查找到匹配仓库!"
+    ]
+}
+```
+
+##  

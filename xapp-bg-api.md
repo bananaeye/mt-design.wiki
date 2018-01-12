@@ -561,8 +561,8 @@ get-request: v1/orders
 {
   	"token":"",
 	"page":"",
-  	"status":"",//enable 启用    disable 关闭
-  	"keyword":"",
+  	"status":"", //normal正常  service_payment已交服务费   first_payment已交首付
+  	"keyword":"", //客户姓名 销售顾问姓名
   	"wxxid":"",  
   	"shop_id":"",
 }
