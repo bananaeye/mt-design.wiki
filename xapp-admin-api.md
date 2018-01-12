@@ -114,13 +114,11 @@ response: success
 ```json
 {
     "result": "ok",
-    "shop_times": 0,
-    "applies_shop_number": 0,
-    "staff_times": 0,
-    "applies_staff_number": 0,
-    "living_threads_times": 0,
-    "sure_threads_times": 0,
-    "supplies_times": 0
+    "shop_num": 10,
+    "applies_shop_num": 0,
+    "living_threads_num": 156,
+    "sure_threads_num": 19,
+    "supplies_num": 4
 }
 ```
 
@@ -504,10 +502,10 @@ get-request: api/v1/admin_threads
   "token":""，
   "page":1,
   "size":20,//默认20
-  'is_new':1 //是否是新线索  1是 0否
   "is_follow_up":0 //是否跟进 1跟进(客户)   0未跟进(线索)
   "shop_id":2,//店铺id
   "status":"living", //订单状态 living deal closed
+  "is_new":1, //是否是新线索  1是 0否 (线索+)
   "create_time":"2017-3-12 00:00:00"//创建时间  返回此时间后的数据(线索+)
   "give_back_times":2 //返还次数 包含(线索+)
   "intention_level":"none" // 意向等级 none low middle high (客户+)
@@ -533,11 +531,11 @@ response: success
             "phone": "18710296745",
             "model_name": "2003款 奥迪A6 1.8T 自动基本型",
             "shop_name": "总店",
-            "clue_source": "other",
+            "clue_source": "other", //shop 商城  diy diy购车 other 其它
             "give_back_times": 0,
             "create_time": "2017-12-23 14:26:24",
             "last_update": "2018-01-05 09:50:15",
-            "intention_level": "high"
+            "intention_level": "high"  // none  low  middle   high
         },
 		......
     ]
