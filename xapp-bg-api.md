@@ -122,6 +122,43 @@ response: error
 
 ### 4. 统计----表格统计
 
+get-request: v1/op_tally/pie
+
+```json
+{
+    "token": "4499f503537a52b179f67591a06e81c3",
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "data": [
+        {
+            "wxxid": 11,
+            "wxapp_name": "test_admin_xjt",
+            "value": "20920000"
+        },
+      ......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 5. 统计----表格统计
+
 get-request: v1/op_tally/count
 
 ```json
