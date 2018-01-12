@@ -46,6 +46,127 @@ response: error
 }
 ```
 
+### 2. 统计----基础信息
+
+get-request: v1/op_tally/basics
+
+```json
+{
+    "token": "4499f503537a52b179f67591a06e81c3",
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "wait_schemas_num": 0,
+    "wait_orders_num": 0,
+    "goods_supplies_num": 9
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 3. 统计----折线统计
+
+get-request: v1/op_tally/line
+
+```json
+{
+    "token": "4499f503537a52b179f67591a06e81c3",
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "data": {
+        "deal_price": [
+            "49111.00",
+            "11943.00",
+            "56464075.00"
+        ],
+        "deal_order": [
+            "3",
+            "10",
+            "6"
+        ],
+        "date": [
+            "2018-01-08",
+            "2018-01-09",
+            "2018-01-10"
+        ]
+    }
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 4. 统计----表格统计
+
+get-request: v1/op_tally/count
+
+```json
+{
+    "token": "4499f503537a52b179f67591a06e81c3",
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "data": [
+        {
+            "wxxid": 11,
+            "shop_name": "梦想车_筑梦",
+            "sales_times": 5,
+            "living_threads_times": 4,
+            "turnover_sum": 0,
+            "return_threads_times": 0,
+            "goods_supplies_times": 9
+        },
+        {
+            "wxxid": 9,
+            "shop_name": "新江啼筑梦商城",
+            "sales_times": 0,
+            "living_threads_times": 0,
+            "turnover_sum": 0,
+            "return_threads_times": 0,
+            "goods_supplies_times": 0
+        }
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
 
 
 ## 二、审核管理

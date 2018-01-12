@@ -504,6 +504,7 @@ get-request: api/v1/admin_threads
   "token":""，
   "page":1,
   "size":20,//默认20
+  'is_new':1 //是否是新线索  1是 0否
   "is_follow_up":0 //是否跟进 1跟进(客户)   0未跟进(线索)
   "shop_id":2,//店铺id
   "status":"living", //订单状态 living deal closed
