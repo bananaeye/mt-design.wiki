@@ -689,16 +689,21 @@ response: success
         "total": 9
     },
     "models": [
-        {
+    	{
             "id": 71,
             "store_name": "成都第一店铺",
-            "series_pic": "http://seriespic.che300.com/6f792c0181bf43a6af288ba926c657fa",
             "model_name": "2017款 奥迪A6L 30 FSI 舒适型",
             "price": "45000",
             "outer_color": "黑色",
             "inner_color": "棕色",
             "city": "成都市",
+            "stock": 1,
             "is_shelf_off": 1,
+            "invoice_type": "ZZP", //发票类型 ZZP:增值税发票  LHP:落户发票
+            "invoice_price": "35000",
+            "formalities_delay_days": 10,
+            "series_pic": "http://seriespic.che300.com/6f792c0181bf43a6af288ba926c657fa",
+            "shop_name": null,
             "model_info": "黑色/棕色"
         },
 		......
