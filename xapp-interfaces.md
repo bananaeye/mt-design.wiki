@@ -1240,7 +1240,7 @@ post-request: /api/v1/credit_register/upload_photo
   "wxxid":"",
   "credit_register_id":"",	// if has
   "custom_unionid":"",
-  "image_for":"",			// id_card / driver_license / bank_card
+  "image_for":"",			// id_card / driver_license / bank_card / application_form
   "file":""
 }
 ```
@@ -1329,7 +1329,8 @@ response: success
   "bank_card_no":"",
   "id_card_photo":"",
   "bank_card_photo":"",
-  "driver_license_photo":""
+  "driver_license_photo":"",
+  "application_form_photo":""
 }
 ```
 
