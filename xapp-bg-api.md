@@ -611,4 +611,34 @@ response: error
 }
 ```
 
-### 
+## 四.其它
+
+### 1梦想车回调接口
+
+post-request: v1/dream_car
+
+```json
+{
+	"audit_schema_id":"9",
+	"status":"pass" //pass通过 refuse拒绝
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+###  
