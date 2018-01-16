@@ -1250,9 +1250,7 @@ response: success
 ```json
 {
   "result":"ok",
-  "credit_register_id":"",
-  "image_for":"",			// id_card / driver_license / bank_card
-  "preview_url":""
+  "credit_register_id":""
 }
 ```
 
