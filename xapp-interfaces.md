@@ -1930,6 +1930,8 @@ response normal:
       "inner_color":"",
 	  "stock":"",
 	  "price":"",
+      "invoice_type":"",
+      "invoice_price":"",
 	  "supplier_name":"",
 	  "supplier_phone":"",
       "freight_cost":"",
