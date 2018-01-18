@@ -138,6 +138,7 @@ get-request: /api/v1/staffs
 {
   "token":"",
   "shop_id":"",
+  "staff_id":"",
   "page_size":"",
   "page_index":""
 }
@@ -318,6 +319,7 @@ response: success
     "is_master":"",
     "is_sales":"",
     "is_store_keeper":"",
+    "shop_name":"",
     "sales_achievement":{
       "relation_thread":"",
       "deal_count":"",
@@ -702,6 +704,49 @@ response: error
 ```
 
 
+
+### 19.销售业绩统计
+
+get-request: api/v1.statistics/staff_performance
+
+```json
+{
+	"token":"",
+  	"staff_id":""
+  	"shop_id":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+  	"sales":{
+        "living_customs_now": "10",//当前跟进客户数量
+    	"turnover_ratio": "12",//成交率%
+        "deal_30days":"11",//30天内成交
+        "living_customs_30days":"40",//30天内跟进的客户
+        "to_shop_count_30days":"25",//30天内到店客户数量
+        "give_back_thread_30days":"30",//30天内返还线束
+      	"follow_up_records_30days":"",//30天内跟进人次
+        "thread_missing_30days":"",//30天内丢失的线索条数
+    },
+   "store_keeper":{
+        "putaway_car_30days":"",//30天内入库车辆数
+     	"update_car_30days":"",//30天内更新车辆
+   }
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
 
 
 
