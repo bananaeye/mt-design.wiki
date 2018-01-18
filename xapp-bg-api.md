@@ -290,10 +290,10 @@ get-request:  v1/audit_schemas
 {
 	"token":"1f51463912691b80032a38d9d6ba0063",
 	"page":"1",
-  	"status":"prepare",//'prepare','auditing_1st','auditing_2nd','pass'
+  	"status":"prepare",  //'prepare','auditing_1st','auditing_2nd','pass'
 	"wxxid":"11",
 	"shop_id":"",
-	"keyword":""
+	"keyword":""  //销售人员名称/客户名称/渠道名
 }
 ```
 
@@ -396,7 +396,7 @@ response: error
 }
 ```
 
-##  三.用户管理
+##  三.操作员管理
 
 ### 1. 列表
 
@@ -611,7 +611,72 @@ response: error
 }
 ```
 
-## 四.其它
+## 五.货源管理
+
+### 1.列表
+
+get-request: v1/c/supplies
+
+```json
+{
+  	"token":"ae41e1c9419e5fbca7e6348c5e2cd234",
+	"page":9,
+	"size":20, //默认20
+  	"is_my_supplies":0, //是否是我的货源  1是 0否
+  	"city":"成都",
+  	"car_model_id":"", //车型id
+  	"is_shelf_off":0,//是否下架  1是 0否
+  	"keyword":"" //关键字
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 9
+    },
+    "models": [
+        {
+            "id": 77,
+            "store_name": "成都第一店铺",
+            "model_name": "2017款 奔驰C级 改款 C180L 动感型运动版",
+            "price": "250000",
+            "outer_color": "红色",
+            "inner_color": "白色",
+            "city": "成都市",
+            "stock": 1,
+            "is_shelf_off": 0,
+            "invoice_type": "ZZP",
+            "invoice_price": "250000",
+            "formalities_delay_days": 0,
+            "series_pic": "http://seriespic.che300.com/10d85d2cf3091e4a9083103dd0557157",
+            "shop_name": null,
+            "model_info": "红色/白色"
+        },
+		......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 
+
+
+
+## 六.其它
 
 ### 1梦想车回调接口
 
