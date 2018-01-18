@@ -733,8 +733,8 @@ response: success
         "thread_missing_30days":"",//30天内丢失的线索条数
     },
    "store_keeper":{
-        "putaway_car_30days":"",//30天内入库车辆数
-     	"update_car_30days":"",//30天内更新车辆
+       "putaway_car_30days":"",//30天内上架车品
+     	"update_car_30days":"",//30天内更新车品
    }
 }
 ```
