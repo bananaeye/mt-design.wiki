@@ -71,7 +71,7 @@ response: error
 
 ### 3. 获取小程序二维码
 
-post-request: api/v1.admin_basics/get_wxa_code_un_limit
+post-request: v1/admin_basics/wxa_code
 
 ```json
 {
@@ -101,7 +101,7 @@ response: error
 
 ### 4. 获取基础统计
 
-post-request: api/v1.admin_tally/get_basics_tally
+get-request: v1/admin_tally/basics
 
 ```json
 {
@@ -114,11 +114,143 @@ response: success
 ```json
 {
     "result": "ok",
-    "shop_times": 4,
-    "applies_shop_times": 0,
-    "living_threads_times": 5,
-    "sure_threads_times": 154,
-    "goods_times": 4
+    "shop_num": 10,
+    "applies_shop_num": 0,
+    "living_threads_num": 156,
+    "sure_threads_num": 19,
+    "supplies_num": 4
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
+### 5. 获取店铺业绩折线图
+
+get-request: v1/admin_tally/shops_line
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "data": {
+        "deal_price": [
+            "49111.00",
+            "11943.00",
+            "7619.00"
+        ],
+        "deal_order": [
+            "3",
+            "10",
+            "3"
+        ],
+        "date": [
+            "2018-01-08",
+            "2018-01-09",
+            "2018-01-10"
+        ]
+    }
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
+### 6. 店铺销售额饼状图
+
+get-request: v1/admin_tally/shops_pie
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "data": [
+        {
+            "shop_id": 31,
+            "shop_name": "奔腾一汽",
+            "value": "20080000"
+        },
+        {
+            "shop_id": 32,
+            "shop_name": "奔腾一汽",
+            "value": "840000"
+        }
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
+### 7. 业绩表格统计
+
+get-request:v1/admin_tally/shops_count
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02".
+    "time_type":1 //1昨天 2 一周 3一个月
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "data": [
+        {
+            "shop_id": 31,
+            "shop_name": "总店",
+            "sales_times": 0,
+            "living_threads_times": 1,
+            "turnover_sum": "20080000",
+            "return_threads_times": 0,
+            "goods_supplies_times": 0
+        },
+        {
+            "shop_id": 32,
+            "shop_name": "奔腾一汽",
+            "sales_times": 2,
+            "living_threads_times": 3,
+            "turnover_sum": "840000",
+            "return_threads_times": 0,
+            "goods_supplies_times": 0
+        }
+		......
+    ]
 }
 ```
 
@@ -133,29 +265,7 @@ response: error
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## 二、店铺管理
+## 店铺
 
 
 
@@ -395,6 +505,7 @@ get-request: api/v1/admin_threads
   "is_follow_up":0 //是否跟进 1跟进(客户)   0未跟进(线索)
   "shop_id":2,//店铺id
   "status":"living", //订单状态 living deal closed
+  "is_new":1, //是否是新线索  1是 0否 (线索+)
   "create_time":"2017-3-12 00:00:00"//创建时间  返回此时间后的数据(线索+)
   "give_back_times":2 //返还次数 包含(线索+)
   "intention_level":"none" // 意向等级 none low middle high (客户+)
@@ -420,11 +531,11 @@ response: success
             "phone": "18710296745",
             "model_name": "2003款 奥迪A6 1.8T 自动基本型",
             "shop_name": "总店",
-            "clue_source": "other",
+            "clue_source": "other", //shop 商城  diy diy购车 other 其它
             "give_back_times": 0,
             "create_time": "2017-12-23 14:26:24",
             "last_update": "2018-01-05 09:50:15",
-            "intention_level": "high"
+            "intention_level": "high"  // none  low  middle   high
         },
 		......
     ]
@@ -529,7 +640,6 @@ post-request: v1/admin_threads/close
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"target_shop_id":"15",
 	"thread_ids":[106,109,117,121]
 }
 ```
@@ -579,16 +689,21 @@ response: success
         "total": 9
     },
     "models": [
-        {
+    	{
             "id": 71,
             "store_name": "成都第一店铺",
-            "series_pic": "http://seriespic.che300.com/6f792c0181bf43a6af288ba926c657fa",
             "model_name": "2017款 奥迪A6L 30 FSI 舒适型",
             "price": "45000",
             "outer_color": "黑色",
             "inner_color": "棕色",
             "city": "成都市",
+            "stock": 1,
             "is_shelf_off": 1,
+            "invoice_type": "ZZP", //发票类型 ZZP:增值税发票  LHP:落户发票
+            "invoice_price": "35000",
+            "formalities_delay_days": 10,
+            "series_pic": "http://seriespic.che300.com/6f792c0181bf43a6af288ba926c657fa",
+            "shop_name": null,
             "model_info": "黑色/棕色"
         },
 		......
@@ -744,3 +859,74 @@ response: error
 
 
 ## 五、成交记录
+
+### 1.列表
+
+get-request: v1/admin_orders
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 7
+    },
+    "models": [
+        {
+            "id": 8,
+            "wxxid": 11,
+            "shop_id": 39,
+            "sales_id": 51,
+            "thread_id": 0,
+            "audit_schema_id": 9,
+            "wxapp_name": "梦想车_筑梦",
+            "shop_name": "福特4s店",
+            "model_name": "2017款 奥迪A3 Sportback 35 TFSI 时尚型",
+            "first_payment": "21260",
+            "month_supply_1st_year": "0",
+            "sales_price": "180000",
+            "sales_name": "肖俐",
+            "sales_phone": "17313029653",
+            "thread_name": "周杰伦",
+            "thread_phone": "18625250233",
+            "create_time": "2018-01-12 11:45:00",
+            "service_charge_accept": 0,
+            "service_charge_accept_time": "2018-01-12 11:45:00",
+            "first_payment_accept": 0,
+            "first_payment_accept_time": null,
+            "thread_avatar": null
+        },
+		......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+    "result": "fail",
+    "message": "信息匹配有误",
+    "details": [
+        "第2行未查找到匹配店铺!",
+        "第2行未查找到匹配仓库!",
+        "第3行未查找到匹配店铺!",
+        "第3行未查找到匹配仓库!",
+        "第4行未查找到匹配店铺!",
+        "第4行未查找到匹配仓库!",
+        "第5行未查找到匹配店铺!",
+        "第5行未查找到匹配仓库!"
+    ]
+}
+```
+
+##  

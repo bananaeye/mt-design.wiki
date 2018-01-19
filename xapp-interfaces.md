@@ -138,6 +138,7 @@ get-request: /api/v1/staffs
 {
   "token":"",
   "shop_id":"",
+  "staff_id":"",
   "page_size":"",
   "page_index":""
 }
@@ -318,6 +319,7 @@ response: success
     "is_master":"",
     "is_sales":"",
     "is_store_keeper":"",
+    "shop_name":"",
     "sales_achievement":{
       "relation_thread":"",
       "deal_count":"",
@@ -702,6 +704,49 @@ response: error
 ```
 
 
+
+### 19.销售业绩统计
+
+get-request: api/v1.statistics/staff_performance
+
+```json
+{
+	"token":"",
+  	"staff_id":""
+  	"shop_id":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+  	"sales":{
+        "living_customs_now": "10",//当前跟进客户数量
+    	"turnover_ratio": "12",//成交率%
+        "deal_30days":"11",//30天内成交
+        "living_customs_30days":"40",//30天内跟进的客户
+        "to_shop_count_30days":"25",//30天内到店客户数量
+        "give_back_thread_30days":"30",//30天内返还线束
+      	"follow_up_records_30days":"",//30天内跟进人次
+        "thread_missing_30days":"",//30天内丢失的线索条数
+    },
+   "store_keeper":{
+       "putaway_car_30days":"",//30天内上架车品
+     	"update_car_30days":"",//30天内更新车品
+   }
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
 
 
 
@@ -1097,6 +1142,7 @@ post-request: api/v1.customs/add_customer
 	"wxxid":"11",
 	"name":"张三",
 	"phone":"13000000000",
+    "sales_id":"",
   	"shop_id":"22",
 	"model_id":"30452",
 	"model_name":"2016款 奥迪A3 Sportback 35 TFSI 进取型",
@@ -1239,7 +1285,7 @@ post-request: /api/v1/credit_register/upload_photo
   "wxxid":"",
   "credit_register_id":"",	// if has
   "custom_unionid":"",
-  "image_for":"",			// id_card / driver_license / bank_card
+  "image_for":"",			// id_card / driver_license / bank_card / application_form
   "file":""
 }
 ```
@@ -1249,9 +1295,7 @@ response: success
 ```json
 {
   "result":"ok",
-  "credit_register_id":"",
-  "image_for":"",			// id_card / driver_license / bank_card
-  "preview_url":""
+  "credit_register_id":""
 }
 ```
 
@@ -1328,7 +1372,8 @@ response: success
   "bank_card_no":"",
   "id_card_photo":"",
   "bank_card_photo":"",
-  "driver_license_photo":""
+  "driver_license_photo":"",
+  "application_form_photo":""
 }
 ```
 
@@ -1483,7 +1528,7 @@ response: error
 
 ### 13.确认收到服务费
 
-post-request: /api/v1/services_fee_received
+post-request: /api/v1/custom/deal
 
 ```json
 {
@@ -1491,7 +1536,6 @@ post-request: /api/v1/services_fee_received
   "wxxid":"",
   "sales_id":"",
   "thread_id":"",
-  "custom_name":"",
   "schema_id":""
 }
 ```
@@ -1615,6 +1659,7 @@ post-request: /api/v1/schema/upsert
 
   "first_payment":"",					// 首付
   "retainage":"",						// 尾款
+  "average_month_supply_phase"			// 平均月供的尾款期数
 }
 ```
 
@@ -1840,7 +1885,7 @@ get-request: /api/v1/schema/installment_plan
   "first_payment":"",
   "retainage":"",
   "last_adjust_factor":"",				// first_payment / retainage
-  "average_monthly_supply_phase":"24"
+  "average_monthly_supply_phase":"36"
 }
 ```
 
@@ -1853,8 +1898,8 @@ response normal:
   "retainage":"";
   "retainage_range":["<min>", "<max>"],
   "month_supply_1st_year":"",
-  "month_supply_retainage_24m":"",
-  "month_supply_retainage_36m":""
+  "month_supply_retainage_36m":"",
+  "month_supply_retainage_48m":""
 }
 ```
 
@@ -1930,6 +1975,8 @@ response normal:
       "inner_color":"",
 	  "stock":"",
 	  "price":"",
+      "invoice_type":"",
+      "invoice_price":"",
 	  "supplier_name":"",
 	  "supplier_phone":"",
       "freight_cost":"",
@@ -2616,7 +2663,7 @@ response: error
 
 ### 4.标记消息已读状态
 
-post-request: /api/v1.Messages/read_message
+post-request: /api/v1/message/mark_read_already
 
 ```json
 {
