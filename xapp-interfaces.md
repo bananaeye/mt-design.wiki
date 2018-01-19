@@ -2093,6 +2093,7 @@ get-request: api/v1.supplies/get_my_goods_list
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
 	"staff_id":"19",
+  	"shop_id":"12",
 	"store_id":"9",
 	"page_index":"1",
 	"page_size":"2",
