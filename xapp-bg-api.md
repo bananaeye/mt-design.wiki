@@ -290,6 +290,7 @@ get-request:  v1/audit_schemas
 {
 	"token":"1f51463912691b80032a38d9d6ba0063",
 	"page":"1",
+  	"size":"20",
   	"status":"prepare",  //'prepare','auditing_1st','auditing_2nd','pass'
 	"wxxid":"11",
 	"shop_id":"",
@@ -302,20 +303,26 @@ response: success
 ```json
 {
     "result": "ok",
-    "data": [
+    "meta": {
+        "page": "1",
+        "size": 20,
+        "total": 5
+    },
+    "models": [
         {
-       		"id": 2,
-            "submit_time": "2018-01-04 17:11:57",
+            "id": 15,
+            "submit_time": "2018-01-16 18:30:11",
             "status": "prepare",
-            "thread_name": null,
-            "thread_phone": null,
-            "model_name": null,
+            "thread_name": "张小凡",
+            "thread_phone": "18200321768",
+            "model_name": "2017款 奔驰GLA级 GLA200 动感型",
             "operator_name": "新江啼",
-            "shop_name": null,
-            "first_payment": null,
-            "month_supply_1st_year": null
+            "shop_name": "奔腾一汽",
+            "first_payment": "27200",
+            "month_supply_1st_year": "9739",
+            "status_name": "待审核"
         },
-   		......
+	......
     ]
 }
 ```
@@ -324,8 +331,8 @@ response: error
 
 ```json
 {
-  "result":"fail",
-  "message":""
+  	"result":"fail",
+  	"message":""
 }
 ```
 
