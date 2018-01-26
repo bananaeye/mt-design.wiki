@@ -140,4 +140,38 @@
 
 * 实名认证登记表
 
+### 正式环境部署
+**小程序**
+
+1.获取最新测试通过的代码，更新到正式环境，若需发布之前的版本，则根据tag获取。
+
+2.在微信开发工具中修改以下两处
+
+a.将common/js/api.js文件中的var server_url = "https://mtcsapi.kq47.com/"，改为 var server_url = "https://api.maotukeji.com/"
+
+b.将common/js/api.js文件中的let cla_url = "https://mtcs.kq47.com/"，改为let cla_url ="https://car.maotukeji.com/"
+
+c.将utils目录下appid.js文件中的var wxxid = '36'，改为var wxxid = '3'
+
+**PC前端**
+
+合作商管理系统
+
+1.获取最新测试通过的代码，更新到正式环境，若需发布之前的版本，则根据tag获取。
+
+2.执行npm run release:wq
+
+运营管理系统
+
+1.获取最新测试通过的代码，更新到正式环境，若需发布之前的版本，则根据tag获取。
+
+2.执行npm run release:admin
+
+后台
+
+1.访问http://walle.kq47.com/task/submit?projectId=1
+
+2.获取测试通过的版本
+
+3.提交
   ​
