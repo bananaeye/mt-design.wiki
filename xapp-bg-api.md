@@ -291,7 +291,7 @@ get-request:  v1/audit_schemas
 	"token":"1f51463912691b80032a38d9d6ba0063",
 	"page":"1",
   	"size":"20",
-  	"status":"prepare",  //'prepare','auditing_1st','auditing_2nd','pass'
+  	"status":"",  // auditing_1st / auditing_2nd / pass / reject
 	"wxxid":"11",
 	"shop_id":"",
 	"keyword":""  //销售人员名称/客户名称/渠道名
