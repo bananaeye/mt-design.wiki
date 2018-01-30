@@ -6,7 +6,7 @@
 
 
 
-## 一、基础事务
+## 基础事务
 
 ### 1. 获取用户信息
 
@@ -265,13 +265,11 @@ response: error
 
 
 
-## 店铺
-
-
+## 审核店铺
 
 ### 1.获取列表
 
-get-request: v1/shops
+get-request: v1/partner_shop_applies
 
 ```json
 {
@@ -284,27 +282,22 @@ response: success
 ```json
 {
     "result": "ok",
-    "request_list": [
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 2
+    },
+    "models": [
         {
             "id": 1,
+            "avatar": "",
             "name": "古月",
             "phone": "13022223333",
             "shop_name": "古月车坊",
-            "avatar": ""
+            "city": "成都市",
+            "create_time": "2018-01-30 10:55:34"
         },
-      ......
-    ],
-    "pass_list": [
-        {
-            "id": 13,
-            "shop_name": "总店",
-            "master_name": null,
-            "phone": "",
-            "logo": null,
-            "is_head_shop": 1,
-            "sales_number": 0
-        },
-       ......
+		......
     ]
 }
 ```
@@ -319,9 +312,9 @@ response: error
 
 
 
-### 2.获取审核店铺详情审核
+### 2.获取详情
 
-get-request: v1/applies_shops/:id
+get-request: v1/shop_applies/:id
 
 ```json
 {
@@ -336,11 +329,11 @@ response: success
 {
     "result": "ok",
     "id": 8,
-    "create_time": "2017-12-22 10:24:11",
+    "create_time": "2018-01-25 11:05:06",
     "shop_name": "南方梦想车",
     "city": "广东省深圳市福田区",
     "master_name": "赖敏",
-   	"avatar": "",
+    "avatar": "",
     "phone": "18628280266",
     "address": "副天店",
     "introduction": "基地及覅"
@@ -355,6 +348,78 @@ response: error
   	"message":""
 }
 ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+## 店铺
+
+
+
+### 1.获取列表
+
+get-request: v1/partner_shops
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 10
+    },
+    "models": [
+        {
+            "id": 58,
+            "shop_name": "总店",
+            "phone": "",
+            "logo": null,
+            "is_head_shop": 1,
+            "master_name": "",
+            "avatar": null,
+            "sales_number": 0
+        },
+        {
+            "id": 68,
+            "shop_name": "赖店铺",
+            "phone": "18628280266",
+            "logo": "",
+            "is_head_shop": 0,
+            "master_name": "赖敏",
+            "avatar": "",
+            "sales_number": 0
+        }
+		......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  result:"fail",
+}
+```
+
+
 
 
 
@@ -491,7 +556,7 @@ response: error
 }
 ```
 
-## 二、客户/线索
+## 客户/线索
 
 ### 1.列表
 
@@ -661,7 +726,7 @@ response: error
 }
 ```
 
-## 四、货源管理
+## 货源管理
 
 ### 1.货源管理列表
 
@@ -858,7 +923,7 @@ response: error
 
 
 
-## 五、成交记录
+## 成交记录
 
 ### 1.列表
 
