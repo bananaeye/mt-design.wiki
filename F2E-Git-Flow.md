@@ -2,15 +2,6 @@
 根据团队现行情况 ,采用git flow作为分支管理的标准工作流 , 使用pull request工具兼顾对话机制
 
 
-**参考**:
-
-http://www.ruanyifeng.com/blog/2015/12/git-workflow.html
-
-**关于PR**: 
-
-Pull Request既是一个通知，让别人注意到你的请求，又是一种对话机制，大家一起评审和讨论你的代码。
-
-对话过程中，你还可以不断提交代码。
 
 
 
@@ -76,5 +67,14 @@ Pull Request既是一个通知，让别人注意到你的请求，又是一种�
 
 
 
+## 参考
+
+http://www.ruanyifeng.com/blog/2015/12/git-workflow.html
+
+## 关于PR 
+
+Pull Request既是一个通知，让别人注意到你的请求，又是一种对话机制，大家一起评审和讨论你的代码。
+
+对话过程中，你还可以不断提交代码。
 
 
