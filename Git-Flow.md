@@ -9,7 +9,7 @@
 
 ## 日常开发实践
 
-- **master**, 此版本表示线上运行的最稳定版本
+- **master**, 此版本标识线上运行的最稳定版本
 - **[yourname]** , 每个dev包含一个对应名字的分支用于推进story ,每完成一个story, 提交一个pull request(简称PR)
 - **dev** , 合并经测试的pull request, 此版本标识当前最新的可用版本
 
