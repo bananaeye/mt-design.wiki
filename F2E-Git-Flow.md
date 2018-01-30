@@ -1,11 +1,13 @@
 # workflow
-根据团队现行情况 ,采用git flow作为分支管理的标准工作流 , 使用pull request工具兼顾对话机制
+
+此规范仅针对现行团队状况, 欢迎进行迭代升级
+
+- 采用git flow作为分支管理的标准工作流 
+- 使用pull request工具兼顾对话机制
 
 
 
-
-
-## 现阶段日常开发实践
+## 日常开发实践
 
 - **master**, 线上运行版本在master中进行
 - **[yourname]** , 每个dev包含一个对应名字的分支用于推进story ,每完成一个story, 提交一个pull request(简称PR)
