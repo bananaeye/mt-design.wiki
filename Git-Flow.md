@@ -63,7 +63,7 @@
 
 >   [master(new),hotfix-xxxx,yourname(new),dev(new)]
 
-4.删除临时分支
+4.删除临时分支s
 
 >   [master(new),yourname(new),dev(new)]
 
@@ -79,4 +79,4 @@ Pull Request既是一个通知，让别人注意到你的请求，又是一种�
 
 对话过程中，你还可以不断提交代码。
 
-
+我们引入PR, 是由story推动开发\测试的基础, 后续理想QA应只关注PR和Issues
