@@ -2572,6 +2572,38 @@ response error:
 
 
 
+### 6.车辆市场价
+
+get-request: /api/v1/vehicles/market_price
+
+```json
+{
+  "token":"",
+  "model_id":"",
+  "city":""
+}
+```
+
+response normal:
+
+```json
+{
+  "result":"ok",
+  "market_price": ""
+}
+```
+
+response error:
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
 
 ## 七、后台管理接口
 
