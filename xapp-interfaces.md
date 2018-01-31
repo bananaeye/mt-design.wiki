@@ -45,7 +45,10 @@ response: success
       "shop_id":"",
       "is_master":"",
       "is_sales":"",
-      "is_store_keeper":""
+      "is_store_keeper":"",
+      "deal_30days":0,
+      "turnover_30days":0,
+      "living_customs_now":0
     },
     {
       "...":"..."
@@ -348,7 +351,8 @@ response: success
     "store_keeper_achievement":{
       "add_vehicle":"",
       "update_vehicle":""
-    }
+    },
+     "authstr_count":1,//待审核店员数量
   }
 }
 ```
@@ -765,6 +769,38 @@ response: error
 
 
 
+### 20.扫码二维码关联店长
+
+get-request: /v1/staff/upgraded_manager
+
+```json
+{
+	"token":"",
+  	"unionid":""
+  	"shop_id":""
+  	"wxxid":""
+  	"name":""
+  	"avatar":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
 
 
 
@@ -1161,7 +1197,8 @@ post-request: api/v1.customs/add_customer
   	"shop_id":"22",
 	"model_id":"30452",
 	"model_name":"2016款 奥迪A3 Sportback 35 TFSI 进取型",
-	"demand":"想买车的很"
+	"demand":"想买车的很",
+  "clue_source":'in-store',//'in-store','wechat','activity','expansion'   
 }
 ```
 
@@ -2536,6 +2573,38 @@ response error:
 
 
 
+### 6.车辆市场价
+
+get-request: /api/v1/vehicles/market_price
+
+```json
+{
+  "token":"",
+  "model_id":"",
+  "city":""
+}
+```
+
+response normal:
+
+```json
+{
+  "result":"ok",
+  "market_price": ""
+}
+```
+
+response error:
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
 
 ## 七、后台管理接口
 
@@ -2831,3 +2900,44 @@ response: error
   "message":"此用户处理失败"
 }
 ```
+
+
+
+### 3.店铺销售业绩详情
+
+get-request: api/v1/admin_tally/shop_performance
+
+```json
+{
+	"token":"",
+  	"shop_id":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "data": [
+        {
+            "staff_name": "张米莱",//用户名
+            "living_threads_times": 0,//跟进线索
+            "return_threads_times": 0,//返还线索
+          	"follow_up_records_times":0,//跟进次数 
+            "turnover_sum": 0,//成交额
+            "deal_orders_sum": 0//成交订单
+        }
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
