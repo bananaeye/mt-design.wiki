@@ -803,6 +803,37 @@ response: error
 
 
 
+### 21.个人中心消息气泡
+
+get-request: /v1/person_center/attentions
+
+```json
+{
+	"token":"",
+  	"shop_ids":"",
+  	"staff_id":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "unread_message_amount":"",
+    "staff_applies_amount":""
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
 
 
 
