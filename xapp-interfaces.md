@@ -1423,7 +1423,8 @@ put-request:  /v1/follow_up
   "thread_id":"",
   "method":"",
   "intention_level":"",
-  "message":""
+  "message":"",
+  "remind_time":"" //提醒时间
 }
 ```
 
