@@ -627,7 +627,7 @@ response: error
 
 ### 16.开通业务的城市
 
-get-request:api/v1.operations/opening_cities
+get-request:api/v1/cities/opening
 
 ```json
 {
@@ -643,7 +643,9 @@ response normal:
   "cities":[
     {
       "name":"",
-      "letter_head":""
+      "letter_head":"",
+      "supply_contact":"",
+      "supply_contact_phone":""
     },
     {
       "...":"..."
