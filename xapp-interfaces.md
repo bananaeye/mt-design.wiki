@@ -1437,7 +1437,8 @@ post-request: /api/v1/credit_register/submit
   "name":"",
   "phone":"",
   "id_card_no":"",
-  "bank_card_no":""
+  "bank_card_no":"",
+  "code":""//短信验证码
 }
 ```
 
