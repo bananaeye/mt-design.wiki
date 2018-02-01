@@ -246,7 +246,7 @@ response: error
 
 
 
-### 6.审核店员申请
+### 6.通过店员申请
 
 post-request: /api/v1/staff/apply/process
 
@@ -593,7 +593,7 @@ response: error
 
 
 
-### 15.客户认证绑定
+### 15.店员认证绑定
 
 post-request: api/v1.staffs/binding
 
@@ -1264,7 +1264,8 @@ response: success
     "name": "",
     "phone": "",
     "bank_card_no": "",
-    "id_card_no": ""
+    "id_card_no": "",
+    "approved":1,//1 表批准通过
   },
   "follow_up_records":[
     {
@@ -1460,7 +1461,8 @@ put-request:  /v1/follow_up
   "thread_id":"",
   "method":"",
   "intention_level":"",
-  "message":""
+  "message":"",
+  "next_follow_time":""
 }
 ```
 
@@ -1608,6 +1610,38 @@ response: error
   "message":""
 }
 ```
+
+
+
+### 14.实名认证确认
+
+post-request: /v1/xapp/customs/auth/affirm
+
+```json
+{
+  "token":"",
+  "id":"",
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
 
 
 
@@ -2721,7 +2755,7 @@ post-request: /api/v1/message/mark_read_already
 ```json
 {
   "token":""，
-  "message_id":433,
+  "id":433,
   "staff_id":40
 }
 ```
