@@ -836,6 +836,34 @@ response: error
 }
 ```
 
+### 22.发送短信验证码
+
+get-request: /v1/xapp/tools/smscode
+
+```json
+{
+	"token":"",
+  	"type":"auth" //验证码类型 auth：实名认证等，后续补充
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
 
 
 
