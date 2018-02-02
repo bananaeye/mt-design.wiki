@@ -2334,26 +2334,32 @@ response: error
 
 ### 6.添加或更新货源
 
-post-request:api/v1.supplies/add_edit
+post-request:v1/:client/supplies //增加
+
+put-request:v1/:client/supplies/127  //修改
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"supply_id":"",
+	"id":"",
 	"wxxid":"11",
 	"model_id":"1128962",
 	"shop_id":"9",
 	"staff_id":"19",
 	"store_id":"6",
 	"model_name":"2017款 奥迪A3 Sportback 35 TFSI 进取型",
-	"stock":"35", //库存
 	"city":"成都",
 	"outer_color":"红色",
 	"inner_color":"卡其",
 	"price":"350000",
-	"invoice_type":"ZZP", //发票类型 ZZP:增值税发票  LHP:落户发票
+	"stock":"30",
+	"invoice_type":"ZZP",
 	"invoice_price":"3600",
-	"formalities_delay_days":"6"
+	"formalities_delay_days":"6",
+	"profit_financing":"6",
+	"purchase_tax":"6",
+	"vav_tax":"6",
+	"strong_insurance":"6",
+	"commercial_insurance":"6"
 }
 ```
 

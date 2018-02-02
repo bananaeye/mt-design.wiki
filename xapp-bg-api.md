@@ -268,7 +268,7 @@ response: success
             "shop_id": 27,
             "name": "长安街1号"
         },
-    ......
+    	......
     ]
 }
 ```
