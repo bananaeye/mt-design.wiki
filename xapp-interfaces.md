@@ -838,11 +838,12 @@ response: error
 
 ### 22.发送短信验证码
 
-get-request: /v1/xapp/tools/smscode
+post-request: /v1/xapp/tools/smscode
 
 ```json
 {
 	"token":"",
+  	"phone":"",
   	"type":"auth" //验证码类型 auth：实名认证等，后续补充
 }
 ```
@@ -1933,6 +1934,13 @@ response: success
     "market_price":"",						// 采购行情价
     "logo":""								// 车型图片
   },
+   "seals": {
+        "staff_id": 44,						//销售id
+        "staff_name": "曾小小",			  //销售名称
+        "avatar": "",					     //头像
+        "phone": "18111674220",              //手机号
+        "shop_name": "奔腾一汽"				  //店铺名称
+    },
   "schema":{
   
     "settled_city":"",                    	// 落户地
