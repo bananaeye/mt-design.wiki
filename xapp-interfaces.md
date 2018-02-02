@@ -1788,11 +1788,8 @@ post-request: /api/v1/schema/upsert
   "model_price":"",						// 指导价
   "market_price":"",					// 采购行情价
   
-  "upstream_invoice_type":"",			// 上游发票类型
-  "upstream_invoice_price":"",			// 上游发票额
-  
-  "sales_price":"",						// 实际销售价
-  "invoice_price":"",					// 最终落户发票价
+  "invoice_type":"",					// 经销商开票类型
+  "invoice_price":"",					// 经销商开票价
   
   "profit_financing":"",				// 经销商利润加融
   
@@ -1823,10 +1820,9 @@ response: success
     
     "settled_city":"",                    	// 落户地
 
-    "upstream_invoice_type":"",           	// 上游发票类型
-    "upstream_invoice_price":"",          	// 上游发票额
-    "sales_price":"",                     	// 实际销售价
-    "invoice_price":"",                   	// 最终落户发票额
+    "invoice_type":"",						// 经销商开票类型
+    "invoice_price":"",						// 经销商开票价
+    "settled_invoice_price":"",				// 最终落户发票价
     
     "first_payment":"",                   	// 首付
     "retainage":"",                       	// 一年后的尾款
@@ -1872,9 +1868,6 @@ response: success
     
     "vehicle_price_validate":"",			// 裸车价校验结果
     "vehicle_price_add_space":"",			// 裸车价可提高空间
-    
-    "invoice_validate":"",					// 发票校验结果
-    "invoice_tax_diff":"",					// 差额
 
     "insurance_validate":"",				// 保险校验结果
     "insurance_diff":"",					// 差额
@@ -1945,16 +1938,14 @@ response: success
   
     "settled_city":"",                    	// 落户地
 
-    "upstream_invoice_type":"",           	// 上游发票类型
-    "upstream_invoice_price":"",          	// 上游发票额
-    "sales_price":"",                     	// 实际销售价
-    "invoice_price":"",                   	// 最终落户发票额
+    "invoice_type":"",						// 经销商开票类型
+    "invoice_price":"",						// 经销商开票价
+    "settled_invoice_price":"",				// 最终落户发票价
     
     "first_payment":"",                   	// 首付
     "retainage":"",                       	// 一年后的尾款
     "retainage_of_evaluation":"",           // 一年后的尾款评估值
 
-    
     // 采购附加费加融，除下列项外，还要计算：实际销售价超过最终落户票的金额部分
     
     "profit_financing":"",                	// 经销商利润加融
@@ -1996,9 +1987,6 @@ response: success
     
     "vehicle_price_validate":"",			// 裸车价校验结果
     "vehicle_price_add_space":"",			// 裸车价可提高空间
-    
-    "invoice_validate":"",					// 发票校验结果
-    "invoice_tax_diff":"",					// 差额
 
     "insurance_validate":"",				// 保险校验结果
     "insurance_diff":"",					// 差额
