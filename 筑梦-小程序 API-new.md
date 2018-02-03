@@ -2548,7 +2548,7 @@ response: success
     "market_price":"",						// 采购行情价
     "logo":""								// 车型图片
   },
-   "seals": {
+   "sales": {
         "staff_id": 44,						//销售id
         "staff_name": "曾小小",			  //销售名称
         "avatar": "",					     //头像
@@ -2624,6 +2624,11 @@ response: success
     "need_financing_price":"",				// 期望融资
     "total_financing_price_in_limit":"",	// 限制内容融资额
     "month_supply_1st_year":""				// 首年月供
+    
+    // 杂项
+    
+    "insurance_profit":"",					// 保险收益
+    "services_fee":""						// 线下服务费
   }
 }
 ```
@@ -2795,6 +2800,11 @@ response: success
     "need_financing_price":"",				// 期望融资
     "total_financing_price_in_limit":"",	// 限制内容融资额
     "month_supply_1st_year":""				// 首年月供
+        
+    // 杂项
+    
+    "insurance_profit":"",					// 保险收益
+    "services_fee":""						// 线下服务费
   }
 }
 ```
@@ -2996,6 +3006,71 @@ response: error
 }
 ```
 
+
+
+### 10、额外利润配置查询
+
+get-request: /v1/:client/profit_financing
+
+```json
+{
+	"shop_id":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "price_less_10w":"",
+    "price_less_20w":"",
+    "price_less_30w":"",
+    "price_less_40w":"",
+    "price_over_40w":""
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 11、额外利润配置修改
+
+put-request: /v1/:client/profit_financing
+
+```json
+{
+	"shop_id":""
+    "price_less_10w":"",
+    "price_less_20w":"",
+    "price_less_30w":"",
+    "price_less_40w":"",
+    "price_over_40w":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
 
 
 ## 十、消息
