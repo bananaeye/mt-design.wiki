@@ -14,8 +14,9 @@
   - 'token-invalid' => 表示请带入的参数是无效的（未传入/错误/过期）
   - 'permission-deny' => 表示当前用户无权请求相应的接口
 
-  ​
 
+
+* 客户端参数 " :client " =>【xapp|op|partner】
 
 
 ## 一、登录
