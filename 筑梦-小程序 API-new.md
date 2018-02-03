@@ -1357,3 +1357,2622 @@ response: error
 
 
 
+### 11、按车型查找货源
+
+get-request: /v1/:client/supplies/storage
+
+```json
+{
+  "token":"",
+  "model_id":"",
+  "city":""
+}
+```
+
+response normal:
+
+```json
+{
+  "result":"ok",
+  "supplies":[
+    {
+      "id":"",
+      "city":"",
+	  "outer_color":"",
+      "inner_color":"",
+	  "stock":"",
+	  "price":"",
+      "invoice_type":"",
+      "invoice_price":"",
+	  "supplier_name":"",
+	  "supplier_phone":"",
+      "freight_cost":"",
+  	},
+    {
+      "...":""
+    }
+  ]
+}
+```
+
+response error:
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+## 六、统计
+
+### 1、获取基础统计(partner)
+
+get-request: /v1/partner/statistics/base
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "shop_num": 10,
+    "applies_shop_num": 0,
+    "living_threads_num": 156,
+    "sure_threads_num": 19,
+    "supplies_num": 4
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
+
+
+### 2、获取基础统计(op)
+
+get-request: /v1/op/statistics/base
+
+```json
+{
+    "token": "4499f503537a52b179f67591a06e81c3",
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "wait_schemas_num": 0,
+    "wait_orders_num": 0,
+    "goods_supplies_num": 9
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 3、获取店铺业绩折线图(partner)
+
+get-request: /v1/partner/statistics/line
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "data": {
+        "deal_price": [
+            "49111.00",
+            "11943.00",
+            "7619.00"
+        ],
+        "deal_order": [
+            "3",
+            "10",
+            "3"
+        ],
+        "date": [
+            "2018-01-08",
+            "2018-01-09",
+            "2018-01-10"
+        ]
+    }
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
+
+
+### 4、获取店铺业绩折线图(op)
+
+get-request:/v1/op/statistics/line
+
+```json
+{
+    "token": "4499f503537a52b179f67591a06e81c3",
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "data": {
+        "deal_price": [
+            "49111.00",
+            "11943.00",
+            "56464075.00"
+        ],
+        "deal_order": [
+            "3",
+            "10",
+            "6"
+        ],
+        "date": [
+            "2018-01-08",
+            "2018-01-09",
+            "2018-01-10"
+        ]
+    }
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 5、店铺销售额饼状图(partner)
+
+get-request: /v1/partner/statistics/pie
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "data": [
+        {
+            "shop_id": 31,
+            "shop_name": "奔腾一汽",
+            "value": "20080000"
+        },
+        {
+            "shop_id": 32,
+            "shop_name": "奔腾一汽",
+            "value": "840000"
+        }
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
+
+
+### 6、店铺销售额饼状图(op)
+
+get-request: /v1/op/statistics/pie
+
+```json
+{
+    "token": "4499f503537a52b179f67591a06e81c3",
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "data": [
+        {
+            "wxxid": 11,
+            "wxapp_name": "test_admin_xjt",
+            "value": "20920000"
+        },
+      ......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 7、业绩表格统计(partner)
+
+get-request: /v1/partner/statistics/table
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02".
+    "time_type":1 //1昨天 2 一周 3一个月
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "data": [
+        {
+            "shop_id": 31,
+            "shop_name": "总店",
+            "sales_times": 0,
+            "living_threads_times": 1,
+            "turnover_sum": "20080000",
+            "return_threads_times": 0,
+            "goods_supplies_times": 0
+        },
+        {
+            "shop_id": 32,
+            "shop_name": "奔腾一汽",
+            "sales_times": 2,
+            "living_threads_times": 3,
+            "turnover_sum": "840000",
+            "return_threads_times": 0,
+            "goods_supplies_times": 0
+        }
+		......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
+
+
+### 8、业绩表格统计(op)
+
+get-request: /v1/op/statistics/table
+
+```json
+{
+    "token": "4499f503537a52b179f67591a06e81c3",
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "data": [
+        {
+            "wxxid": 11,
+            "shop_name": "梦想车_筑梦",
+            "sales_times": 5,
+            "living_threads_times": 4,
+            "turnover_sum": 0,
+            "return_threads_times": 0,
+            "goods_supplies_times": 9
+        },
+        {
+            "wxxid": 9,
+            "shop_name": "新江啼筑梦商城",
+            "sales_times": 0,
+            "living_threads_times": 0,
+            "turnover_sum": 0,
+            "return_threads_times": 0,
+            "goods_supplies_times": 0
+        }
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 9、店铺销售业绩详情(xapp)
+
+get-request: /v1/xapp/statistics/shop_performance
+
+```json
+{
+	"token":"",
+  	"staff_id":""
+  	"shop_id":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+  	"sales":{
+        "living_customs_now": "10",//当前跟进客户数量
+    	"turnover_ratio": "12",//成交率%
+        "deal_30days":"11",//30天内成交
+        "living_customs_30days":"40",//30天内跟进的客户
+        "to_shop_count_30days":"25",//30天内到店客户数量
+        "give_back_thread_30days":"30",//30天内返还线束
+      	"follow_up_records_30days":"",//30天内跟进人次
+        "thread_missing_30days":"",//30天内丢失的线索条数
+    },
+   "store_keeper":{
+       "putaway_car_30days":"",//30天内上架车品
+     	"update_car_30days":"",//30天内更新车品
+   }
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+## 七、线索
+
+###1、线索详情
+
+get-request: /v1/:client/threads/:id
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"thread_id":"49",
+    "for_give_back":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "avatar": "",
+    "name": "赖总",
+    "phone": "13985869999",
+    "model_name": "2017款 揽胜极光 2.0T SE PLUS 智享版",
+    "give_back_times": 1,
+    "follow_up_records": [
+        {
+            "avatar": "",
+            "sales_name": "测试",
+            "intention_level": "none",
+            "method": "phone",
+            "create_time": "2017-12-15 11:01:13",
+            "message": "测试好运抢到了此条线索"
+        },
+		......
+    ]
+}    
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 2、线索列表
+
+get-request: /v1/:client/threads
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"shop_ids":[1,2],
+	"page_index":"1",
+	"page_size":"10",
+	"for_give_back":"0"	//0 新线索  1返还线索
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "page_index": "1",
+    "page_size": "10",
+    "count":"",
+    "threads": [
+        {
+            "id": 347,
+            "shop_id":"",
+            "custom_unionid": null,
+            "name": "啵儿",
+            "avatar": "",
+            "phone": "15612345678",
+            "model_id": 32607,
+            "model_name": "2016款 ALPINA B4 BITURBO Coupe",
+            "is_auto_give_back": 0,
+            "clue_source": "other",
+            "last_update": "2017-12-26 19:18:08",
+            "give_back_times": 0,
+            "last_message": "再次跟进",
+            "demand": null
+        },
+      ......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 3、线索数量
+
+get-request:/v1/xapp/threads/amount
+
+```json
+{
+  "token":"",
+  "shop_ids":[],
+  "for_give_back":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "amount":""
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 4、手动返还线索
+
+post-request: /v1/xapp/threads/:thread_id/back
+
+```json
+{
+  "token":"",
+  "shop_id":"",
+  "sales_id":"",
+  "thread_id":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 5、指派店铺
+
+post-request: /v1/:client/threads/assign
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"target_shop_id":"15",
+	"thread_ids":[106,109,117,121]
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 6、线索收到服务费
+
+post-request: /v1/:client/threads/:thread_id/deal
+
+```json
+{
+  "token":"",
+  "wxxid":"",
+  "sales_id":"",
+  "thread_id":"",
+  "schema_id":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 7、关闭线索
+
+post-request: /v1/:client/threads/:thread_id/close
+
+```json
+{
+  "token":"",
+  "sales_id":"",
+  "thread_id":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 8、切换线索的销售顾问
+
+post-request: /v1/:client/threads/:thread_id/change_sales
+
+```json
+{
+  "token":"",
+  "staff_id":"",
+  "thread_id":"",
+  "origin_sales_id":"",
+  "target_sales_id":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 9、切换计算方案
+
+post-request: /v1/:client/threads/:thread_id/change_schemas
+
+```json
+{
+  "token":"",
+  "staff_id":"",
+  "thread_id":"",
+  "schema_id":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 10、抢线索
+
+post-request: /v1/xapp/threads/:thread_id/snatching
+
+```json
+{
+  "token":"",
+  "sales_id":"",
+  "thread_id":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "request_refresh":"",
+  "message":""
+}
+```
+
+
+
+## 八、客户
+
+### 1、跟进的客户列表
+
+get-request: /v1/:client/customs/following
+
+```json
+{
+  "token":"",
+  "sales_id":"",
+  "custom_name_like":"",
+  "intentional_level":"",
+  "page_size":"",
+  "page_index":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "page_size":"",
+  "page_index":"",
+  "threads":[
+    {
+      "id":"",
+      "name":"",
+      "avatar":"",
+      "phone":"",
+      "model_name":"",
+      "intentional_level":"",
+      "sales_id":"",
+      "sales_name":"",
+      "last_update":"",
+      "last_message":""
+    },
+    {
+      "...":"..."
+    }
+  ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 2、历史客户列表
+
+get-request: /v1/:client/customs/history
+
+```json
+{
+  "token":"",
+  "sales_id":"",
+  "req_all_customs":"",			// 1: request all following customs of shop by master
+  								// 0: request customs following by sales
+  "custom_name_like":"",
+  "date_range":"", 				// data range: yesterday, last-3days, last-week, last-month
+  "page_size":"",
+  "page_index":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "page_size":"",
+  "page_index":"",
+  "threads":[
+    {
+      "id":"",
+      "name":"",
+      "avatar":"",
+      "phone":"",
+      "intentional_vehicle":"",
+      "sales_id":"",
+      "last_update":"",
+      "last_message":""
+    },
+    {
+      "...":"..."
+    }
+  ]
+}
+```
+
+response: error
+
+```JSON
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 3、实名认证图片上传
+
+post-request: /v1/:client/customs/auth/photo
+
+```json
+{
+  "token":"",
+  "wxxid":"",
+  "credit_register_id":"",	// if has
+  "custom_unionid":"",
+  "image_for":"",			// id_card / driver_license / bank_card / application_form
+  "file":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "credit_register_id":""
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 4、实名认证申请
+
+ post-request: /v1/xapp/customs/auth/apply
+
+```json
+{
+  "token":"",
+  "wxxid":"",
+  "credit_register_id":"",	// if has image uploaded.
+  "custom_unionid":"",
+  "name":"",
+  "phone":"",
+  "id_card_no":"",
+  "bank_card_no":"",
+  "code":""//短信验证码
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+###5、实名认证记录
+
+ get-request: /v1/customs/auth/history
+
+```json
+{
+  "token":"",
+  "wxxid":"",
+  "custom_unionid":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "wxxid":"",
+  "custom_unionid":""
+  "credit_register_id":"",
+  "name":"",
+  "phone":"",
+  "id_card_no":"",
+  "bank_card_no":"",
+  "id_card_photo":"",
+  "bank_card_photo":"",
+  "driver_license_photo":"",
+  "application_form_photo":""
+}
+```
+
+response: no-record
+
+```json
+{
+  "result":"no-data"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 6、实名认证确认
+
+ post-request: /v1/xapp/customs/auth/affirm
+
+```json
+{
+  "token":"",
+  "id":"",
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 7、客户详情
+
+ get-request: /v1/:client/customs/:sales_id
+
+```json
+{
+  "token":"",
+  "sales_id":"",
+  "thread_id":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "id":"",
+  "custom_unionid":"",
+  "name":"",
+  "avatar":"",
+  "phone":"",
+  "intentional_vehicle":{
+    "model_id":"",
+    "model_name":""
+  },
+  "schema_id":"",
+  "is_schema_computed":"",
+  "is_realname_audited":"",
+  "status":"",
+  "audit_notice":{
+    "audit_id":"",
+    "result":"",
+    "reason":"",
+    "message":"",
+    "show_tips":""
+  },
+  "credit_info": {
+    "credit_info_id": ,
+    "name": "",
+    "phone": "",
+    "bank_card_no": "",
+    "id_card_no": "",
+    "approved":1,//1 表批准通过
+  },
+  "follow_up_records":[
+    {
+      "id":"",
+      "sales_id":"",
+      "sales_name":"",
+      "sales_avatar":"",
+      "time":"",
+      "method":"",
+      "intention_level":"",
+      "message":""
+    },
+    {
+      "...":"..."
+    }
+  ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+## 九、方案
+
+### 1、提交方案审核
+
+post-request: /v1/xapp/schemas/:schema_id/audits/apply
+
+```json
+{
+  "token":"",
+  "wxxid":"",
+  "sales_id":"",
+  "thread_id":"",
+  "credit_info_id":"",
+  "schema_id":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 2、方案详情
+
+get-request: /v1/:client/schemas/:id
+
+```json
+{
+  "token":"",
+  "schema_id":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "thread_id":"",                         	// 关联的线索ID
+  "vehicle":{
+    "brand":"",								// 品牌
+    "serial":"",							// 车系
+    "model_id":"",							// 车型ID
+    "model_name":"",						// 车型名
+    "seat":"",								// 座位数
+    "liter":"",								// 排量
+    "model_price":"",						// 指导价
+    "market_price":"",						// 采购行情价
+    "logo":""								// 车型图片
+  },
+   "seals": {
+        "staff_id": 44,						//销售id
+        "staff_name": "曾小小",			  //销售名称
+        "avatar": "",					     //头像
+        "phone": "18111674220",              //手机号
+        "shop_name": "奔腾一汽"				  //店铺名称
+    },
+  "schema":{
+  
+    "settled_city":"",                    	// 落户地
+
+    "invoice_type":"",						// 经销商开票类型
+    "invoice_price":"",						// 经销商开票价
+    "settled_invoice_price":"",				// 最终落户发票价
+    
+    "first_payment":"",                   	// 首付
+    "retainage":"",                       	// 一年后的尾款
+    "retainage_of_evaluation":"",           // 一年后的尾款评估值
+
+    // 采购附加费加融，除下列项外，还要计算：实际销售价超过最终落户票的金额部分
+    
+    "profit_financing":"",                	// 经销商利润加融
+    "freight":"",                         	// 运费
+    "freight_invoice":"",                 	// 运费发票
+    "decoration":"", 	                	// 附加装饰费
+    "decoration_invoice":"",              	// 装饰费发票
+    
+    "financial_cost":"",                  	// 财务成本
+    
+    "purchase_tax":"",                    	// 购置税
+    "vav_tax":"",                         	// 车船税
+    "strong_insurance":"",                	// 交强险
+    "commercial_insurance":"",
+    
+    // 其它附加费加融
+    
+    "gps_installation_fee":"",            	// GPS安装费
+    "etc_fee":"",                         	// ETC费用
+    "loss_contact_insurance":"",          	// 失联险
+    
+    // 运营成本费加融
+    
+    "reserve_profit":"",                  	// 预留利润
+    "vehicle_license_regist":"",            // 上牌费
+    "open_shop_subsidy":"",               	// 建店补贴
+    "marketing_reward":"",                	// 营销奖励
+    
+    "financing_addition":"",               	// 新增加融（优化月供）
+    
+    // 合计项
+    
+    "buying_saling_fee_addition":"",		// 采购附加费
+    "other_fee_addition":"",				// 其它附加费
+    "operation_fee_addition":"",			// 运营成本附加费
+    "buying_selling_tax":"",              	// 进销税费成本加融：自动计算
+
+    // 校验
+    
+    "vehicle_price_validate":"",			// 裸车价校验结果
+    "vehicle_price_add_space":"",			// 裸车价可提高空间
+
+    "insurance_validate":"",				// 保险校验结果
+    "insurance_diff":"",					// 差额
+
+    "financing_validate":"",				// 加融校验结果
+    "financing_diff":"",					// 差额
+
+    "financing_addition_validate":"",		// 新增加融校验结果
+    "financing_addition_diff":"",			// 差额
+
+    "month_supply_1st_year":"",				// 首年月供
+    "gross_profit":"",						// 毛利润
+    
+    "need_financing_price":"",				// 期望融资
+    "total_financing_price_in_limit":"",	// 限制内容融资额
+    "month_supply_1st_year":""				// 首年月供
+  }
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 3、方案分期计算
+
+get-request: /v1/:client/schemas/:schema_id/plan
+
+```json
+{
+  "token":"",
+  "schema_id":"",
+  "first_payment":"",
+  "retainage":"",
+  "last_adjust_factor":"",				// first_payment / retainage
+  "average_monthly_supply_phase":"36"
+}
+```
+
+response normal:
+
+```json
+{
+  "result":"ok",
+  "first_payment":"",
+  "retainage":"";
+  "retainage_range":["<min>", "<max>"],
+  "month_supply_1st_year":"",
+  "month_supply_retainage_36m":"",
+  "month_supply_retainage_48m":""
+}
+```
+
+response error:
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 4、添加或更新方案
+
+post-request: /v1/:client/schemas
+
+```json
+{
+  "token":"",
+  "wxxid":"",
+  "for_validate":"",					// 1: for price validate, otherwise for upsert
+  "sales_id":"",
+  "thread_id":"",
+  "schema_id":"", 						// just set it when update
+  "is_current":"",
+
+  "model_id":"",						// 车型ID
+  
+  "settled_city":"",					// 落户地
+  "model_price":"",						// 指导价
+  "market_price":"",					// 采购行情价
+  
+  "invoice_type":"",					// 经销商开票类型
+  "invoice_price":"",					// 经销商开票价
+  
+  "profit_financing":"",				// 经销商利润加融
+  
+  "freight":"",							// 运费
+  "freight_invoice":"",					// 运费发票
+  "decoration":"",						// 装饰费
+  "decoration_invoice":"",				// 装饰费发票
+  
+  "purchase_tax":"",                  	// 购置税
+  "vav_tax":"",                       	// 车船税
+  "strong_insurance":"",              	// 交强险
+  "commercial_insurance":"",			// 商业险
+
+  "first_payment":"",					// 首付
+  "retainage":"",						// 尾款
+  "average_month_supply_phase"			// 平均月供的尾款期数
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "schema_detail":{
+  
+    "id":"",
+    
+    "settled_city":"",                    	// 落户地
+
+    "invoice_type":"",						// 经销商开票类型
+    "invoice_price":"",						// 经销商开票价
+    "settled_invoice_price":"",				// 最终落户发票价
+    
+    "first_payment":"",                   	// 首付
+    "retainage":"",                       	// 一年后的尾款
+    
+    // 采购附加费加融，除下列项外，还要计算：实际销售价超过最终落户票的金额部分
+    
+    "profit_financing":"",                	// 经销商利润加融
+    "freight":"",                         	// 运费
+    "freight_invoice":"",                 	// 运费发票
+    "decoration":"", 	                	// 附加装饰费
+    "decoration_invoice":"",              	// 装饰费发票
+    
+    "financial_cost":"",                  	// 财务成本
+    
+    "purchase_tax":"",                    	// 购置税
+    "vav_tax":"",                         	// 车船税
+    "strong_insurance":"",                	// 交强险
+    "commercial_insurance":"",
+    
+    // 其它附加费加融
+    
+    "gps_installation_fee":"",            	// GPS安装费
+    "etc_fee":"",                         	// ETC费用
+    "loss_contact_insurance":"",          	// 失联险
+    
+    // 运营成本费加融
+    
+    "reserve_profit":"",                  	// 预留利润
+    "vehicle_license_regist":"",            // 上牌费
+    "open_shop_subsidy":"",               	// 建店补贴
+    "marketing_reward":"",                	// 营销奖励
+    
+    "financing_addition":"",               	// 新增加融（优化月供）
+    
+    // 合计项
+    
+    "buying_saling_fee_addition":"",		// 采购附加费
+    "other_fee_addition":"",				// 其它附加费
+    "operation_fee_addition":"",			// 运营成本附加费
+    "buying_selling_tax":"",              	// 进销税费成本加融：自动计算
+
+    // 校验
+    
+    "vehicle_price_validate":"",			// 裸车价校验结果
+    "vehicle_price_add_space":"",			// 裸车价可提高空间
+
+    "insurance_validate":"",				// 保险校验结果
+    "insurance_diff":"",					// 差额
+
+    "financing_validate":"",				// 加融校验结果
+    "financing_diff":"",					// 差额
+
+    "financing_addition_validate":"",		// 新增加融校验结果
+    "financing_addition_diff":"",			// 差额
+
+    "month_supply_1st_year":"",				// 首年月供
+    "gross_profit":"",						// 毛利润
+    
+    "need_financing_price":"",				// 期望融资
+    "total_financing_price_in_limit":"",	// 限制内容融资额
+    "month_supply_1st_year":""				// 首年月供
+  }
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 5、删除方案
+
+delete-request: /v1/:client/schemas/:id
+
+```json
+{
+  "token":"",
+  "staff_id":"",
+  "thread_id":"",
+  "schema_id":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 6、获取审核详情
+
+get-request:  /v1/:client/schemas/audited/:id
+
+```json
+{
+	"token":"75f08c13b588935fb15da5ce8198a5ee",
+	"id":"1"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "wxxid": 11,
+    "shop_name": "奔腾一汽",
+    "sales_name": "曾小小",
+    "sales_phone": "18111674220",
+    "custom_unionid": "6",
+    "thread_id": 99,
+    "schemas_id": 79,
+    "credit_info_id": 48,
+    "submit_time": "2018-01-08 16:36:03"
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
+
+
+### 7、获取审核列表
+
+get-request:  /v1/:client/schemas/audited
+
+```json
+{
+	"token":"1f51463912691b80032a38d9d6ba0063",
+	"page":"1",
+  	"size":"20",
+  	"status":"",  // auditing_1st / auditing_2nd / pass / reject
+	"wxxid":"11",
+	"shop_id":"",
+	"keyword":""  //销售人员名称/客户名称/渠道名
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "meta": {
+        "page": "1",
+        "size": 20,
+        "total": 5
+    },
+    "models": [
+        {
+            "id": 15,
+            "submit_time": "2018-01-16 18:30:11",
+            "status": "prepare",
+            "thread_name": "张小凡",
+            "thread_phone": "18200321768",
+            "model_name": "2017款 奔驰GLA级 GLA200 动感型",
+            "operator_name": "新江啼",
+            "shop_name": "奔腾一汽",
+            "first_payment": "27200",
+            "month_supply_1st_year": "9739",
+            "status_name": "待审核"
+        },
+	......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
+
+
+### 8、修改审核状态
+
+post-request:  /v1/:client/schemas/audited/:id
+
+```json
+{
+  "token":"75f08c13b588935fb15da5ce8198a5ee",
+  "id":"1",
+  "type":"audit_2nd" //audit_2nd,fail
+}
+```
+
+response: success
+
+```json
+{
+  "result": "ok",
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 9、梦想车二审回调处理接口
+
+post-request: /v1/:client/schemas/audited/callback
+
+```json
+{
+	"audit_schema_id":"9",
+	"status":"pass" //pass通过 refuse拒绝
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+## 十、消息
+
+###1、未读消息条数
+
+get-request: /v1/:xapp/messages/unread
+
+```json
+{
+  "token":"",
+  "staff_id":""
+}
+```
+
+response: success
+
+````json
+{
+  "result":"ok",
+  "amount":10
+}
+````
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 2、消息列表
+
+get-request: /v1/:client/messages
+
+```json
+{
+  "token":"",
+  "staff_id":"",
+  "page_size":10,
+  "page_index":0
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+  "page_size":"",
+  "page_index":"",
+  "messages":{
+      "id":"",
+      "sender":"",
+      "sender_avatar":"",
+      "title":"",
+      "message":"",
+      "create_time":""
+  }
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 3、删除消息
+
+delete-request: /v1/:client/messages/:id
+
+```json
+{
+  "token":""，
+  "message_ids":[10,145],
+  "staff_id":40
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 4、标记消息已读状态
+
+post-request: /v1/xapp/messages/mark
+
+```json
+{
+  "token":""，
+  "id":433,
+  "staff_id":40
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+## 十一、车型
+
+### 1、品牌列表
+
+get-request: /v1/:client/vehicles/brands
+
+```json
+{
+  "token":"",
+  "hot":""
+}
+```
+
+response normal:
+
+```json
+{
+  "result":"ok",
+  "brands":[
+    {
+      "id":"",
+      "name":"",
+      "logo":"",
+      "letter_head":""
+    },
+    {
+      "...":"..."
+    }
+  ]
+}
+```
+
+response error:
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 2、车系列表
+
+get-request: /v1/:client/vehicles/serials
+
+```json
+{
+  "token":"",
+  "brand_id":""
+}
+```
+
+response normal:
+
+```json
+{
+  "result":"ok",
+  "groups":[
+    {
+      "id":"",
+      "name":"",
+      "letter_head":"",
+      "serials":[
+        {
+          "id":"",
+          "name":"",
+          "letter_head":""
+        },
+        {
+          "...":"..."
+        }
+      ]
+    },
+    {
+      "...":"..."
+    }
+  ]
+}
+```
+
+response error:
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 3、车型信息
+
+get-request: /v1/:client/vehicles/model
+
+```json
+{
+  "token":"",
+  "model_id":"",
+  "city":""			// just for local price
+}
+```
+
+response normal:
+
+```json
+{
+  "result":"ok",
+  "id":"",
+  "brand":"",
+  "serial":"",
+  "seriel_image":"",                      // 车系图片
+  "model_name":"",
+  "liter":"",
+  "gear":"",
+  "model_price":"",
+  "model_year":"",
+  "in_sale_years":["<from-year>","<to-year>"],
+  "discharge_standard":"",              // 排放标准
+  "seat_number":"",
+  "market_price":"",
+  "purchase_tax":"",					// 购置税
+  "vav_tax":"",							// 车船税
+  "strong_insurance":"",				// 交强险
+  "retainage_of_evaluation":""			// 1年后的估算残值
+}
+```
+
+response error:
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 4、车型列表
+
+get-request: /v1/:client/vehicles/models
+
+```json
+{
+  "token":"",
+  "serial_id":"",
+  "liter":"",
+  "gear":""
+}
+```
+
+response normal:
+
+```json
+{
+	"result":"ok",
+	"year_groups":[
+		{
+			"year":"2017",
+			"models":[
+				{
+					"id":"",
+					"model_name":"",
+					"model_price":"",
+					"gear_type":"",
+					"liter":""
+				},
+				{
+					"...":""
+				}
+			]
+		},
+		{
+		"...":""
+		}
+	]
+}
+```
+
+response error:
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 5、车型参数 
+
+get-request: /v1/:client/vehicles/params
+
+```json
+{
+  "token":"",
+  "model_id":""
+}
+```
+
+response normal:
+
+```json
+{
+  "result":"ok",
+  "params": {
+    "基本参数":{
+      "最高车速km/h":"217",
+      "厂商":"奥迪",
+      "...":"..."
+    },
+    "...":{
+      "...":"..."
+    }
+  }
+}
+```
+
+response error:
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+## 十二、订单
+
+### 1、成交记录(partner)
+
+get-request: /v1/partner/orders
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 7
+    },
+    "models": [
+        {
+            "id": 8,
+            "wxxid": 11,
+            "shop_id": 39,
+            "sales_id": 51,
+            "thread_id": 0,
+            "audit_schema_id": 9,
+            "wxapp_name": "梦想车_筑梦",
+            "shop_name": "福特4s店",
+            "model_name": "2017款 奥迪A3 Sportback 35 TFSI 时尚型",
+            "first_payment": "21260",
+            "month_supply_1st_year": "0",
+            "sales_price": "180000",
+            "sales_name": "肖俐",
+            "sales_phone": "17313029653",
+            "thread_name": "周杰伦",
+            "thread_phone": "18625250233",
+            "create_time": "2018-01-12 11:45:00",
+            "service_charge_accept": 0,
+            "service_charge_accept_time": "2018-01-12 11:45:00",
+            "first_payment_accept": 0,
+            "first_payment_accept_time": null,
+            "thread_avatar": null
+        },
+		......
+    ]
+}
+```
+
+response: error
+
+```json
+ "result": "fail",
+    "message": "信息匹配有误",
+    "details": [
+        "第2行未查找到匹配店铺!",
+        "第2行未查找到匹配仓库!",
+        "第3行未查找到匹配店铺!",
+        "第3行未查找到匹配仓库!",
+        "第4行未查找到匹配店铺!",
+        "第4行未查找到匹配仓库!",
+        "第5行未查找到匹配店铺!",
+        "第5行未查找到匹配仓库!"
+    ]
+```
+
+
+
+###2、成交记录(op)
+
+get-request: /v1/op/orders
+
+```json
+{
+  	"token":"",
+	"page":"",
+  	"status":"", //normal正常  service_payment已交服务费   first_payment已交首付
+  	"keyword":"", //客户姓名 销售顾问姓名
+  	"wxxid":"",  
+  	"shop_id":"",
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 2
+    },
+    "models": [
+        {
+            "id": 2,
+            "wxxid": 11,
+            "shop_id": 32,
+            "sales_id": 44,
+            "audit_schema_id": 4,
+            "shop_name": "奔腾一汽",
+            "model_name": "2017款 奔驰C级 改款 C180L 动感型运动版",
+            "first_payment": null,
+            "sales_price": "280000",
+            "sales_name": "曾小小",
+            "sales_phone": "18111674220",
+            "thread_name": "",
+            "thread_phone": "",
+            "create_time": "2018-01-08 17:35:15",
+            "\r\ndeal_time": "0000-00-00 00:00:00",
+            "status": "normal"
+        },
+ 		......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+## 十三、用户
+
+### 1、操作员信息
+
+get-request: /v1/op/users/:id
+
+```json
+{
+  "token":"",
+  "id":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "id": 1,
+    "username": "admin",
+    "phone": "0",
+    "base_access": 1,
+    "schema_audit": 1,
+    "user_management": 1,
+    "order_management": 1,
+    "storage_management": 1,
+    "status": "enable"  //enable 启用    disable 关闭
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 2、修改操作员
+
+post-request: /v1/op/users
+
+```json
+{
+  "token":"",
+  "id":""//有为跟新 无为添加
+  "username":"",
+  "password":"",//MD5 加密后
+  "phone":"",
+  "base_access":0,//基础权限
+  "schema_audit":1,//审核权限
+  "user_management":1,//用户管理
+  "order_management":1,//订单管理
+  "storage_management":0//仓库管理
+  "status":"" //enable 启用(默认)   disable 关闭 
+}
+```
+
+response: success
+
+```json
+{
+  "result": "ok",
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+###3、删除操作员
+
+delete-request: /v1/op/users/:id
+
+```json
+{
+  "token":"",
+  "id":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok",
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 4、操作员用户列表
+
+get-request: /v1/op/users
+
+```json
+{
+  "token":"",
+  "page":"",
+  "size":"",
+  "staus":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 2
+    },
+    "models": [
+        {
+            "id": 4,
+            "username": "test",
+            "phone": "0",
+            "base_access": 1,
+            "schema_audit": 0,
+            "user_management": 0,
+            "order_management": 0,
+            "storage_management": 0,
+            "status": "enable"
+        },
+   		.......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+## 十四、工具
+
+### 1、开通业务的城市
+
+get-request: /v1/:client/tools/cities
+
+```json
+{
+  "token":""
+}
+```
+
+response normal:
+
+```json
+{
+  "result":"ok",
+  "cities":[
+    {
+      "name":"",
+      "letter_head":"",
+      "supply_contact":"",
+      "supply_contact_phone":""
+    },
+    {
+      "...":"..."
+    }
+  ]
+}
+```
+
+response error:
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 2、市场价格
+
+get-request: /v1/:client/tools/price
+
+```json
+{
+  "token":"",
+  "model_id":"",
+  "city":""
+}
+```
+
+response normal:
+
+```json
+{
+  "result":"ok",
+  "market_price": ""
+}
+```
+
+response error:
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 3、获取微信access_token
+
+post-request: /v1/:client/tools/wechat/token
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "access_token": "5_AuySGHcNTnChl49VWzbs3bNYGEF-7a7zsf0uL-Z8ny4FJ2IhguM4hq2MDterGJgdNs3DVK8pHL5gq0RJ2s9Ltxy1v3ztIJDDA6M63yEQCH-4zqgNpU2KJhRUBy6RfRT2zvebrewQ9fvmh4zTTRHcAFAHFV"
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
+
+
+### 4、获取小程序二维码
+
+post-request: v1/:client/tools/wechat/qrcode
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"scene":"staff_id=15",
+	"page":"pages/index/index"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "path": ""
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
+
+
+### 5、发送短信验证码
+
+post-request: v1/:client/tools/smscode
+
+```json
+{
+	"token":"",
+  	"phone":"",
+  	"type":"auth" //验证码类型 auth：实名认证等，后续补充
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
+
+
+## 十五、跟进
+
+### 1、删除跟进记录
+
+delete-request: v1/xapp/records
+
+```json
+{
+  "token":"",
+  "sales_id":"",
+  "thread_id":"",
+  "follow_up_id":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
+
+
+### 2、添加跟进记录
+
+post-request:  /v1/xapp/records
+
+```json
+{
+  "token":"",
+  "wxxid":"",
+  "sale_id":"",
+  "thread_id":"",
+  "method":"",
+  "intention_level":"",
+  "message":"",
+  "next_follow_time":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
+
+
+
+
+## 十六、合作商
+
+###1、合作商列表
+
+get-request:  /v1/op/applications
+
+```
+{
+  
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "data": [
+        {
+            "wxxid": 9,
+            "name": "新江啼筑梦商城"
+        },
+        {
+            "wxxid": 10,
+            "name": "test_admin"
+        },
+      ......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 2、获取店铺列表
+
+get-request:  /v1/op/applications/shops
+
+```json
+{
+	"wxxid":"11"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "data": [
+        {
+            "shop_id": 26,
+            "name": "总店"
+        },
+        {
+            "shop_id": 27,
+            "name": "长安街1号"
+        },
+    	......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
