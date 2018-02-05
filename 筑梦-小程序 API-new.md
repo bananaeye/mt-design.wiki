@@ -1794,13 +1794,11 @@ response: error
 
 ###1、线索详情
 
-get-request: /v1/:client/threads/:id
+get-request:  :version/:client/threads/:id
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"thread_id":"49",
-    "for_give_back":""
+	"id":"49",
 }
 ```
 
@@ -1809,11 +1807,19 @@ response: success
 ```json
 {
     "result": "ok",
+    "id": 109,
     "avatar": "",
     "name": "赖总",
+    "create_time": "2017-12-23 14:26:24",
+    "sales_id": 0,
+    "intention_level": "",
+    "shop_id": 32,
+    "shop_name": "奔腾一汽",
     "phone": "13985869999",
-    "model_name": "2017款 揽胜极光 2.0T SE PLUS 智享版",
-    "give_back_times": 1,
+    "model_name": "2017款 奔驰C级 改款 C180L 动感型运动版",
+    "demand": null,
+    "clue_source": "",
+    "give_back_times": 6,
     "follow_up_records": [
         {
             "avatar": "",
