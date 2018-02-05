@@ -469,12 +469,12 @@ response: error
 
 ### 10、店铺的仓库列表
 
-get-request: /v1/:client/shops/:shop_id/stores
+get-request: /v1/:client/shops/stores
 
 ```json
 {
   "token":"",
-  "shop_id":""
+  "shop_ids":[""]
 }
 ```
 
@@ -683,7 +683,7 @@ response: error
 
 ### 15、通过店铺店员申请
 
-post-request: /v1/xapp/shops/staff/pass
+post-request: /v1/xapp/shops/staff/process
 
 ```json
 {
