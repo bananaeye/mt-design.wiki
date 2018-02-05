@@ -69,15 +69,6 @@ response: error
 }
 ```
 
-response: invalid_user
-
-```json
-{
-  "result":"invalid_user",
-  "message":"未注册的用户！"
-}
-```
-
 
 
 ### 2、运营平台登录
@@ -119,7 +110,11 @@ get-request: /v1/partner/shops
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02"
+	"page":"1",
+  	"size":"20",
+  	"start_time":"", //0000-00-00 00-00-00
+  	"end_time":"",
+  	"keyword":"",//城市、店铺名、店长名或手机
 }
 ```
 
@@ -150,6 +145,9 @@ response: success
             "phone": "18628280266",
             "logo": "",
             "is_head_shop": 0,
+            "city": "北京",
+            "apply_time": "2018-01-24 16:28:21",
+            "create_time": "2018-01-24 16:28:21",
             "master_name": "赖敏",
             "avatar": "",
             "sales_number": 0
@@ -478,12 +476,12 @@ response: error
 
 ### 10、店铺的仓库列表
 
-get-request: /v1/:client/shops/:shop_id/stores
+get-request: /v1/:client/shops/stores
 
 ```json
 {
   "token":"",
-  "shop_id":""
+  "shop_ids":[""]
 }
 ```
 
@@ -692,7 +690,7 @@ response: error
 
 ### 15、通过店铺店员申请
 
-post-request: /v1/xapp/shops/staff/pass
+post-request: /v1/xapp/shops/staff/process
 
 ```json
 {
@@ -1188,7 +1186,7 @@ response: error
 
 ### 6、添加货源
 
-post-request: /v1/supplies
+post-request: /v1/:client/supplies
 
 ```json
 {
@@ -1754,50 +1752,9 @@ response: error
 
 
 
-### 9、店铺销售业绩详情
+### 9、店铺销售业绩详情(xapp)
 
-get-request: /v1/:client/statistics/shop_performance
-
-```json
-{
-	"token":"",
-  	"shop_id":"",
-  	"time_type",//1:昨天，2：一周，3：一个月
-}
-```
-
-response: success
-
-```json
-{
-    "result": "ok",
-    "data": [
-        {
-            "staff_name": "张米莱",//用户名
-            "living_threads_times": 0,//跟进线索
-            "return_threads_times": 0,//返还线索
-          	"follow_up_records_times":0,//跟进次数 
-            "turnover_sum": 0,//成交额
-            "deal_orders_sum": 0//成交订单
-        }
-    ]
-}
-```
-
-response: error
-
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-
-
-### 10、个人中心->销售业绩统计
-
-get-request: /v1/xapp/statistics/staff
+get-request: /v1/xapp/statistics/shop_performance
 
 ```json
 {
@@ -1831,7 +1788,7 @@ response: success
 
 response: error
 
-```
+```json
 {
   "result":"fail",
   "message":""
@@ -1840,19 +1797,15 @@ response: error
 
 
 
-
-
 ## 七、线索
 
 ###1、线索详情
 
-get-request: /v1/:client/threads/:id
+get-request:  :version/:client/threads/:id
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"thread_id":"49",
-    "for_give_back":""
+	"id":"49",
 }
 ```
 
@@ -1861,11 +1814,19 @@ response: success
 ```json
 {
     "result": "ok",
+    "id": 109,
     "avatar": "",
     "name": "赖总",
+    "create_time": "2017-12-23 14:26:24",
+    "sales_id": 0,
+    "intention_level": "",
+    "shop_id": 32,
+    "shop_name": "奔腾一汽",
     "phone": "13985869999",
-    "model_name": "2017款 揽胜极光 2.0T SE PLUS 智享版",
-    "give_back_times": 1,
+    "model_name": "2017款 奔驰C级 改款 C180L 动感型运动版",
+    "demand": null,
+    "clue_source": "",
+    "give_back_times": 6,
     "follow_up_records": [
         {
             "avatar": "",
@@ -1891,17 +1852,22 @@ response: error
 
 
 
-### 2、线索列表
+### 2、线索(客户)列表(partner)
 
-get-request: /v1/:client/threads
+get-request: /v1/partner/threads
 
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"shop_ids":[1,2],
-	"page_index":"1",
-	"page_size":"10",
-	"for_give_back":"0"	//0 新线索  1返还线索
+	"shop_ids":36,
+	"page":1,
+	"size":10,
+  	"start_time":"", // 0000-00-00 00:00:00
+  	"end_time":"",
+  	"thread_type":"", //0线索 1客户
+	"give_back_times":2, // <=该数值
+  	"intention_level":"", //意向等级
+  	"status":""  //状态 living deal closed
 }
 ```
 
@@ -1910,27 +1876,31 @@ response: success
 ```json
 {
     "result": "ok",
-    "page_index": "1",
-    "page_size": "10",
-    "count":"",
-    "threads": [
-        {
-            "id": 347,
-            "shop_id":"",
-            "custom_unionid": null,
-            "name": "啵儿",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 6
+    },
+    "models": [
+     	{
+            "id": 109,
             "avatar": "",
-            "phone": "15612345678",
-            "model_id": 32607,
-            "model_name": "2016款 ALPINA B4 BITURBO Coupe",
-            "is_auto_give_back": 0,
-            "clue_source": "other",
-            "last_update": "2017-12-26 19:18:08",
-            "give_back_times": 0,
-            "last_message": "再次跟进",
-            "demand": null
+            "name": "赖总",
+            "phone": "13985869999",
+            "model_name": "2017款 奔驰C级 改款 C180L 动感型运动版",
+            "clue_source": "", //in-store到店  wechat微信  activity活动   expansion拓展
+            "give_back_times": 6,  //返还次数
+            "intention_level": "", //意向等级  h a b c
+            "create_time": "2017-12-23 14:26:24",
+            "last_update": "2018-01-17 10:40:21",
+            "sales_id": null,
+            "sales_name": null,
+            "sales_phone": null,
+            "shop_name": "奔腾一汽",
+            "credit_name": "曾玺睿",
+            "credit_phone": "15608227259"
         },
-      ......
+		......
     ]
 }
 ```
@@ -2600,7 +2570,7 @@ response: success
     "market_price":"",						// 采购行情价
     "logo":""								// 车型图片
   },
-   "seals": {
+   "sales": {
         "staff_id": 44,						//销售id
         "staff_name": "曾小小",			  //销售名称
         "avatar": "",					     //头像
@@ -2676,6 +2646,11 @@ response: success
     "need_financing_price":"",				// 期望融资
     "total_financing_price_in_limit":"",	// 限制内容融资额
     "month_supply_1st_year":""				// 首年月供
+    
+    // 杂项
+    
+    "insurance_profit":"",					// 保险收益
+    "services_fee":""						// 线下服务费
   }
 }
 ```
@@ -2847,6 +2822,11 @@ response: success
     "need_financing_price":"",				// 期望融资
     "total_financing_price_in_limit":"",	// 限制内容融资额
     "month_supply_1st_year":""				// 首年月供
+        
+    // 杂项
+    
+    "insurance_profit":"",					// 保险收益
+    "services_fee":""						// 线下服务费
   }
 }
 ```
@@ -3048,6 +3028,71 @@ response: error
 }
 ```
 
+
+
+### 10、额外利润配置查询
+
+get-request: /v1/:client/profit_financing
+
+```json
+{
+	"shop_id":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "price_less_10w":"",
+    "price_less_20w":"",
+    "price_less_30w":"",
+    "price_less_40w":"",
+    "price_over_40w":""
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 11、额外利润配置修改
+
+put-request: /v1/:client/profit_financing
+
+```json
+{
+	"shop_id":""
+    "price_less_10w":"",
+    "price_less_20w":"",
+    "price_less_30w":"",
+    "price_less_40w":"",
+    "price_over_40w":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
 
 
 ## 十、消息
@@ -3428,7 +3473,13 @@ get-request: /v1/partner/orders
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02"
+	"page":"",
+  	"size":"",
+  	"first_payment_accept":"", //是否收取首付(目前为判定订单是否成功状态 1是 0否)
+  	"shop_id":"",
+  	"start_time":"", //0000-00-00 00:00:00
+  	"end_time":"",
+  	"keyword":"03cd0f9bf3fd705731b731af6d063b02"// 店铺名称/客户姓名/客户电话/意向车型模糊搜索
 }
 ```
 
