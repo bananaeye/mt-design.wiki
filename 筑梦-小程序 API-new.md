@@ -1179,7 +1179,7 @@ response: error
 
 ### 6、添加货源
 
-post-request: /v1/supplies
+post-request: /v1/:client/supplies
 
 ```json
 {
