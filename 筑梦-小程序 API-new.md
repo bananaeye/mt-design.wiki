@@ -1839,17 +1839,22 @@ response: error
 
 
 
-### 2、线索列表
+### 2、线索(客户)列表(partner)
 
-get-request: /v1/:client/threads
+get-request: /v1/partner/threads
 
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"shop_ids":[1,2],
-	"page_index":"1",
-	"page_size":"10",
-	"for_give_back":"0"	//0 新线索  1返还线索
+	"shop_ids":36,
+	"page":1,
+	"size":10,
+  	"start_time":"", // 0000-00-00 00:00:00
+  	"end_time":"",
+  	"thread_type":"", //0线索 1客户
+	"give_back_times":2, // <=该数值
+  	"intention_level":"", //意向等级
+  	"status":""  //状态 living deal closed
 }
 ```
 
@@ -1858,27 +1863,31 @@ response: success
 ```json
 {
     "result": "ok",
-    "page_index": "1",
-    "page_size": "10",
-    "count":"",
-    "threads": [
-        {
-            "id": 347,
-            "shop_id":"",
-            "custom_unionid": null,
-            "name": "啵儿",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 6
+    },
+    "models": [
+     	{
+            "id": 109,
             "avatar": "",
-            "phone": "15612345678",
-            "model_id": 32607,
-            "model_name": "2016款 ALPINA B4 BITURBO Coupe",
-            "is_auto_give_back": 0,
-            "clue_source": "other",
-            "last_update": "2017-12-26 19:18:08",
-            "give_back_times": 0,
-            "last_message": "再次跟进",
-            "demand": null
+            "name": "赖总",
+            "phone": "13985869999",
+            "model_name": "2017款 奔驰C级 改款 C180L 动感型运动版",
+            "clue_source": "", //in-store到店  wechat微信  activity活动   expansion拓展
+            "give_back_times": 6,  //返还次数
+            "intention_level": "", //意向等级  h a b c
+            "create_time": "2017-12-23 14:26:24",
+            "last_update": "2018-01-17 10:40:21",
+            "sales_id": null,
+            "sales_name": null,
+            "sales_phone": null,
+            "shop_name": "奔腾一汽",
+            "credit_name": "曾玺睿",
+            "credit_phone": "15608227259"
         },
-      ......
+		......
     ]
 }
 ```
