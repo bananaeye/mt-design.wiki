@@ -1227,7 +1227,7 @@ response: error
 
 ### 7、编辑货源
 
-put-request: /v1/supplies/:id
+put-request: /v1/:client/supplies/:id
 
 
 
