@@ -1296,13 +1296,12 @@ response: error
 
 ### 9、批量删除货源
 
-post-request: /v1/:client/supplies/muti/delete
+delete-request: /v1/:client/supplies/muti/delete
 
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"supply_ids":["1","2"],
-	"is_shelf_off":"1"
+	"supply_ids":["1","2"]
 }
 ```
 
@@ -1327,7 +1326,7 @@ response: error
 
 ### 10、上传excel
 
-post-request: /v1/partner/supplies/excel
+post-request: /v1/:client/supplies/excel
 
 ```json
 {
@@ -1852,14 +1851,73 @@ response: error
 
 
 
-### 2、线索(客户)列表(partner)
+### 2、线索列表
+
+get-request: /v1/xapp/threads
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"shop_ids":[36, 37],
+    "for_give_back":"0", // 0-new thread, 1-give back thread
+	"page_index":0,
+	"page_size":20
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 6
+    },
+    "models": [
+     	{
+            "id": 109,
+            "avatar": "",
+            "name": "赖总",
+            "phone": "13985869999",
+            "model_name": "2017款 奔驰C级 改款 C180L 动感型运动版",
+            "clue_source": "", //in-store到店  wechat微信  activity活动   expansion拓展
+            "give_back_times": 6,  //返还次数
+            "intention_level": "", //意向等级  h a b c
+            "create_time": "2017-12-23 14:26:24",
+            "last_update": "2018-01-17 10:40:21",
+            "sales_id": null,
+            "sales_name": null,
+            "sales_phone": null,
+            "shop_name": "奔腾一汽",
+            "credit_name": "曾玺睿",
+            "credit_phone": "15608227259"
+        },
+		......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 3、线索(客户)列表(partner)
 
 get-request: /v1/partner/threads
 
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"shop_ids":36,
+	"shop_id":36,
 	"page":1,
 	"size":10,
   	"start_time":"", // 0000-00-00 00:00:00
@@ -1916,7 +1974,7 @@ response: error
 
 
 
-### 3、线索数量
+### 4、线索数量
 
 get-request:/v1/xapp/threads/amount
 
@@ -1948,7 +2006,7 @@ response: error
 
 
 
-### 4、手动返还线索
+### 5、手动返还线索
 
 post-request: /v1/xapp/threads/:thread_id/back
 
@@ -1980,7 +2038,7 @@ response: error
 
 
 
-### 5、指派店铺
+### 6、指派店铺
 
 post-request: /v1/:client/threads/assign
 
@@ -2011,7 +2069,7 @@ response: error
 
 
 
-### 6、线索收到服务费
+### 7、线索收到服务费
 
 post-request: /v1/:client/threads/:thread_id/deal
 
@@ -2044,7 +2102,7 @@ response: error
 
 
 
-### 7、关闭线索
+### 8、关闭线索
 
 post-request: /v1/:client/threads/:thread_id/close
 
@@ -2075,7 +2133,7 @@ response: error
 
 
 
-### 8、切换线索的销售顾问
+### 9、切换线索的销售顾问
 
 post-request: /v1/:client/threads/:thread_id/change_sales
 
@@ -2108,7 +2166,7 @@ response: error
 
 
 
-### 9、切换计算方案
+### 10、切换计算方案
 
 post-request: /v1/:client/threads/:thread_id/change_schemas
 
@@ -2140,7 +2198,7 @@ response: error
 
 
 
-### 10、抢线索
+### 11、抢线索
 
 post-request: /v1/xapp/threads/:thread_id/snatching
 
@@ -2434,7 +2492,7 @@ response: error
 
 ### 7、客户详情
 
- get-request: /v1/:client/customs/:sales_id
+ get-request: /v1/:client/customs/:thread_id
 
 ```json
 {
@@ -2544,7 +2602,7 @@ response: error
 
 ### 2、方案详情
 
-get-request: /v1/:client/schemas/:id
+get-request: /v1/:client/schemas/:schema_id
 
 ```json
 {
@@ -2844,7 +2902,7 @@ response: error
 
 ### 5、删除方案
 
-delete-request: /v1/:client/schemas/:id
+delete-request: /v1/:client/schemas/:schema_id
 
 ```json
 {
