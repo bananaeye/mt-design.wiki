@@ -2708,7 +2708,13 @@ response: success
     // 杂项
     
     "insurance_profit":"",					// 保险收益
-    "services_fee":""						// 线下服务费
+    "services_fee":"",                      // 线下服务费
+	"fee_total_for_show":"",                // 方案购车总额
+	"financing_total_for_show":"",          // 方案融资总额
+	"interest_total_for_show":"",           // 48期利息总额
+	"rate_for_show":"",                     // 48期结算利率（月）
+	"rate_include_profit_for_show":"",      // 加融后显示利率（月）
+	"rate_addition_for_show":""             // 利率提高
   }
 }
 ```
@@ -2884,7 +2890,13 @@ response: success
     // 杂项
     
     "insurance_profit":"",					// 保险收益
-    "services_fee":""						// 线下服务费
+    "services_fee":"",                      // 线下服务费
+	"fee_total_for_show":"",                // 方案购车总额
+	"financing_total_for_show":"",          // 方案融资总额
+	"interest_total_for_show":"",           // 48期利息总额
+	"rate_for_show":"",                     // 48期结算利率（月）
+	"rate_include_profit_for_show":"",      // 加融后显示利率（月）
+	"rate_addition_for_show":""             // 利率提高
   }
 }
 ```
