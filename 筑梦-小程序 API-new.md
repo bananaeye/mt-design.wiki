@@ -3106,8 +3106,7 @@ response: success
     "price_less_10w":"",
     "price_less_20w":"",
     "price_less_30w":"",
-    "price_less_40w":"",
-    "price_over_40w":""
+    "price_over_30w":""
 }
 ```
 
@@ -3130,8 +3129,7 @@ put-request: /v1/:client/profit_financing
     "price_less_10w":"",
     "price_less_20w":"",
     "price_less_30w":"",
-    "price_less_40w":"",
-    "price_over_40w":""
+    "price_over_30w":""
 }
 ```
 
