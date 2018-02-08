@@ -2412,7 +2412,7 @@ response: error
 
 ###5、实名认证记录
 
- get-request: /v1/customs/auth/history
+ get-request: /v1/:client/customs/auth/history
 
 ```json
 {
