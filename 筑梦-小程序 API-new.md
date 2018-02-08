@@ -843,6 +843,40 @@ response: error
 
 
 
+### 4、扫码二维码关联店长
+
+post-request: /v1/xapp/staff/upgraded_manager
+
+```json
+{
+	"token":"",
+  	"unionid":""
+  	"shop_id":""
+  	"wxxid":""
+  	"name":""
+  	"avatar":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
 ## 四、仓库
 
 ###1、仓库添加修改
@@ -2503,6 +2537,47 @@ response: error
   "message":""
 }
 ```
+
+
+
+### 8、手动添加客户
+
+post-request: /v1/xapp/customs
+
+```json
+{
+	"token":"0615f6047f7fc12ebfa953d5bf7bc03d",
+	"wxxid":"11",
+	"name":"张三",
+	"phone":"13000000000",
+    "sales_id":"",
+  	"shop_id":"22",
+	"model_id":"30452",
+	"model_name":"2016款 奥迪A3 Sportback 35 TFSI 进取型",
+	"demand":"想买车的很",
+  "clue_source":'in-store',//'in-store','wechat','activity','expansion'   
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+  	"thread_id":"106"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
 
 
 
