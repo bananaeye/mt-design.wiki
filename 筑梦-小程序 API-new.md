@@ -212,7 +212,7 @@ post-request: v1/partner/shops/:id
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"shop_id":"22",
+	"id":"22",
 	"shop_name":"西南第一店",
 	"city":"上海市,上海市,徐汇区",
 	"address":"中山路1号",
