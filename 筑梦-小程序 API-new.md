@@ -2706,9 +2706,9 @@ response: success
    "sales": {
         "staff_id": 44,						//销售id
         "staff_name": "曾小小",			  //销售名称
-        "avatar": "",					     //头像
-        "phone": "18111674220",              //手机号
-        "shop_name": "奔腾一汽"				  //店铺名称
+        "avatar": "",					    //头像
+        "phone": "18111674220",             //手机号
+        "shop_name": "奔腾一汽"				 //店铺名称
     },
   "schema":{
   
@@ -2746,7 +2746,7 @@ response: success
     // 运营成本费加融
     
     "reserve_profit":"",                  	// 预留利润
-    "vehicle_license_regist":"",            // 上牌费
+    "vehicle_license_regist":"",            // 上牌费，不用于显示给销售的上牌费
     "open_shop_subsidy":"",               	// 建店补贴
     "marketing_reward":"",                	// 营销奖励
     
@@ -2789,7 +2789,8 @@ response: success
 	"interest_total_for_show":"",           // 48期利息总额
 	"rate_for_show":"",                     // 48期结算利率（月）
 	"rate_include_profit_for_show":"",      // 加融后显示利率（月）
-	"rate_addition_for_show":""             // 利率提高
+	"rate_addition_for_show":"",            // 利率提高
+    "vehicle_license_regist":""				// 显示给车商看到的上牌服务费，不同于真正计算的上牌服务费
   }
 }
 ```
@@ -2928,7 +2929,7 @@ response: success
     // 运营成本费加融
     
     "reserve_profit":"",                  	// 预留利润
-    "vehicle_license_regist":"",            // 上牌费
+    "vehicle_license_regist":"",            // 上牌费，不同于直接显示给车商的费用
     "open_shop_subsidy":"",               	// 建店补贴
     "marketing_reward":"",                	// 营销奖励
     
@@ -2971,7 +2972,8 @@ response: success
 	"interest_total_for_show":"",           // 48期利息总额
 	"rate_for_show":"",                     // 48期结算利率（月）
 	"rate_include_profit_for_show":"",      // 加融后显示利率（月）
-	"rate_addition_for_show":""             // 利率提高
+	"rate_addition_for_show":"",            // 利率提高
+    "vehicle_license_regist":""				// 显示给车商看到的上牌服务费，不同于真正计算的上牌服务费
   }
 }
 ```
