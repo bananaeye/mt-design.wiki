@@ -2554,6 +2554,21 @@ response: success
   "is_schema_computed":"",
   "is_realname_audited":"",
   "status":"",
+    "sex": null,//性别 0：女，1男
+    "age": null,//年级
+    "marrige_info": null,//C:已婚有子女,M:已婚无子女,S:未婚,W:丧偶,D:离异
+    "fixed_phone": "",//固定电话
+    "resident_addr": "",//居住地址
+    "driver_license": "",//驾驶证号码
+    "driver_type": null,//准驾车型A1/A2/A3/B1/B2/C1/C2/C3/C4/D/E/FM/N/P
+    "company_name": "",//单位名称
+    "company_addr": "",//单位地址
+    "company_phone": "",//单位电话
+    "company_post": "",//公司职务
+    "income_after_tax": "0.00",//税后月工资
+    "purpose": "",//网约车(wy)/家用(jy)/企业租赁(qyzl)/其他(qt)/
+    "use_city": "",//用车城市
+    "nation": "",//民族
   "audit_notice":{
     "audit_id":"",
     "result":"",
@@ -2568,7 +2583,31 @@ response: success
     "bank_card_no": "",
     "id_card_no": "",
     "approved":1,//1 表批准通过
+    "mcb_id_card_photo": null,//铭车绑身份证正面
+    "mcb_id_card_back_photo": null,//身份证反面
+    "mcb_bank_card_photo": null,//银行卡照片
+    "mcb_driver_license_photo": null,//驾照
+    "mcb_residence_permit_photo": null,//居住证照片
+    "mcb_credit_report_photo": null,//征信报告
+    "mcb_bank_water_photo_1": null,//银行流水
+    "mcb_bank_water_photo_2": null,//银行流水
+    "mcb_bank_water_photo_3": null,//银行流水
+    "bank_addr": "",//银行所在地
+    "bank_name": "",//银行名称
+    "bank_sub_name": ""//银行代扣用开户支行名称
   },
+  "contacts":[
+      {
+       "id":1,
+        "type":1,//1:联系人 2:共同承租人 3:担保人
+        "contact_rela":"",//MA(配偶)/PA(父母)/BR(兄弟)/SI(姐妹)/ES(其他)
+        "contact_name":"",//联系人姓名
+        "contact_mobile":"",//联系人手机号
+        "contact_idno":"",//联系人证件号码
+        "contact_addr":"",//联系人地址
+        "contact_bank_card_no":"",//银行卡号
+      }
+  ]
   "follow_up_records":[
     {
       "id":"",
