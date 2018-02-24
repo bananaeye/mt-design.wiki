@@ -212,7 +212,7 @@ post-request: v1/partner/shops/:id
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"shop_id":"22",
+	"id":"22",
 	"shop_name":"西南第一店",
 	"city":"上海市,上海市,徐汇区",
 	"address":"中山路1号",
@@ -829,6 +829,40 @@ response: success
     },
      "authstr_count":1,//待审核店员数量
   }
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 4、扫码二维码关联店长
+
+post-request: /v1/xapp/staff/upgraded_manager
+
+```json
+{
+	"token":"",
+  	"unionid":""
+  	"shop_id":""
+  	"wxxid":""
+  	"name":""
+  	"avatar":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
 }
 ```
 
@@ -2521,6 +2555,21 @@ response: success
   "is_schema_computed":"",
   "is_realname_audited":"",
   "status":"",
+    "sex": null,//性别 0：女，1男
+    "age": null,//年级
+    "marrige_info": null,//C:已婚有子女,M:已婚无子女,S:未婚,W:丧偶,D:离异
+    "fixed_phone": "",//固定电话
+    "resident_addr": "",//居住地址
+    "driver_license": "",//驾驶证号码
+    "driver_type": null,//准驾车型A1/A2/A3/B1/B2/C1/C2/C3/C4/D/E/FM/N/P
+    "company_name": "",//单位名称
+    "company_addr": "",//单位地址
+    "company_phone": "",//单位电话
+    "company_post": "",//公司职务
+    "income_after_tax": "0.00",//税后月工资
+    "purpose": "",//网约车(wy)/家用(jy)/企业租赁(qyzl)/其他(qt)/
+    "use_city": "",//用车城市
+    "nation": "",//民族
   "audit_notice":{
     "audit_id":"",
     "result":"",
@@ -2535,7 +2584,31 @@ response: success
     "bank_card_no": "",
     "id_card_no": "",
     "approved":1,//1 表批准通过
+    "mcb_id_card_photo": null,//铭车绑身份证正面
+    "mcb_id_card_back_photo": null,//身份证反面
+    "mcb_bank_card_photo": null,//银行卡照片
+    "mcb_driver_license_photo": null,//驾照
+    "mcb_residence_permit_photo": null,//居住证照片
+    "mcb_credit_report_photo": null,//征信报告
+    "mcb_bank_water_photo_1": null,//银行流水
+    "mcb_bank_water_photo_2": null,//银行流水
+    "mcb_bank_water_photo_3": null,//银行流水
+    "bank_addr": "",//银行所在地
+    "bank_name": "",//银行名称
+    "bank_sub_name": ""//银行代扣用开户支行名称
   },
+  "contacts":[
+      {
+       "id":1,
+        "type":1,//1:联系人 2:共同承租人 3:担保人
+        "contact_rela":"",//MA(配偶)/PA(父母)/BR(兄弟)/SI(姐妹)/ES(其他)
+        "contact_name":"",//联系人姓名
+        "contact_mobile":"",//联系人手机号
+        "contact_idno":"",//联系人证件号码
+        "contact_addr":"",//联系人地址
+        "contact_bank_card_no":"",//银行卡号
+      }
+  ]
   "follow_up_records":[
     {
       "id":"",
@@ -2595,6 +2668,124 @@ response: error
   "message":""
 }
 ```
+
+
+
+### 8、手动添加客户
+
+post-request: /v1/xapp/customs
+
+```json
+{
+	"token":"0615f6047f7fc12ebfa953d5bf7bc03d",
+	"wxxid":"11",
+	"name":"张三",
+	"phone":"13000000000",
+    "sales_id":"",
+  	"shop_id":"22",
+	"model_id":"30452",
+	"model_name":"2016款 奥迪A3 Sportback 35 TFSI 进取型",
+	"demand":"想买车的很",
+  "clue_source":'in-store',//'in-store','wechat','activity','expansion'   
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+  	"thread_id":"106"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 9、修改客户补充资料
+
+ post-request: /v1/op/customs/:thread_id
+
+```json
+{
+  "thread_id":"",
+  "name":"", 
+  "phone":"",   
+  "schema_id":"",
+    "sex": null,//性别 0：女，1男
+    "age": null,//年级
+    "marrige_info": null,//C:已婚有子女,M:已婚无子女,S:未婚,W:丧偶,D:离异
+    "fixed_phone": "",//固定电话
+    "resident_addr": "",//居住地址
+    "driver_license": "",//驾驶证号码
+    "driver_type": null,//准驾车型A1/A2/A3/B1/B2/C1/C2/C3/C4/D/E/FM/N/P
+    "company_name": "",//单位名称
+    "company_addr": "",//单位地址
+    "company_phone": "",//单位电话
+    "company_post": "",//公司职务
+    "income_after_tax": "0.00",//税后月工资
+    "purpose": "",//网约车(wy)/家用(jy)/企业租赁(qyzl)/其他(qt)/
+    "use_city": "",//用车城市
+    "nation": "01",//民族 
+    "credit_info": {
+        "credit_info_id": ,
+        "name": "",
+        "phone": "",
+        "bank_card_no": "",
+        "id_card_no": "", 
+        "mcb_id_card_photo": null,//铭车绑身份证正面
+        "mcb_id_card_back_photo": null,//身份证反面
+        "mcb_bank_card_photo": null,//银行卡照片
+        "mcb_driver_license_photo": null,//驾照
+        "mcb_residence_permit_photo": null,//居住证照片
+        "mcb_credit_report_photo": null,//征信报告
+        "mcb_bank_water_photo_1": null,//银行流水
+        "mcb_bank_water_photo_2": null,//银行流水
+        "mcb_bank_water_photo_3": null,//银行流水
+        "bank_addr": "",//银行所在地
+        "bank_name": "",//银行名称
+        "bank_sub_name": ""//银行代扣用开户支行名称
+      },
+   "contacts":[
+      {
+        "type":1,//1:联系人 2:共同承租人 3:担保人
+        "contact_rela":"",//MA(配偶)/PA(父母)/BR(兄弟)/SI(姐妹)/ES(其他)
+        "contact_name":"",//联系人姓名
+        "contact_mobile":"",//联系人手机号
+        "contact_idno":"",//联系人证件号码
+        "contact_addr":"",//联系人地址
+        "contact_bank_card_no":"",//银行卡号
+      }
+  ]
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
 
 
 
@@ -2665,9 +2856,9 @@ response: success
    "sales": {
         "staff_id": 44,						//销售id
         "staff_name": "曾小小",			  //销售名称
-        "avatar": "",					     //头像
-        "phone": "18111674220",              //手机号
-        "shop_name": "奔腾一汽"				  //店铺名称
+        "avatar": "",					    //头像
+        "phone": "18111674220",             //手机号
+        "shop_name": "奔腾一汽"				 //店铺名称
     },
   "schema":{
   
@@ -2705,7 +2896,7 @@ response: success
     // 运营成本费加融
     
     "reserve_profit":"",                  	// 预留利润
-    "vehicle_license_regist":"",            // 上牌费
+    "vehicle_license_regist":"",            // 上牌费，不用于显示给销售的上牌费
     "open_shop_subsidy":"",               	// 建店补贴
     "marketing_reward":"",                	// 营销奖励
     
@@ -2748,7 +2939,8 @@ response: success
 	"interest_total_for_show":"",           // 48期利息总额
 	"rate_for_show":"",                     // 48期结算利率（月）
 	"rate_include_profit_for_show":"",      // 加融后显示利率（月）
-	"rate_addition_for_show":""             // 利率提高
+	"rate_addition_for_show":"",            // 利率提高
+    "vehicle_license_regist":""				// 显示给车商看到的上牌服务费，不同于真正计算的上牌服务费
   }
 }
 ```
@@ -2887,7 +3079,7 @@ response: success
     // 运营成本费加融
     
     "reserve_profit":"",                  	// 预留利润
-    "vehicle_license_regist":"",            // 上牌费
+    "vehicle_license_regist":"",            // 上牌费，不同于直接显示给车商的费用
     "open_shop_subsidy":"",               	// 建店补贴
     "marketing_reward":"",                	// 营销奖励
     
@@ -2930,7 +3122,8 @@ response: success
 	"interest_total_for_show":"",           // 48期利息总额
 	"rate_for_show":"",                     // 48期结算利率（月）
 	"rate_include_profit_for_show":"",      // 加融后显示利率（月）
-	"rate_addition_for_show":""             // 利率提高
+	"rate_addition_for_show":"",            // 利率提高
+    "vehicle_license_regist":""				// 显示给车商看到的上牌服务费，不同于真正计算的上牌服务费
   }
 }
 ```
