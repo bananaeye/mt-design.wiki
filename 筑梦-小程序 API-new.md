@@ -1923,7 +1923,8 @@ get-request: /v1/partner/threads
   	"start_time":"", // 0000-00-00 00:00:00
   	"end_time":"",
   	"thread_type":"", //0线索 1客户
-	"give_back_times":2, // <=该数值
+  	"is_new":"1",  //是否是新线索 
+	"give_back_times":2, // <=该数值 最小为1 
   	"intention_level":"", //意向等级
   	"status":""  //状态 living deal closed
 }
@@ -2550,6 +2551,39 @@ response: success
       "...":"..."
     }
   ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 8、客户图片上传(梦想车)
+
+ get-request: /v1/:client/customs/auth/upload_credit_pic
+
+```json
+{
+  "file":"",
+  "type_name":"",//bank_card_photo,id_card_photo,id_card_back_photo,driver_license_photo,residence_permit_photo,credit_report_photo,bank_water_photo_1,bank_water_photo_2,bank_water_photo_3
+  "wxxid":"",
+    "credit_info_id":"",//信用登记 id
+    "audit_id":"" //审核di
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "bank_card_photo": "\\uploads\\11\\bank_card_photo\\2018-02-23\\6a0e35a34afb87406b8001b6a3a03409.jpg",
+    "mcb_bank_card_photo": ""
 }
 ```
 
