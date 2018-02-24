@@ -2759,8 +2759,7 @@ response: error
         "contact_rela":"",//MA(配偶)/PA(父母)/BR(兄弟)/SI(姐妹)/ES(其他)
         "contact_name":"",//联系人姓名
         "contact_mobile":"",//联系人手机号
-        "contact_idno":"",//联系人证件号码
-        "contact_addr":"",//联系人地址
+        "contact_idno":"",//联系人证件号码 
         "contact_bank_card_no":"",//银行卡号
       }
   ]
