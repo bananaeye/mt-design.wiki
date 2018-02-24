@@ -2645,7 +2645,7 @@ response: error
   "file":"",
   "type_name":"",//bank_card_photo,id_card_photo,id_card_back_photo,driver_license_photo,residence_permit_photo,credit_report_photo,bank_water_photo_1,bank_water_photo_2,bank_water_photo_3
     "credit_info_id":"",//信用登记 id
-    "audit_id":"" //审核di
+    "schema_id":"" //审核di
 }
 ```
 
