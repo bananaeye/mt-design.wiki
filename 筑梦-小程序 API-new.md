@@ -114,7 +114,7 @@ get-request: /v1/partner/shops
   	"size":"20",
   	"start_time":"", //0000-00-00 00-00-00
   	"end_time":"",
-  	"keyword":"",//城市、店铺名、店长名或手机
+  	"keyword":""//城市、店铺名、店长名或手机
 }
 ```
 
@@ -2089,7 +2089,7 @@ response: success
 
 ```json
 {
-    "result": "ok",
+    "result": "ok"
 }
 ```
 
@@ -4280,9 +4280,33 @@ response: error
 }
 ```
 
+### 8、关闭铭车帮订单
 
+post-request: v1/:client/tools/mcb/close_order
 
+```json
+{
+  "audit_schemas_id":"", //审核方案id
+  "reason":"" //关闭原因
+}
+```
 
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
 
 ## 十五、跟进
 
