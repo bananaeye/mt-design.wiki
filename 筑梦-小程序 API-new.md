@@ -2638,13 +2638,12 @@ response: error
 
 ### 8、客户图片上传(梦想车)
 
- get-request: /v1/:client/customs/auth/upload_credit_pic
+ post-request: /v1/:client/customs/auth/upload_credit_pic
 
 ```json
 {
   "file":"",
   "type_name":"",//bank_card_photo,id_card_photo,id_card_back_photo,driver_license_photo,residence_permit_photo,credit_report_photo,bank_water_photo_1,bank_water_photo_2,bank_water_photo_3
-  "wxxid":"",
     "credit_info_id":"",//信用登记 id
     "audit_id":"" //审核di
 }
