@@ -4223,6 +4223,68 @@ response: error
 
 
 
+### 6、送审
+
+post-request: v1/:client/tools/forreview
+
+```json
+{
+	"token":"",  	
+  	"audit_schemas_id":"" //审核表id
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
+
+
+### 7、修改金额方案
+
+post-request: v1/:client/tools/financial_plan_info
+
+```json
+{
+	"token":"",  	
+  	"schema_id":"" //方案id
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+}
+```
+
+response: error
+
+```json
+{
+  	"result":"fail",
+  	"message":""
+}
+```
+
+
+
+
+
 ## 十五、跟进
 
 ### 1、删除跟进记录
