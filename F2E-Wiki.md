@@ -11,6 +11,9 @@ http://es6.ruanyifeng.com/
 https://developer.mozilla.org/bm/docs/Web/JavaScript
 
 # 异步问题
+理解generator, yield, next
+
+https://www.liaoxuefeng.com/wiki/0014316089557264a6b348958f449949df42a6d3a2e542c000/0014317799226173f45ce40636141b6abc8424e12b5fb27000
 
 event loop : 
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/EventLoop
