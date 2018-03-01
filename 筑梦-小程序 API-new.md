@@ -2547,7 +2547,12 @@ response: success
   "name":"",
   "avatar":"",
   "phone":"",
-  "intentional_vehicle":{
+   "shop_name":"",//店铺名称
+    "sales_name":"",//销售名称
+    "sales_phone":"",//销售电话
+    "model_name":"",//意向车型
+    "demand":"",//客户需求
+    "intentional_vehicle":{
     "model_id":"",
     "model_name":""
   },
