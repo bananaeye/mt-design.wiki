@@ -2766,6 +2766,23 @@ response: error
         "contact_mobile":"",//联系人手机号
         "contact_idno":"",//联系人证件号码 
         "contact_bank_card_no":"",//银行卡号
+      }，
+        {
+        "type":2,//1:联系人 2:共同承租人 3:担保人
+        "contact_rela":"",//MA(配偶)/PA(父母)/BR(兄弟)/SI(姐妹)/ES(其他)
+        "contact_name":"",//联系人姓名
+        "contact_mobile":"",//联系人手机号
+        "contact_idno":"",//联系人证件号码 
+        "contact_bank_card_no":"",//银行卡号
+        "mcb_id_card_photo": null,//铭车绑身份证正面
+        "mcb_id_card_back_photo": null,//身份证反面
+        "mcb_bank_card_photo": null,//银行卡照片
+        "mcb_driver_license_photo": null,//驾照
+        "mcb_residence_permit_photo": null,//居住证照片
+        "mcb_credit_report_photo": null,//征信报告
+        "mcb_bank_water_photo_1": null,//银行流水
+        "mcb_bank_water_photo_2": null,//银行流水
+        "mcb_bank_water_photo_3": null,//银行流水
       }
   ]
 }
