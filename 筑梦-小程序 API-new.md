@@ -2300,7 +2300,8 @@ response: success
       "sales_id":"",
       "sales_name":"",
       "last_update":"",
-      "last_message":""
+      "last_message":"",
+      "clue_source":"",//客户来源 'in-store','wechat','activity','expansion'
     },
     {
       "...":"..."
@@ -2353,7 +2354,8 @@ response: success
       "intentional_vehicle":"",
       "sales_id":"",
       "last_update":"",
-      "last_message":""
+      "last_message":"",
+         "clue_source":"",//客户来源 'in-store','wechat','activity','expansion'
     },
     {
       "...":"..."
@@ -2554,7 +2556,8 @@ response: success
     "demand":"",//客户需求
     "intentional_vehicle":{
     "model_id":"",
-    "model_name":""
+    "model_name":"",
+    "create_time","",//线索创建时间
   },
   "schema_id":"",
   "is_schema_computed":"",
