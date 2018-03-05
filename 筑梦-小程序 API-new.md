@@ -192,6 +192,8 @@ get-request: /v1/partner/shops
   	"order":"id",//排序字段
   	"sort":"desc",//asc:升序；desc:降序
   	"keyword":""//城市、店铺名、店长名或手机
+  	"order":""//排序字段
+  	"sort":""//asc:升序；desc:降序
 }
 
 ```
@@ -1971,9 +1973,11 @@ get-request: /v1/xapp/threads
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
 	"shop_ids":[36, 37],
-    "for_give_back":"0", // 0-new thread, 1-give back thread
-	"page_index":0,
-	"page_size":20
+    "for_give_back":"0", // 0新线索, 1返还线索
+	"page":1,
+	"size":20,
+	"order":"",//排序字段
+	"sort":""//asc:升序；desc:降序
 }
 ```
 
@@ -2022,23 +2026,26 @@ response: error
 
 
 
-### 3、线索(客户)列表(partner)
+### 3、线索(客户)列表(op)
 
 get-request: /v1/partner/threads
 
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"agency_id":"",//用户id
 	"shop_id":36,
 	"page":1,
 	"size":10,
   	"start_time":"", // 0000-00-00 00:00:00
   	"end_time":"",
-  	"thread_type":"", //0线索 1客户
+  	"thread_type":"", //0线索 1客户 默认:线索
   	"is_new":"1",  //是否是新线索 
 	"give_back_times":2, // <=该数值 最小为1 
   	"intention_level":"", //意向等级
-  	"status":""  //状态 living deal closed
+  	"status":"",  //状态 living deal closed
+    "order":"",//排序字段
+    "sort":""//asc:升序；desc:降序
 }
 ```
 
