@@ -4376,9 +4376,6 @@ response: error
 ```
 
 
-
-
-
 ## 十六、合作商
 
 ###1、合作商列表
@@ -4457,5 +4454,42 @@ response: error
   "result":"fail",
   "message":""
 }
+```
+
+## 十七、方案联系人
+
+###图片上传
+
+post-request:  :version/:client/contacts/pic/upload
+
+```json
+
+{
+  "type_name":"bank_card_photo", //图片类型名称
+  "audit_schemas_id":38 //审核方案ID
+}
+
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "type_name": "bank_card_photo",
+    "photo_url": "",
+    "mcb_photo_url": ""
+}
+```
+
+response: error
+
+```json
+
+{
+  "result":"fail",
+  "message":""
+}
+
 ```
 
