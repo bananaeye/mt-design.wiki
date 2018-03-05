@@ -1,3 +1,5 @@
+
+
 # 筑梦-小程序 API
 
 
@@ -4472,6 +4474,211 @@ response: success
         },
     	......
     ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+## 十七、代理商
+
+### 1、代理商详情
+
+get-request:  /v1/:client/agencies/:id
+
+```json
+{	
+  	"id":"",//
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok", 
+    "phone":"", //手机号
+	"name":"", //代理商名
+	"contact_name":"", //联系人姓名
+	"password:"", //密码
+	"address":"", //地区
+	"type":"", //代理商类型
+    "shops_number":""//店铺数量
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 2、代理商列表
+
+get-request:  /v1/:client/agencies
+
+```json
+{
+  	"page":"",
+  	"size":"",
+ 	"keyword":"",//姓名，电话
+    "order":"",//排序字段
+    "sort":"",//asc:升序；desc:降序
+}
+```
+
+response: success
+
+```json
+{
+     "result": "ok",
+     "meta":{
+        "page":"",
+		"size":"",
+		"total:"",
+     }
+    "models":[{
+    	"phone":"", //手机号
+		"name":"", //代理商名
+		"contact_name":"", //联系人姓名
+		"password:"", //密码
+		"address":"", //地区
+		"type":"", //代理商类型
+    	"shops_number":""//店铺数量
+	}]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 3、添加代理商
+
+post-request:  /v1/:client/agencies
+
+```json
+{
+    "phone":"", //手机号
+    "name":"", //代理商名
+    "contact_name":"", //联系人姓名
+    "password:"", //密码
+    "address":"", //地区
+    "type":"", //代理商类型
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"   
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 4、修改代理商
+
+post-request:  /v1/:client/agencies/:id
+
+```json
+{
+    "id":""//id
+    "phone":"", //手机号
+    "name":"", //代理商名
+    "contact_name":"", //联系人姓名
+    "address":"", //地区
+    "type":"", //代理商类型
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"   
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 5、删除代理商
+
+delete-request:  /v1/:client/agencies/:id
+
+```json
+{
+    "id":""//id
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"   
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 6、重置代理商密码
+
+post-request:  /v1/:client/agencies/repassword/:id
+
+```json
+{
+    "id":""//id
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"   
 }
 ```
 
