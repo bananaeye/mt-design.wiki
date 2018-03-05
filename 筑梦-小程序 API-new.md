@@ -3318,7 +3318,8 @@ get-request:  /v1/:client/schemas/audited
   	"status":"",  // auditing_1st / auditing_2nd / pass / reject
 	"wxxid":"11",
 	"shop_id":"",
-	"keyword":""  //销售人员名称/客户名称/渠道名
+	"keyword":"",  //销售人员名称/客户名称/渠道名
+    "agency_id":""，//代理商id；无此字段或者为0,表示全部
 }
 ```
 
@@ -3344,7 +3345,8 @@ response: success
             "shop_name": "奔腾一汽",
             "first_payment": "27200",
             "month_supply_1st_year": "9739",
-            "status_name": "待审核"
+            "status_name": "待审核",
+            "sales_name":"",//销售姓名
         },
 	......
     ]
@@ -4618,6 +4620,7 @@ response: success
 		"total:"",
      }
     "models":[{
+    	"id":"",
     	"phone":"", //手机号
 		"name":"", //代理商名
 		"contact_name":"", //联系人姓名
@@ -4795,3 +4798,4 @@ response: error
   "result":"fail",
   "message":""
 }
+```
