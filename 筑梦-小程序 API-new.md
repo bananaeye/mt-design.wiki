@@ -71,7 +71,7 @@ response: error
 
 
 
-### 2、运营平台登录
+### 2、后台用户/代理商登录
 
 post-request: /v1/op/login
 
@@ -87,7 +87,78 @@ response: success
 ```json
 {
   "result":"ok",
-  "token":""
+  "token":"",
+  "id":"",
+  "type": "manager",
+  "base_access": 1,
+  "shop_management": 1,
+  "schema_management": 1,
+  "order_management": 1,
+  "storage_management": 1,
+  "shop_ids":["1", "2"]		// Field appear when `type` is 'agency'
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 3、后台用户/代理商修改密码
+
+post-request: /v1/op/modify_password
+
+```json
+{
+  "token":"",
+  "id":"",
+  "require_reset":"",	// If set, 'old_password' and 'new_password' will be ignore
+  "old_password":"",
+  "new_password":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 4、后台用户/代理商登出
+
+post-request: /v1/op/login_out
+
+```json
+{
+  "token":"",
+  "id":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
 }
 ```
 
@@ -3940,13 +4011,12 @@ response: success
     "result": "ok",
     "id": 1,
     "username": "admin",
-    "phone": "0",
+    "type": "manager",
     "base_access": 1,
-    "schema_audit": 1,
-    "user_management": 1,
+    "shop_management": 1,
+    "schema_management": 1,
     "order_management": 1,
-    "storage_management": 1,
-    "status": "enable"  //enable 启用    disable 关闭
+    "storage_management": 1
 }
 ```
 
