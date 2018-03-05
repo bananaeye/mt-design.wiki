@@ -71,7 +71,7 @@ response: error
 
 
 
-### 2、运营平台登录
+### 2、后台用户/代理商登录
 
 post-request: /v1/op/login
 
@@ -87,7 +87,78 @@ response: success
 ```json
 {
   "result":"ok",
-  "token":""
+  "token":"",
+  "id":"",
+  "type": "manager",
+  "base_access": 1,
+  "shop_management": 1,
+  "schema_management": 1,
+  "order_management": 1,
+  "storage_management": 1,
+  "shop_ids":["1", "2"]		// Field appear when `type` is 'agency'
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 3、后台用户/代理商修改密码
+
+post-request: /v1/op/modify_password
+
+```json
+{
+  "token":"",
+  "id":"",
+  "require_reset":"",	// If set, 'old_password' and 'new_password' will be ignore
+  "old_password":"",
+  "new_password":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 4、后台用户/代理商登出
+
+post-request: /v1/op/login_out
+
+```json
+{
+  "token":"",
+  "id":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
 }
 ```
 
@@ -2300,7 +2371,8 @@ response: success
       "sales_id":"",
       "sales_name":"",
       "last_update":"",
-      "last_message":""
+      "last_message":"",
+      "clue_source":"",//客户来源 'in-store','wechat','activity','expansion'
     },
     {
       "...":"..."
@@ -2353,7 +2425,8 @@ response: success
       "intentional_vehicle":"",
       "sales_id":"",
       "last_update":"",
-      "last_message":""
+      "last_message":"",
+         "clue_source":"",//客户来源 'in-store','wechat','activity','expansion'
     },
     {
       "...":"..."
@@ -2547,9 +2620,15 @@ response: success
   "name":"",
   "avatar":"",
   "phone":"",
-  "intentional_vehicle":{
+   "shop_name":"",//店铺名称
+    "sales_name":"",//销售名称
+    "sales_phone":"",//销售电话
+    "model_name":"",//意向车型
+    "demand":"",//客户需求
+    "intentional_vehicle":{
     "model_id":"",
-    "model_name":""
+    "model_name":"",
+    "create_time","",//线索创建时间
   },
   "schema_id":"",
   "is_schema_computed":"",
@@ -2761,6 +2840,23 @@ response: error
         "contact_mobile":"",//联系人手机号
         "contact_idno":"",//联系人证件号码 
         "contact_bank_card_no":"",//银行卡号
+      }，
+        {
+        "type":2,//1:联系人 2:共同承租人 3:担保人
+        "contact_rela":"",//MA(配偶)/PA(父母)/BR(兄弟)/SI(姐妹)/ES(其他)
+        "contact_name":"",//联系人姓名
+        "contact_mobile":"",//联系人手机号
+        "contact_idno":"",//联系人证件号码 
+        "contact_bank_card_no":"",//银行卡号
+        "mcb_id_card_photo": null,//铭车绑身份证正面
+        "mcb_id_card_back_photo": null,//身份证反面
+        "mcb_bank_card_photo": null,//银行卡照片
+        "mcb_driver_license_photo": null,//驾照
+        "mcb_residence_permit_photo": null,//居住证照片
+        "mcb_credit_report_photo": null,//征信报告
+        "mcb_bank_water_photo_1": null,//银行流水
+        "mcb_bank_water_photo_2": null,//银行流水
+        "mcb_bank_water_photo_3": null,//银行流水
       }
   ]
 }
@@ -3915,13 +4011,12 @@ response: success
     "result": "ok",
     "id": 1,
     "username": "admin",
-    "phone": "0",
+    "type": "manager",
     "base_access": 1,
-    "schema_audit": 1,
-    "user_management": 1,
+    "shop_management": 1,
+    "schema_management": 1,
     "order_management": 1,
-    "storage_management": 1,
-    "status": "enable"  //enable 启用    disable 关闭
+    "storage_management": 1
 }
 ```
 
