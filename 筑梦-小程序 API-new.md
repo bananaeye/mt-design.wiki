@@ -180,13 +180,18 @@ response: error
 get-request: /v1/partner/shops
 
 ```json
+
 {
 	"page":"1",
   	"size":"20",
+  	"agency_id":"" //用户id
   	"start_time":"", //0000-00-00 00-00-00
   	"end_time":"",
+  	"order":"id",//排序字段
+  	"sort":"desc",//asc:升序；desc:降序
   	"keyword":""//城市、店铺名、店长名或手机
 }
+
 ```
 
 response: success
