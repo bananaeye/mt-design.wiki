@@ -73,7 +73,7 @@ response: error
 
 
 
-### 2、运营平台登录
+### 2、后台用户/代理商登录
 
 post-request: /v1/op/login
 
@@ -89,7 +89,78 @@ response: success
 ```json
 {
   "result":"ok",
-  "token":""
+  "token":"",
+  "id":"",
+  "type": "manager",
+  "base_access": 1,
+  "shop_management": 1,
+  "schema_management": 1,
+  "order_management": 1,
+  "storage_management": 1,
+  "shop_ids":["1", "2"]		// Field appear when `type` is 'agency'
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 3、后台用户/代理商修改密码
+
+post-request: /v1/op/modify_password
+
+```json
+{
+  "token":"",
+  "id":"",
+  "require_reset":"",	// If set, 'old_password' and 'new_password' will be ignore
+  "old_password":"",
+  "new_password":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 4、后台用户/代理商登出
+
+post-request: /v1/op/login_out
+
+```json
+{
+  "token":"",
+  "id":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
 }
 ```
 
@@ -3942,13 +4013,12 @@ response: success
     "result": "ok",
     "id": 1,
     "username": "admin",
-    "phone": "0",
+    "type": "manager",
     "base_access": 1,
-    "schema_audit": 1,
-    "user_management": 1,
+    "shop_management": 1,
+    "schema_management": 1,
     "order_management": 1,
-    "storage_management": 1,
-    "status": "enable"  //enable 启用    disable 关闭
+    "storage_management": 1
 }
 ```
 
@@ -4403,9 +4473,6 @@ response: error
 ```
 
 
-
-
-
 ## 十六、合作商
 
 ###1、合作商列表
@@ -4618,13 +4685,15 @@ post-request:  /v1/:client/agencies/:id
     "address":"", //地区
     "type":"", //代理商类型
 }
+
 ```
 
 response: success
 
 ```json
 {
-    "result": "ok"   
+
+    "result": "ok"  
 }
 ```
 
@@ -4691,3 +4760,38 @@ response: error
 }
 ```
 
+
+## 十八、方案联系人
+
+###图片上传
+
+post-request:  :version/:client/contacts/pic/upload
+
+```json
+
+{
+  "type_name":"bank_card_photo", //图片类型名称
+  "audit_schemas_id":38 //审核方案ID
+}
+
+```
+
+response: success
+
+```json
+{
+
+     "result": "ok",
+    "type_name": "bank_card_photo",
+    "photo_url": "",
+    "mcb_photo_url": ""
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
