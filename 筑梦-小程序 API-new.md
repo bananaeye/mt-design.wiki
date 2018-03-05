@@ -1,3 +1,5 @@
+
+
 # 筑梦-小程序 API
 
 
@@ -3321,7 +3323,8 @@ get-request:  /v1/:client/schemas/audited
   	"status":"",  // auditing_1st / auditing_2nd / pass / reject
 	"wxxid":"11",
 	"shop_id":"",
-	"keyword":""  //销售人员名称/客户名称/渠道名
+	"keyword":"",  //销售人员名称/客户名称/渠道名
+    "agency_id":""，//代理商id；无此字段或者为0,表示全部
 }
 ```
 
@@ -3347,7 +3350,8 @@ response: success
             "shop_name": "奔腾一汽",
             "first_payment": "27200",
             "month_supply_1st_year": "9739",
-            "status_name": "待审核"
+            "status_name": "待审核",
+            "sales_name":"",//销售姓名
         },
 	......
     ]
@@ -4556,7 +4560,216 @@ response: error
 }
 ```
 
-## 十七、方案联系人
+
+
+## 十七、代理商
+
+### 1、代理商详情
+
+get-request:  /v1/:client/agencies/:id
+
+```json
+{	
+  	"id":"",//
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok", 
+    "phone":"", //手机号
+	"name":"", //代理商名
+	"contact_name":"", //联系人姓名
+	"password:"", //密码
+	"address":"", //地区
+	"type":"", //代理商类型
+    "shops_number":""//店铺数量
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 2、代理商列表
+
+get-request:  /v1/:client/agencies
+
+```json
+{
+  	"page":"",
+  	"size":"",
+ 	"keyword":"",//姓名，电话
+    "order":"",//排序字段
+    "sort":"",//asc:升序；desc:降序
+}
+```
+
+response: success
+
+```json
+{
+     "result": "ok",
+     "meta":{
+        "page":"",
+		"size":"",
+		"total:"",
+     }
+    "models":[{
+    	"id":"",
+    	"phone":"", //手机号
+		"name":"", //代理商名
+		"contact_name":"", //联系人姓名
+		"password:"", //密码
+		"address":"", //地区
+		"type":"", //代理商类型
+    	"shops_number":""//店铺数量
+	}]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+### 3、添加代理商
+
+post-request:  /v1/:client/agencies
+
+```json
+{
+    "phone":"", //手机号
+    "name":"", //代理商名
+    "contact_name":"", //联系人姓名
+    "password:"", //密码
+    "address":"", //地区
+    "type":"", //代理商类型
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"   
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 4、修改代理商
+
+post-request:  /v1/:client/agencies/:id
+
+```json
+{
+    "id":""//id
+    "phone":"", //手机号
+    "name":"", //代理商名
+    "contact_name":"", //联系人姓名
+    "address":"", //地区
+    "type":"", //代理商类型
+}
+
+```
+
+response: success
+
+```json
+{
+
+    "result": "ok"  
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 5、删除代理商
+
+delete-request:  /v1/:client/agencies/:id
+
+```json
+{
+    "id":""//id
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"   
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 6、重置代理商密码
+
+post-request:  /v1/:client/agencies/repassword/:id
+
+```json
+{
+    "id":""//id
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"   
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+## 十八、方案联系人
 
 ###图片上传
 
@@ -4575,7 +4788,8 @@ response: success
 
 ```json
 {
-    "result": "ok",
+
+     "result": "ok",
     "type_name": "bank_card_photo",
     "photo_url": "",
     "mcb_photo_url": ""
@@ -4585,11 +4799,8 @@ response: success
 response: error
 
 ```json
-
 {
   "result":"fail",
   "message":""
 }
-
 ```
-
