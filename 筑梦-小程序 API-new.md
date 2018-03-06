@@ -3872,93 +3872,32 @@ response error:
 
 ## 十二、订单
 
-### 1、成交记录(partner)
-
-get-request: /v1/partner/orders
-
-```json
-{
-	"page":"",
-  	"size":"",
-  	"first_payment_accept":"", //是否收取首付(目前为判定订单是否成功状态 1是 0否)
-  	"shop_id":"",
-  	"start_time":"", //0000-00-00 00:00:00
-  	"end_time":"",
-  	"keyword":"03cd0f9bf3fd705731b731af6d063b02"// 店铺名称/客户姓名/客户电话/意向车型模糊搜索
-}
-```
-
-response: success
-
-```json
-{
-    "result": "ok",
-    "meta": {
-        "page": 1,
-        "size": 20,
-        "total": 7
-    },
-    "models": [
-        {
-            "id": 8,
-            "wxxid": 11,
-            "shop_id": 39,
-            "sales_id": 51,
-            "thread_id": 0,
-            "audit_schema_id": 9,
-            "wxapp_name": "梦想车_筑梦",
-            "shop_name": "福特4s店",
-            "model_name": "2017款 奥迪A3 Sportback 35 TFSI 时尚型",
-            "first_payment": "21260",
-            "month_supply_1st_year": "0",
-            "sales_price": "180000",
-            "sales_name": "肖俐",
-            "sales_phone": "17313029653",
-            "thread_name": "周杰伦",
-            "thread_phone": "18625250233",
-            "create_time": "2018-01-12 11:45:00",
-            "service_charge_accept": 0,
-            "service_charge_accept_time": "2018-01-12 11:45:00",
-            "first_payment_accept": 0,
-            "first_payment_accept_time": null,
-            "thread_avatar": null
-        },
-		......
-    ]
-}
-```
-
-response: error
-
-```json
- "result": "fail",
-    "message": "信息匹配有误",
-    "details": [
-        "第2行未查找到匹配店铺!",
-        "第2行未查找到匹配仓库!",
-        "第3行未查找到匹配店铺!",
-        "第3行未查找到匹配仓库!",
-        "第4行未查找到匹配店铺!",
-        "第4行未查找到匹配仓库!",
-        "第5行未查找到匹配店铺!",
-        "第5行未查找到匹配仓库!"
-    ]
-```
-
-
-
-###2、成交记录(op)
+###2、订单列表(op)
 
 get-request: /v1/op/orders
 
 ```json
 {
-  	"token":"",
+    "agency_id":"",//代理商id
+    "shop_id":"",//店铺id
 	"page":"",
-  	"status":"", //normal正常  service_payment已交服务费   first_payment已交首付
-  	"keyword":"", //客户姓名 销售顾问姓名
-  	"wxxid":"",  
-  	"shop_id":"",
+	"size":"",
+    "start_time":"",//开始时间 默认0000-00-00 00:00:00
+    "end_time":"",//结束时间  默认当前时间
+  	"keyword":"", //店铺名称 汽车名称 客户姓名 客户电话
+  	"order":"",//排序字段
+  	"sort":"",//asc:升序；desc:降序
+    "status":""
+    //状态
+    //审核通过（待收服务费）	audit_pass
+    //待收首付（收到服务费）	wait_first_payment
+    //待采车				wait_purchasing
+    //待付运（待发车）		wait_shipment
+    //运输中				in_transit
+    //待交车				wait_handover
+    //交易完成				deal
+    //交易关闭				closed
+  
 }
 ```
 
@@ -3974,22 +3913,31 @@ response: success
     },
     "models": [
         {
-            "id": 2,
-            "wxxid": 11,
-            "shop_id": 32,
-            "sales_id": 44,
-            "audit_schema_id": 4,
-            "shop_name": "奔腾一汽",
-            "model_name": "2017款 奔驰C级 改款 C180L 动感型运动版",
-            "first_payment": null,
-            "sales_price": "280000",
-            "sales_name": "曾小小",
-            "sales_phone": "18111674220",
-            "thread_name": "",
-            "thread_phone": "",
-            "create_time": "2018-01-08 17:35:15",
-            "\r\ndeal_time": "0000-00-00 00:00:00",
-            "status": "normal"
+            "id": 28,
+            "wxxid": 37,
+            "shop_id": 91,
+            "sales_id": 128,
+            "thread_id": 570,
+            "audit_schema_id": 38,
+            "wxapp_name": "猫图梦享车",
+            "shop_name": "北京第一店",
+            "model_name": "2017款 卡罗拉 改款 1.2T 手动GL",
+            "first_payment": "11000",
+            "month_supply_1st_year": "4981",
+            "invoice_price": "90000",
+            "sales_name": "赖店长",
+            "sales_phone": "18628280866",
+            "thread_name": "周杰伦",
+            "thread_phone": "18313132323",
+            "create_time": "2018-02-26 10:00:20",
+            "service_charge_accept": 0,
+            "service_charge_accept_time": null,
+            "first_payment_accept": 0,
+            "first_payment_accept_time": null,
+            "last_update": null,
+            "status": "audit_pass",
+            "thread_avatar": null,
+            "agency_name": null
         },
  		......
     ]
