@@ -185,7 +185,7 @@ get-request: /v1/partner/shops
 {
 	"page":"1",
   	"size":"20",
-  	"agency_id":"",//用户id
+  	"agency_id":"",//合作商id 未分配:none_agencies
   	"start_time":"", //开始时间 0000-00-00 00-00-00
   	"end_time":"",//结束时间
   	"address":"",//城市名
