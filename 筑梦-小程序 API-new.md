@@ -1903,6 +1903,49 @@ response: error
 
 
 
+### 10、代理商统计
+
+get-request: /v1/xapp/statistics/agencies
+
+```json
+{
+	 "time_type":1, //1七天 2 十五天 3 三十天月
+  	 "agency_id":""，//代理商id；无此字段或者为0,表示全部
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "meta":{
+        "page":"",
+		"size":"",
+		"total:"",
+     },
+    "models":[{
+        "shop_name":"",  //店铺名
+        "sales_number:"", //销售顾问数
+        "customs_number //当前客户数
+        "orders_number":"", //成交订单数
+        "orders_deal_total":"", //成交额
+        "customs_following_numbers":"", //跟进次数
+    }]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
 ## 七、线索
 
 ###1、线索详情
@@ -3947,6 +3990,7 @@ get-request: /v1/op/orders
   	"keyword":"", //客户姓名 销售顾问姓名
   	"wxxid":"",  
   	"shop_id":"",
+     "agency_id":""，//代理商id；无此字段或者为0,表示全部
 }
 ```
 
@@ -3977,7 +4021,8 @@ response: success
             "thread_phone": "",
             "create_time": "2018-01-08 17:35:15",
             "\r\ndeal_time": "0000-00-00 00:00:00",
-            "status": "normal"
+            "status": "normal",
+            "agency_name":"",//代理商名称
         },
  		......
     ]
@@ -4014,8 +4059,9 @@ response: success
 {
     "result": "ok",
     "id": 1,
-    "username": "admin",
+    "username": "admin",//账号（原手机号）
     "type": "manager",
+    "nickname":"",//昵称    
     "base_access": 1,
     "shop_management": 1,
     "schema_management": 1,
@@ -4041,9 +4087,9 @@ post-request: /v1/op/users
 {
   "token":"",
   "id":""//有为跟新 无为添加
-  "username":"",
+  "username":"",//账号（原手机号）
   "password":"",//MD5 加密后
-  "phone":"",
+  "nickname":"",//昵称
   "base_access":0,//基础权限
   "schema_audit":1,//审核权限
   "user_management":1,//用户管理
@@ -4579,7 +4625,7 @@ response: success
 	"contact_name":"", //联系人姓名
 	"password:"", //密码
 	"address":"", //地区
-	"type":"", //代理商类型
+	"type":"", //代理商类型 （Individual:个人代理 、city：城市独立代理、direct：直营代理）
     "shops_number":""//店铺数量
 }
 ```
