@@ -182,13 +182,20 @@ response: error
 get-request: /v1/partner/shops
 
 ```json
+
 {
 	"page":"1",
   	"size":"20",
+  	"agency_id":"" //用户id
   	"start_time":"", //0000-00-00 00-00-00
   	"end_time":"",
+  	"order":"id",//排序字段
+  	"sort":"desc",//asc:升序；desc:降序
   	"keyword":""//城市、店铺名、店长名或手机
+  	"order":""//排序字段
+  	"sort":""//asc:升序；desc:降序
 }
+
 ```
 
 response: success
@@ -2009,9 +2016,11 @@ get-request: /v1/xapp/threads
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
 	"shop_ids":[36, 37],
-    "for_give_back":"0", // 0-new thread, 1-give back thread
-	"page_index":0,
-	"page_size":20
+    "for_give_back":"0", // 0新线索, 1返还线索
+	"page":1,
+	"size":20,
+	"order":"",//排序字段
+	"sort":""//asc:升序；desc:降序
 }
 ```
 
@@ -2060,23 +2069,26 @@ response: error
 
 
 
-### 3、线索(客户)列表(partner)
+### 3、线索(客户)列表(op)
 
 get-request: /v1/partner/threads
 
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"agency_id":"",//用户id
 	"shop_id":36,
 	"page":1,
 	"size":10,
   	"start_time":"", // 0000-00-00 00:00:00
   	"end_time":"",
-  	"thread_type":"", //0线索 1客户
+  	"thread_type":"", //0线索 1客户 默认:线索
   	"is_new":"1",  //是否是新线索 
 	"give_back_times":2, // <=该数值 最小为1 
   	"intention_level":"", //意向等级
-  	"status":""  //状态 living deal closed
+  	"status":"",  //状态 living deal closed
+    "order":"",//排序字段
+    "sort":""//asc:升序；desc:降序
 }
 ```
 
@@ -3903,19 +3915,32 @@ response error:
 
 ## 十二、订单
 
-### 1、成交记录(partner)
+###2、订单列表(op)
 
-get-request: /v1/partner/orders
+get-request: /v1/op/orders
 
 ```json
 {
+    "agency_id":"",//代理商id
+    "shop_id":"",//店铺id
 	"page":"",
-  	"size":"",
-  	"first_payment_accept":"", //是否收取首付(目前为判定订单是否成功状态 1是 0否)
-  	"shop_id":"",
-  	"start_time":"", //0000-00-00 00:00:00
-  	"end_time":"",
-  	"keyword":"03cd0f9bf3fd705731b731af6d063b02"// 店铺名称/客户姓名/客户电话/意向车型模糊搜索
+	"size":"",
+    "start_time":"",//开始时间 默认0000-00-00 00:00:00
+    "end_time":"",//结束时间  默认当前时间
+  	"keyword":"", //店铺名称 汽车名称 客户姓名 客户电话
+  	"order":"",//排序字段
+  	"sort":"",//asc:升序；desc:降序
+    "status":""
+    //状态
+    //审核通过（待收服务费）	audit_pass
+    //待收首付（收到服务费）	wait_first_payment
+    //待采车				wait_purchasing
+    //待付运（待发车）		wait_shipment
+    //运输中				in_transit
+    //待交车				wait_handover
+    //交易完成				deal
+    //交易关闭				closed
+  
 }
 ```
 
@@ -3927,29 +3952,29 @@ response: success
     "meta": {
         "page": 1,
         "size": 20,
-        "total": 7
+        "total": 2
     },
     "models": [
         {
-            "id": 8,
-            "wxxid": 11,
-            "shop_id": 39,
-            "sales_id": 51,
-            "thread_id": 0,
-            "audit_schema_id": 9,
-            "wxapp_name": "梦想车_筑梦",
-            "shop_name": "福特4s店",
-            "model_name": "2017款 奥迪A3 Sportback 35 TFSI 时尚型",
-            "first_payment": "21260",
-            "month_supply_1st_year": "0",
-            "sales_price": "180000",
-            "sales_name": "肖俐",
-            "sales_phone": "17313029653",
+            "id": 28,
+            "wxxid": 37,
+            "shop_id": 91,
+            "sales_id": 128,
+            "thread_id": 570,
+            "audit_schema_id": 38,
+            "wxapp_name": "猫图梦享车",
+            "shop_name": "北京第一店",
+            "model_name": "2017款 卡罗拉 改款 1.2T 手动GL",
+            "first_payment": "11000",
+            "month_supply_1st_year": "4981",
+            "invoice_price": "90000",
+            "sales_name": "赖店长",
+            "sales_phone": "18628280866",
             "thread_name": "周杰伦",
-            "thread_phone": "18625250233",
-            "create_time": "2018-01-12 11:45:00",
+            "thread_phone": "18313132323",
+            "create_time": "2018-02-26 10:00:20",
             "service_charge_accept": 0,
-            "service_charge_accept_time": "2018-01-12 11:45:00",
+            "service_charge_accept_time": null,
             "first_payment_accept": 0,
             "first_payment_accept_time": null,
             "thread_avatar": null
@@ -4021,8 +4046,11 @@ response: success
             "thread_phone": "",
             "create_time": "2018-01-08 17:35:15",
             "\r\ndeal_time": "0000-00-00 00:00:00",
-            "status": "normal",
             "agency_name":"",//代理商名称
+            "last_update": null,
+            "status": "audit_pass",
+            "thread_avatar": null,
+            "agency_name": null
         },
  		......
     ]
