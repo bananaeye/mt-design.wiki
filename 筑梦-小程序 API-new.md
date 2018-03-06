@@ -1899,7 +1899,7 @@ response: error
 
 ### 10、代理商统计
 
-get-request: /v1/xapp/statistics/agencies
+get-request: /v1/op/statistics/agencies
 
 ```json
 {
