@@ -2074,7 +2074,7 @@ get-request: /v1/partner/threads
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"agency_id":"",//用户id
+	"agency_id":"",//合作商id 未分配:none_agencies
 	"shop_id":36,
 	"page":1,
 	"size":10,
