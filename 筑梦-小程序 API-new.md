@@ -478,7 +478,7 @@ response: error
 
 ```json
 {
-  result:"fail",
+  "result":"fail"
 }
 ```
 
