@@ -2086,7 +2086,8 @@ get-request: /v1/partner/threads
   	"intention_level":"", //意向等级
   	"status":"",  //状态 living deal closed
     "order":"",//排序字段
-    "sort":""//asc:升序；desc:降序
+    "sort":"",//asc:升序；desc:降序
+    "clue_source":""//'in-store','wechat','activity','expansion'
 }
 ```
 
