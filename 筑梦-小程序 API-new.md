@@ -182,20 +182,17 @@ response: error
 get-request: /v1/partner/shops
 
 ```json
-
 {
 	"page":"1",
   	"size":"20",
-  	"agency_id":"" //用户id
-  	"start_time":"", //0000-00-00 00-00-00
-  	"end_time":"",
-  	"order":"id",//排序字段
-  	"sort":"desc",//asc:升序；desc:降序
-  	"keyword":""//城市、店铺名、店长名或手机
-  	"order":""//排序字段
+  	"agency_id":"",//用户id
+  	"start_time":"", //开始时间 0000-00-00 00-00-00
+  	"end_time":"",//结束时间
+  	"address":"",//城市名
+  	"keyword":"",//城市、店铺名、店长名或手机
+  	"order":"",//排序字段
   	"sort":""//asc:升序；desc:降序
 }
-
 ```
 
 response: success
@@ -210,28 +207,18 @@ response: success
     },
     "models": [
         {
-            "id": 58,
-            "shop_name": "总店",
-            "phone": "",
-            "logo": null,
-            "is_head_shop": 1,
-            "master_name": "",
-            "avatar": null,
-            "sales_number": 0
+            "id": 91,
+            "shop_name": "北京第一店",
+            "phone": "18628280866",
+            "logo": "https://wx.qlogo.cn/mmopen/vi_32/IBK29XEnJYhAGe13DVEibUXhYib1ib8WrRnwWI8QCUX4lu2ibFC1bamrhvdvicncb0lkNHZfibvicWPzJicGHdGheFcUicQ/0",
+            "city": "北京 ",
+            "apply_time": "2018-02-22 09:49:15",//申请时间
+            "create_time": "2018-02-22 09:50:52",//创建时间
+            "type": "shop",//店铺类型 零售门店:shop 业务团队:team 平台零售门店:ss_shop  平台业务团队:ss_team
+            "master_name": "赖店长",
+            "avatar": "https://wx.qlogo.cn/mmopen/vi_32/IBK29XEnJYhAGe13DVEibUXhYib1ib8WrRnwWI8QCUX4lu2ibFC1bamrhvdvicncb0lkNHZfibvicWPzJicGHdGheFcUicQ/0",
+            "entity_name": "撒旦法" //代理商名称
         },
-        {
-            "id": 68,
-            "shop_name": "赖店铺",
-            "phone": "18628280266",
-            "logo": "",
-            "is_head_shop": 0,
-            "city": "北京",
-            "apply_time": "2018-01-24 16:28:21",
-            "create_time": "2018-01-24 16:28:21",
-            "master_name": "赖敏",
-            "avatar": "",
-            "sales_number": 0
-        }
 		......
     ]
 }
