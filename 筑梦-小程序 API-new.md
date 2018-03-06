@@ -434,7 +434,16 @@ get-request: /v1/partner/shops/applies
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02"
+	"page":"",
+	"size":"",
+	"status":"wait",//wait待审核 pass通过 refuse拒绝
+	"keyword":"",//店长名或手机
+	"start_time":"",//开始时间  默认:0000-00-00 00:00:00
+	"end_time":"",//结束时间 默认:当前时间
+	"type":"",//shop零售门店 team业务团队 ss_shop平台零售门店 ss_team平台业务团队
+	"address":"成都",//地区
+	"order":"id",//排序字段
+	"sort":"id"//asc:升序；desc:降序
 }
 ```
 
@@ -450,13 +459,15 @@ response: success
     },
     "models": [
         {
-            "id": 1,
-            "avatar": "",
-            "name": "古月",
-            "phone": "13022223333",
-            "shop_name": "古月车坊",
-            "city": "成都市",
-            "create_time": "2018-01-30 10:55:34"
+            "id": 69,
+            "avatar": "https://wx.qlogo.cn/mmopen/vi_32/IBK29XEnJYhAGe13DVEibUXhYib1ib8WrRnwWI8QCUX4lu2ibFC1bamrhvdvicncb0lkNHZfibvicWPzJicGHdGheFcUicQ/0",
+            "name": "赖店长",
+            "phone": "18628280866",
+            "shop_name": "北京第一店",
+            "city": "北京 ",
+            "create_time": "2018-02-22 09:49:15",
+            "status": "pass",
+            "type": "shop"
         },
 		......
     ]
