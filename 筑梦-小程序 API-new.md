@@ -3987,86 +3987,11 @@ response: success
 response: error
 
 ```json
- "result": "fail",
-    "message": "信息匹配有误",
-    "details": [
-        "第2行未查找到匹配店铺!",
-        "第2行未查找到匹配仓库!",
-        "第3行未查找到匹配店铺!",
-        "第3行未查找到匹配仓库!",
-        "第4行未查找到匹配店铺!",
-        "第4行未查找到匹配仓库!",
-        "第5行未查找到匹配店铺!",
-        "第5行未查找到匹配仓库!"
-    ]
-```
-
-
-
-###2、成交记录(op)
-
-get-request: /v1/op/orders
-
-```json
 {
-  	"token":"",
-	"page":"",
-  	"status":"", //normal正常  service_payment已交服务费   first_payment已交首付
-  	"keyword":"", //客户姓名 销售顾问姓名
-  	"wxxid":"",  
-  	"shop_id":"",
-     "agency_id":""，//代理商id；无此字段或者为0,表示全部
+    "result":"fail",
+    "message":""
 }
 ```
-
-response: success
-
-```json
-{
-    "result": "ok",
-    "meta": {
-        "page": 1,
-        "size": 20,
-        "total": 2
-    },
-    "models": [
-        {
-            "id": 2,
-            "wxxid": 11,
-            "shop_id": 32,
-            "sales_id": 44,
-            "audit_schema_id": 4,
-            "shop_name": "奔腾一汽",
-            "model_name": "2017款 奔驰C级 改款 C180L 动感型运动版",
-            "first_payment": null,
-            "sales_price": "280000",
-            "sales_name": "曾小小",
-            "sales_phone": "18111674220",
-            "thread_name": "",
-            "thread_phone": "",
-            "create_time": "2018-01-08 17:35:15",
-            "\r\ndeal_time": "0000-00-00 00:00:00",
-            "agency_name":"",//代理商名称
-            "last_update": null,
-            "status": "audit_pass",
-            "thread_avatar": null,
-            "agency_name": null
-        },
- 		......
-    ]
-}
-```
-
-response: error
-
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-
 
 ## 十三、用户
 
