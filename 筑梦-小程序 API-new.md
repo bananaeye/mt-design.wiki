@@ -1910,6 +1910,49 @@ response: error
 
 
 
+### 10、代理商统计
+
+get-request: /v1/xapp/statistics/agencies
+
+```json
+{
+	 "time_type":1, //1七天 2 十五天 3 三十天月
+  	 "agency_id":""，//代理商id；无此字段或者为0,表示全部
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "meta":{
+        "page":"",
+		"size":"",
+		"total:"",
+     },
+    "models":[{
+        "shop_name":"",  //店铺名
+        "sales_number:"", //销售顾问数
+        "customs_number //当前客户数
+        "orders_number":"", //成交订单数
+        "orders_deal_total":"", //成交额
+        "customs_following_numbers":"", //跟进次数
+    }]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
 ## 七、线索
 
 ###1、线索详情
@@ -3934,6 +3977,76 @@ response: success
             "service_charge_accept_time": null,
             "first_payment_accept": 0,
             "first_payment_accept_time": null,
+            "thread_avatar": null
+        },
+		......
+    ]
+}
+```
+
+response: error
+
+```json
+ "result": "fail",
+    "message": "信息匹配有误",
+    "details": [
+        "第2行未查找到匹配店铺!",
+        "第2行未查找到匹配仓库!",
+        "第3行未查找到匹配店铺!",
+        "第3行未查找到匹配仓库!",
+        "第4行未查找到匹配店铺!",
+        "第4行未查找到匹配仓库!",
+        "第5行未查找到匹配店铺!",
+        "第5行未查找到匹配仓库!"
+    ]
+```
+
+
+
+###2、成交记录(op)
+
+get-request: /v1/op/orders
+
+```json
+{
+  	"token":"",
+	"page":"",
+  	"status":"", //normal正常  service_payment已交服务费   first_payment已交首付
+  	"keyword":"", //客户姓名 销售顾问姓名
+  	"wxxid":"",  
+  	"shop_id":"",
+     "agency_id":""，//代理商id；无此字段或者为0,表示全部
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 2
+    },
+    "models": [
+        {
+            "id": 2,
+            "wxxid": 11,
+            "shop_id": 32,
+            "sales_id": 44,
+            "audit_schema_id": 4,
+            "shop_name": "奔腾一汽",
+            "model_name": "2017款 奔驰C级 改款 C180L 动感型运动版",
+            "first_payment": null,
+            "sales_price": "280000",
+            "sales_name": "曾小小",
+            "sales_phone": "18111674220",
+            "thread_name": "",
+            "thread_phone": "",
+            "create_time": "2018-01-08 17:35:15",
+            "\r\ndeal_time": "0000-00-00 00:00:00",
+            "agency_name":"",//代理商名称
             "last_update": null,
             "status": "audit_pass",
             "thread_avatar": null,
@@ -3974,8 +4087,9 @@ response: success
 {
     "result": "ok",
     "id": 1,
-    "username": "admin",
+    "username": "admin",//账号（原手机号）
     "type": "manager",
+    "nickname":"",//昵称    
     "base_access": 1,
     "shop_management": 1,
     "schema_management": 1,
@@ -4001,9 +4115,9 @@ post-request: /v1/op/users
 {
   "token":"",
   "id":""//有为跟新 无为添加
-  "username":"",
+  "username":"",//账号（原手机号）
   "password":"",//MD5 加密后
-  "phone":"",
+  "nickname":"",//昵称
   "base_access":0,//基础权限
   "schema_audit":1,//审核权限
   "user_management":1,//用户管理
@@ -4539,7 +4653,7 @@ response: success
 	"contact_name":"", //联系人姓名
 	"password:"", //密码
 	"address":"", //地区
-	"type":"", //代理商类型
+	"type":"", //代理商类型 （Individual:个人代理 、city：城市独立代理、direct：直营代理）
     "shops_number":""//店铺数量
 }
 ```
