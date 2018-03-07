@@ -1529,7 +1529,7 @@ response error:
 
 ## 六、统计
 
-### 1、获取基础统计(partner)
+### 1、首页获取基础统计(op)
 
 get-request: /v1/partner/statistics/base
 
@@ -1544,11 +1544,15 @@ response: success
 ```json
 {
     "result": "ok",
-    "shop_num": 10,
-    "applies_shop_num": 0,
-    "living_threads_num": 156,
-    "sure_threads_num": 19,
-    "supplies_num": 4
+    "shop_num": 10,//店铺
+    "applies_shop_num": 0,//申请店铺数（代理商不显示）
+    "living_threads_num": 156,//跟进客户
+    "audit_schemas_num":111,//待审核方案
+     "audit_pass_order_num":111,//待跟进订单
+    "sure_threads_num": 19,//可分配线索
+    "supplies_num": 4,//货源
+    "deal_num_7days":11,//7日成交量
+    "turnover_7days":11,//7日成交额
 }
 ```
 
@@ -1563,260 +1567,7 @@ response: error
 
 
 
-### 2、获取基础统计(op)
-
-get-request: /v1/op/statistics/base
-
-```json
-{
-    "token": "4499f503537a52b179f67591a06e81c3",
-}
-```
-
-response: success
-
-```json
-{
-    "result": "ok",
-    "wait_schemas_num": 0,
-    "wait_orders_num": 0,
-    "goods_supplies_num": 9
-}
-```
-
-response: error
-
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-
-
-### 3、获取店铺业绩折线图(partner)
-
-get-request: /v1/partner/statistics/line
-
-```json
-{
-	"token":"03cd0f9bf3fd705731b731af6d063b02"
-}
-```
-
-response: success
-
-```json
-{
-    "result": "ok",
-    "data": {
-        "deal_price": [
-            "49111.00",
-            "11943.00",
-            "7619.00"
-        ],
-        "deal_order": [
-            "3",
-            "10",
-            "3"
-        ],
-        "date": [
-            "2018-01-08",
-            "2018-01-09",
-            "2018-01-10"
-        ]
-    }
-}
-```
-
-response: error
-
-```json
-{
-  	"result":"fail",
-  	"message":""
-}
-```
-
-
-
-### 4、获取店铺业绩折线图(op)
-
-get-request:/v1/op/statistics/line
-
-```json
-{
-    "token": "4499f503537a52b179f67591a06e81c3",
-}
-```
-
-response: success
-
-```json
-{
-    "result": "ok",
-    "data": {
-        "deal_price": [
-            "49111.00",
-            "11943.00",
-            "56464075.00"
-        ],
-        "deal_order": [
-            "3",
-            "10",
-            "6"
-        ],
-        "date": [
-            "2018-01-08",
-            "2018-01-09",
-            "2018-01-10"
-        ]
-    }
-}
-```
-
-response: error
-
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-
-
-### 5、店铺销售额饼状图(partner)
-
-get-request: /v1/partner/statistics/pie
-
-```json
-{
-	"token":"03cd0f9bf3fd705731b731af6d063b02"
-}
-```
-
-response: success
-
-```json
-{
-    "result": "ok",
-    "data": [
-        {
-            "shop_id": 31,
-            "shop_name": "奔腾一汽",
-            "value": "20080000"
-        },
-        {
-            "shop_id": 32,
-            "shop_name": "奔腾一汽",
-            "value": "840000"
-        }
-    ]
-}
-```
-
-response: error
-
-```json
-{
-  	"result":"fail",
-  	"message":""
-}
-```
-
-
-
-### 6、店铺销售额饼状图(op)
-
-get-request: /v1/op/statistics/pie
-
-```json
-{
-    "token": "4499f503537a52b179f67591a06e81c3",
-}
-```
-
-response: success
-
-```json
-{
-    "result": "ok",
-    "data": [
-        {
-            "wxxid": 11,
-            "wxapp_name": "test_admin_xjt",
-            "value": "20920000"
-        },
-      ......
-    ]
-}
-```
-
-response: error
-
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-
-
-### 7、业绩表格统计(partner)
-
-get-request: /v1/partner/statistics/table
-
-```json
-{
-	"token":"03cd0f9bf3fd705731b731af6d063b02".
-    "time_type":1 //1昨天 2 一周 3一个月
-}
-```
-
-response: success
-
-```json
-{
-    "result": "ok",
-    "data": [
-        {
-            "shop_id": 31,
-            "shop_name": "总店",
-            "sales_times": 0,
-            "living_threads_times": 1,
-            "turnover_sum": "20080000",
-            "return_threads_times": 0,
-            "goods_supplies_times": 0
-        },
-        {
-            "shop_id": 32,
-            "shop_name": "奔腾一汽",
-            "sales_times": 2,
-            "living_threads_times": 3,
-            "turnover_sum": "840000",
-            "return_threads_times": 0,
-            "goods_supplies_times": 0
-        }
-		......
-    ]
-}
-```
-
-response: error
-
-```json
-{
-  	"result":"fail",
-  	"message":""
-}
-```
-
-
-
-### 8、业绩表格统计(op)
+### 2、业绩表格统计(op)
 
 get-request: /v1/op/statistics/table
 
@@ -1865,7 +1616,7 @@ response: error
 
 
 
-### 9、店铺销售业绩详情(xapp)
+### 3、店铺销售业绩详情(xapp)
 
 get-request: /v1/xapp/statistics/shop_performance
 
@@ -1910,7 +1661,7 @@ response: error
 
 
 
-### 10、代理商统计
+### 4、代理商统计
 
 get-request: /v1/op/statistics/agencies
 
