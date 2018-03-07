@@ -3849,6 +3849,43 @@ response: error
     "message":""
 }
 ```
+###3、修改订单状态
+
+get-request: :version/:client/orders/:id
+
+```json
+{
+    "id":"12",
+    "status":""
+    //状态
+    //审核通过（待收服务费）	audit_pass
+    //待收首付（收到服务费）	wait_first_payment
+    //待采车				wait_purchasing
+    //待付运（待发车）		wait_shipment
+    //运输中				in_transit
+    //待交车				wait_handover
+    //交易完成				deal
+    //交易关闭				closed
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+    "result":"fail",
+    "message":""
+}
+```
+
 
 ## 十三、用户
 
