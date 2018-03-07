@@ -3851,7 +3851,7 @@ response: error
 ```
 ###3、修改订单状态
 
-get-request: :version/:client/orders/:id
+post-request: :version/:client/orders/:id/status
 
 ```json
 {
