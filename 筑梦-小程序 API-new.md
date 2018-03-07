@@ -1918,6 +1918,9 @@ get-request: /v1/op/statistics/agencies
 {
 	 "time_type":1, //1七天 2 十五天 3 三十天月
   	 "agency_id":""，//代理商id；无此字段或者为0,表示全部
+     "page":"",
+  	 "size":"", 
+   
 }
 ```
 
@@ -4573,8 +4576,8 @@ response: success
 ```json
 {
     "result": "ok", 
-    "phone":"", //手机号
-	"name":"", //代理商名
+    "username":"", //手机号
+	"entity_name":"", //代理商名
 	"contact_name":"", //联系人姓名
 	"password:"", //密码
 	"address":"", //地区
@@ -4620,12 +4623,12 @@ response: success
      }
     "models":[{
     	"id":"",
-    	"phone":"", //手机号
-		"name":"", //代理商名
+    	"username":"", //手机号
+		"entity_name":"", //代理商名
 		"contact_name":"", //联系人姓名
 		"password:"", //密码
 		"address":"", //地区
-		"type":"", //代理商类型
+		"type":"", //代理商类型 （Individual:个人代理 、city：城市独立代理、direct：直营代理）
     	"shops_number":""//店铺数量
 	}]
 }
@@ -4648,12 +4651,12 @@ post-request:  /v1/:client/agencies
 
 ```json
 {
-    "phone":"", //手机号
-    "name":"", //代理商名
+    "username":"", //手机号
+    "entity_name":"", //代理商名
     "contact_name":"", //联系人姓名
     "password:"", //密码
     "address":"", //地区
-    "type":"", //代理商类型
+    "type":"", //代理商类型 （Individual:个人代理 、city：城市独立代理、direct：直营代理）
 }
 ```
 
@@ -4685,7 +4688,7 @@ post-request:  /v1/:client/agencies/:id
     "name":"", //代理商名
     "contact_name":"", //联系人姓名
     "address":"", //地区
-    "type":"", //代理商类型
+    "type":"", //代理商类型 （Individual:个人代理 、city：城市独立代理、direct：直营代理）
 }
 
 ```
