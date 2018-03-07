@@ -1701,6 +1701,54 @@ response: error
 
 
 
+### 5、店铺统计详情接口
+
+get-request: /v1/op/statistics/shop
+
+```json
+{
+	 "time_type":1, //1七天 2 十五天 3 三十天月
+  	 "shop_id":""，//店铺id
+     "page":"",
+  	 "size":"", 
+   
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 0
+    },
+    "models": [
+        {
+            "living_threads_number": 0,//跟进线索数量
+            "orders_number": 0,//成交订单数
+            "orders_deal_total": 0,//成交额
+            "customs_following_number": 0,//跟进次数
+            "give_back_thread_number": 0,//返还线索次数
+            "sales_name": ""//销售名字
+        }
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
 ## 七、线索
 
 ###1、线索详情
