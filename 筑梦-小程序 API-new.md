@@ -3980,9 +3980,62 @@ response: success
             "first_payment_accept": 0,
             "first_payment_accept_time": null,
             "thread_avatar": null
-        },
-		......
+        }
+		//......
     ]
+}
+```
+
+response: error
+
+```json
+{
+    "result":"fail",
+    "message":""
+}
+```
+
+###2、订单详情(op)
+
+get-request: :version/:client/orders/:id
+
+```json
+{
+
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "id": 29,
+    "order_no": null,
+    "wxxid": 37,
+    "shop_id": 91,
+    "sales_id": 128,
+    "thread_id": 570,
+    "audit_schema_id": 38,
+    "wxapp_name": "猫图梦享车",
+    "shop_name": "北京第一店",
+    "model_name": "2017款 卡罗拉 改款 1.2T 手动GL",
+    "first_payment": "11000",
+    "month_supply_1st_year": "4981",
+    "invoice_price": "90000",
+    "sales_name": "赖店长",
+    "sales_phone": "18628280866",
+    "thread_name": "周杰伦",
+    "thread_phone": "18628195054",
+    "create_time": "2018-03-06 13:56:05",
+    "service_charge_accept": 0,
+    "service_charge_accept_time": null,
+    "first_payment_accept": 0,
+    "first_payment_accept_time": null,
+    "last_update": null,
+    "status": "audit_pass",
+    "thread_avatar": null,
+    "entity_name": "撒旦法"
 }
 ```
 
