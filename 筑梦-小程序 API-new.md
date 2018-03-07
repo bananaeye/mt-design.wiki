@@ -1127,11 +1127,9 @@ get-request: /v1/op/supplies
 
 ```json
 {
-  	"token":"ae41e1c9419e5fbca7e6348c5e2cd234",
 	"page":9,
 	"size":20, //默认20
-  	"is_my_supplies":0, //是否是我的货源  1是 0否
-  	"city":"成都",
+  	"address":"成都",
   	"car_model_id":"", //车型id
   	"is_shelf_off":0,//是否下架  1是 0否
   	"keyword":"" //关键字
@@ -1150,23 +1148,33 @@ response: success
     },
     "models": [
         {
-            "id": 77,
-            "store_name": "成都第一店铺",
-            "model_name": "2017款 奔驰C级 改款 C180L 动感型运动版",
-            "price": "250000",
+            "id": 161,
+            "store_name": "河北第一店铺", //店铺名
+            "model_name": "2017款 奥迪A3 Limousine 35 TFSI 时尚型", //车型名称
+            "price": "350000", //批发价
             "outer_color": "红色",
-            "inner_color": "白色",
-            "city": "成都市",
-            "stock": 1,
-            "is_shelf_off": 0,
-            "invoice_type": "ZZP",
-            "invoice_price": "250000",
-            "formalities_delay_days": 0,
-            "series_pic": "http://seriespic.che300.com/10d85d2cf3091e4a9083103dd0557157",
-            "shop_name": null,
-            "model_info": "红色/白色"
-        },
-		......
+            "inner_color": "卡其",
+            "city": "四川省,成都市",
+            "stock": 10, //库存
+            "is_shelf_off": 0, //是否下架 0否 1是
+            "invoice_type": "ZZP", //发票类型 ZZP:增值税发票  LHP:落户发票
+            "create_time": "2018-02-05 17:12:26", //创建时间
+            "invoice_price": "3600", //最终落户发票价
+            "formalities_delay_days": 3, //手续延迟天数
+            "profit_financing": "0",//利润加融
+            "purchase_tax": "0",//购置税
+            "vav_tax": "0",//车船税
+            "strong_insurance": "0",//交强险
+            "commercial_insurance": "0",//商业保险
+            "sales_area": "全国",//销售区域
+            "model_price": 218600,
+            "series_pic": "http://seriespic.che300.com/60c821b0392deac4334266471e20aeac",
+            "shop_name": "赖店铺",
+            "model_id": 1128957,
+            "model_info": "红色/卡其",
+            "is_normal": 0
+        }
+		//......
     ]
 }
 ```
@@ -1175,8 +1183,8 @@ response: error
 
 ```json
 {
-  "result":"fail",
-  "message":""
+    "result":"fail",
+    "message":""
 }
 ```
 
