@@ -1244,7 +1244,6 @@ get-request:/v1/:client/supplies/:id
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
 	"supply_id":"3"
 }
 ```
@@ -1253,30 +1252,38 @@ response: success
 
 ```json
 {
-  "result": "ok",
-  "id": 3,
-  "wxxid": 11,
-  "model_id": 1128962,
-  "shop_id": 9,
-  "staff_id": 19,
-  "store_id": 6,
-  "model_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
-  "vehicle_guide_price": "350000.00",
-  "vehicle_general_price": "340000.00",
-  "city": "成都",
-  "supplier_name": null,
-  "supplier_phone": "",
-  "outer_color": "红色",
-  "inner_color": "卡其",
-  "price": "350000",
-  "invoice_type": "ZZP", //发票类型 ZZP:增值税发票  LHP:落户发票
-  "invoice_price": "3600",
-  "formalities_delay_days": 6,
-  "create_time": "2017-12-18 15:19:37",
-  "is_shelf_off": 0,
-  "query_number": 0,
-  "series_pic": "",
-  "guide_price": "360000" //指导价
+    "result": "ok",
+    "id": 164,
+    "wxxid": 37,
+    "model_id": 1128953,
+    "shop_id": 68,
+    "staff_id": 0,
+    "store_id": 153,
+    "model_name": "2017款 奥迪A3 Sportback 40 TFSI 运动型",
+    "city": "四川省,成都市",
+    "supplier_name": "王五",
+    "supplier_phone": "13000000011",
+    "outer_color": "绿色",
+    "inner_color": "卡其",
+    "price": "350000",
+    "stock": 20,
+    "invoice_type": "ZZP",
+    "invoice_price": "3600",
+    "formalities_delay_days": 0,
+    "create_time": "2018-02-05 17:12:26",
+    "is_shelf_off": 0,
+    "query_number": 0,
+    "profit_financing": "0",
+    "purchase_tax": "0",
+    "vav_tax": "0",
+    "strong_insurance": "0",
+    "commercial_insurance": "0",
+    "sales_area": "全国",
+    "model_price": "24.95",
+    "series_pic": "http://seriespic.che300.com/60c821b0392deac4334266471e20aeac",
+    "shop_name": "赖店铺",
+    "model_info": "绿色/卡其",
+    "is_normal": 0
 }
 ```
 
@@ -1284,8 +1291,8 @@ response: error
 
 ```json
 {
-  "result":"fail",
-  "message":""
+    "result":"fail",
+    "message":""
 }
 ```
 
