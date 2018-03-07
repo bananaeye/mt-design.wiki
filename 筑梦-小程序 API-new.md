@@ -4576,8 +4576,6 @@ response: error
 }
 ```
 
-
-
 ### 2、代理商列表
 
 get-request:  /v1/:client/agencies
@@ -4588,7 +4586,7 @@ get-request:  /v1/:client/agencies
   	"size":"",
  	"keyword":"",//姓名，电话
     "order":"",//排序字段
-    "sort":"",//asc:升序；desc:降序
+    "sort":""//asc:升序；desc:降序 
 }
 ```
 
@@ -4596,22 +4594,25 @@ response: success
 
 ```json
 {
-     "result": "ok",
-     "meta":{
-        "page":"",
-		"size":"",
-		"total:"",
-     }
-    "models":[{
-    	"id":"",
-    	"phone":"", //手机号
-		"name":"", //代理商名
-		"contact_name":"", //联系人姓名
-		"password:"", //密码
-		"address":"", //地区
-		"type":"", //代理商类型
-    	"shops_number":""//店铺数量
-	}]
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 9
+    },
+    "models":[
+        {
+            "id": 17,
+            "username": "13566998855", //用户名
+            "phone": "13566998855", //电话
+            "entity_name": "三大丰富的",//代理商名
+            "contact_name": "撒旦法国定是",//联系人姓名
+            "address": "成都",//地区
+            "type": "direct",//代理商类型
+            "shops_number": 0 //店铺数量(暂无法排序)
+        }
+        //.....
+    ]
 }
 ```
 
