@@ -1,8 +1,4 @@
-
-
 # 筑梦-小程序 API
-
-
 
 ## 零、规约
 
@@ -16,10 +12,7 @@
   - 'token-invalid' => 表示请带入的参数是无效的（未传入/错误/过期）
   - 'permission-deny' => 表示当前用户无权请求相应的接口
 
-
-
 * 客户端参数 " :client " =>【xapp|op|partner】
-
 
 ## 一、登录
 
@@ -29,8 +22,8 @@ post-request: /v1/xapp/login
 
 ```json
 {
-  "wxxid":"",
-  "jscode":""
+    "wxxid":"",
+    "jscode":""
 }
 ```
 
@@ -38,25 +31,25 @@ response: success
 
 ```json
 {
-  "result":"ok",
-  "token":"",
-  "staff_id":"",
-  "name":"",
-  "avatar":"",
-  "services_for_shops":[
-    {
-      "shop_id":"",
-      "is_master":"",
-      "is_sales":"",
-      "is_store_keeper":"",
-      "deal_30days":0,
-      "turnover_30days":0,
-      "living_customs_now":0
-    },
-    {
-      "...":"..."
-    }
-  ]
+    "result":"ok",
+    "token":"",
+    "staff_id":"",
+    "name":"",
+    "avatar":"",
+    "services_for_shops":[
+        {
+            "shop_id":"",
+            "is_master":"",
+            "is_sales":"",
+            "is_store_keeper":"",
+            "deal_30days":0,
+            "turnover_30days":0,
+            "living_customs_now":0
+        },
+        {
+            "...":"..."
+        }
+    ]
 }
 ```
 
@@ -64,14 +57,12 @@ response: error
 
 ```json
 {
-  "result":"fail",
-  "redirect_to_apply":"",
-  "token":"",
-  "message":""
+    "result":"fail",
+    "redirect_to_apply":"",
+    "token":"",
+    "message":""
 }
 ```
-
-
 
 ### 2、后台用户/代理商登录
 
@@ -79,8 +70,8 @@ post-request: /v1/op/login
 
 ```json
 {
-  "username":"",
-  "password":""
+    "username":"",
+    "password":""
 }
 ```
 
@@ -88,16 +79,16 @@ response: success
 
 ```json
 {
-  "result":"ok",
-  "token":"",
-  "id":"",
-  "type": "manager",
-  "base_access": 1,
-  "shop_management": 1,
-  "schema_management": 1,
-  "order_management": 1,
-  "storage_management": 1,
-  "shop_ids":["1", "2"]		// Field appear when `type` is 'agency'
+    "result":"ok",
+    "token":"",
+    "id":"",
+    "type": "manager",
+    "base_access": 1,
+    "shop_management": 1,
+    "schema_management": 1,
+    "order_management": 1,
+    "storage_management": 1,
+    "shop_ids":["1", "2"]		// Field appear when `type` is 'agency'
 }
 ```
 
@@ -105,12 +96,10 @@ response: error
 
 ```json
 {
-  "result":"fail",
-  "message":""
+    "result":"fail",
+    "message":""
 }
 ```
-
-
 
 ### 3、后台用户/代理商修改密码
 
@@ -118,11 +107,11 @@ post-request: /v1/op/modify_password
 
 ```json
 {
-  "token":"",
-  "id":"",
-  "require_reset":"",	// If set, 'old_password' and 'new_password' will be ignore
-  "old_password":"",
-  "new_password":""
+    "token":"",
+    "id":"",
+    "require_reset":"",	// If set, 'old_password' and 'new_password' will be ignore
+    "old_password":"",
+    "new_password":""
 }
 ```
 
@@ -130,7 +119,7 @@ response: success
 
 ```json
 {
-  "result":"ok"
+    "result":"ok"
 }
 ```
 
@@ -138,12 +127,10 @@ response: error
 
 ```json
 {
-  "result":"fail",
-  "message":""
+    "result":"fail",
+    "message":""
 }
 ```
-
-
 
 ### 4、后台用户/代理商登出
 
@@ -2060,12 +2047,10 @@ response: error
 
 ```json
 {
-  "result":"fail",
-  "message":""
+    "result":"fail",
+    "message":""
 }
 ```
-
-
 
 ### 3、线索(客户)列表(op)
 
@@ -2119,8 +2104,8 @@ response: success
             "shop_name": "奔腾一汽",
             "credit_name": "曾玺睿",
             "credit_phone": "15608227259"
-        },
-		......
+        }
+		//......
     ]
 }
 ```
