@@ -1127,11 +1127,9 @@ get-request: /v1/op/supplies
 
 ```json
 {
-  	"token":"ae41e1c9419e5fbca7e6348c5e2cd234",
 	"page":9,
 	"size":20, //默认20
-  	"is_my_supplies":0, //是否是我的货源  1是 0否
-  	"city":"成都",
+  	"address":"成都",
   	"car_model_id":"", //车型id
   	"is_shelf_off":0,//是否下架  1是 0否
   	"keyword":"" //关键字
@@ -1150,23 +1148,33 @@ response: success
     },
     "models": [
         {
-            "id": 77,
-            "store_name": "成都第一店铺",
-            "model_name": "2017款 奔驰C级 改款 C180L 动感型运动版",
-            "price": "250000",
+            "id": 161,
+            "store_name": "河北第一店铺", //店铺名
+            "model_name": "2017款 奥迪A3 Limousine 35 TFSI 时尚型", //车型名称
+            "price": "350000", //批发价
             "outer_color": "红色",
-            "inner_color": "白色",
-            "city": "成都市",
-            "stock": 1,
-            "is_shelf_off": 0,
-            "invoice_type": "ZZP",
-            "invoice_price": "250000",
-            "formalities_delay_days": 0,
-            "series_pic": "http://seriespic.che300.com/10d85d2cf3091e4a9083103dd0557157",
-            "shop_name": null,
-            "model_info": "红色/白色"
-        },
-		......
+            "inner_color": "卡其",
+            "city": "四川省,成都市",
+            "stock": 10, //库存
+            "is_shelf_off": 0, //是否下架 0否 1是
+            "invoice_type": "ZZP", //发票类型 ZZP:增值税发票  LHP:落户发票
+            "create_time": "2018-02-05 17:12:26", //创建时间
+            "invoice_price": "3600", //最终落户发票价
+            "formalities_delay_days": 3, //手续延迟天数
+            "profit_financing": "0",//利润加融
+            "purchase_tax": "0",//购置税
+            "vav_tax": "0",//车船税
+            "strong_insurance": "0",//交强险
+            "commercial_insurance": "0",//商业保险
+            "sales_area": "全国",//销售区域
+            "model_price": 218600,
+            "series_pic": "http://seriespic.che300.com/60c821b0392deac4334266471e20aeac",
+            "shop_name": "赖店铺",
+            "model_id": 1128957,
+            "model_info": "红色/卡其",
+            "is_normal": 0
+        }
+		//......
     ]
 }
 ```
@@ -1175,8 +1183,8 @@ response: error
 
 ```json
 {
-  "result":"fail",
-  "message":""
+    "result":"fail",
+    "message":""
 }
 ```
 
@@ -1236,7 +1244,6 @@ get-request:/v1/:client/supplies/:id
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
 	"supply_id":"3"
 }
 ```
@@ -1245,30 +1252,38 @@ response: success
 
 ```json
 {
-  "result": "ok",
-  "id": 3,
-  "wxxid": 11,
-  "model_id": 1128962,
-  "shop_id": 9,
-  "staff_id": 19,
-  "store_id": 6,
-  "model_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
-  "vehicle_guide_price": "350000.00",
-  "vehicle_general_price": "340000.00",
-  "city": "成都",
-  "supplier_name": null,
-  "supplier_phone": "",
-  "outer_color": "红色",
-  "inner_color": "卡其",
-  "price": "350000",
-  "invoice_type": "ZZP", //发票类型 ZZP:增值税发票  LHP:落户发票
-  "invoice_price": "3600",
-  "formalities_delay_days": 6,
-  "create_time": "2017-12-18 15:19:37",
-  "is_shelf_off": 0,
-  "query_number": 0,
-  "series_pic": "",
-  "guide_price": "360000" //指导价
+    "result": "ok",
+    "id": 164,
+    "wxxid": 37,
+    "model_id": 1128953,
+    "shop_id": 68,
+    "staff_id": 0,
+    "store_id": 153,
+    "model_name": "2017款 奥迪A3 Sportback 40 TFSI 运动型",
+    "city": "四川省,成都市",
+    "supplier_name": "王五",
+    "supplier_phone": "13000000011",
+    "outer_color": "绿色",
+    "inner_color": "卡其",
+    "price": "350000",
+    "stock": 20,
+    "invoice_type": "ZZP",
+    "invoice_price": "3600",
+    "formalities_delay_days": 0,
+    "create_time": "2018-02-05 17:12:26",
+    "is_shelf_off": 0,
+    "query_number": 0,
+    "profit_financing": "0",
+    "purchase_tax": "0",
+    "vav_tax": "0",
+    "strong_insurance": "0",
+    "commercial_insurance": "0",
+    "sales_area": "全国",
+    "model_price": "24.95",
+    "series_pic": "http://seriespic.che300.com/60c821b0392deac4334266471e20aeac",
+    "shop_name": "赖店铺",
+    "model_info": "绿色/卡其",
+    "is_normal": 0
 }
 ```
 
@@ -1276,8 +1291,8 @@ response: error
 
 ```json
 {
-  "result":"fail",
-  "message":""
+    "result":"fail",
+    "message":""
 }
 ```
 
@@ -4330,8 +4345,6 @@ response: error
 }
 ```
 
-
-
 ### 2、代理商列表
 
 get-request:  /v1/:client/agencies
@@ -4342,7 +4355,7 @@ get-request:  /v1/:client/agencies
   	"size":"",
  	"keyword":"",//姓名，电话
     "order":"",//排序字段
-    "sort":"",//asc:升序；desc:降序
+    "sort":""//asc:升序；desc:降序 
 }
 ```
 
@@ -4350,22 +4363,25 @@ response: success
 
 ```json
 {
-     "result": "ok",
-     "meta":{
-        "page":"",
-		"size":"",
-		"total:"",
-     }
-    "models":[{
-    	"id":"",
-    	"username":"", //手机号
-		"entity_name":"", //代理商名
-		"contact_name":"", //联系人姓名
-		"password:"", //密码
-		"address":"", //地区
-		"type":"", //代理商类型 （Individual:个人代理 、city：城市独立代理、direct：直营代理）
-    	"shops_number":""//店铺数量
-	}]
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 9
+    },
+    "models":[
+        {
+            "id": 17,
+            "username": "13566998855", //用户名
+            "phone": "13566998855", //电话
+            "entity_name": "三大丰富的",//代理商名
+            "contact_name": "撒旦法国定是",//联系人姓名
+            "address": "成都",//地区
+            "type": "direct",//代理商类型
+            "shops_number": 0 //店铺数量(暂无法排序)
+        }
+        //.....
+    ]
 }
 ```
 
