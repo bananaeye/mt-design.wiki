@@ -1569,7 +1569,7 @@ response: error
 
 ### 2、业绩表格统计(op)
 
-get-request: /v1/op/statistics/table
+get-request: /v1/op/statistics/table（admin用户才显示）
 
 ```json
 {
@@ -1582,26 +1582,20 @@ response: success
 ```json
 {
     "result": "ok",
-    "data": [
+    "meta": {
+        "page": 1,
+        "size": 5,
+        "total": 9
+    },
+    "models": [
         {
-            "wxxid": 11,
-            "shop_name": "梦想车_筑梦",
-            "sales_times": 5,
-            "living_threads_times": 4,
-            "turnover_sum": 0,
-            "return_threads_times": 0,
-            "goods_supplies_times": 9
-        },
-        {
-            "wxxid": 9,
-            "shop_name": "新江啼筑梦商城",
-            "sales_times": 0,
-            "living_threads_times": 0,
-            "turnover_sum": 0,
-            "return_threads_times": 0,
-            "goods_supplies_times": 0
-        }
-    ]
+            "id": 9,//代理商id
+            "entity_name": "代理商",//代理商名称
+            "living_threads_num": 0,//跟进线索
+            "orders_number": 0,//成交订单
+            "orders_deal_total": 0,//成交额
+            "shop_num": 2//店铺数量
+        }]
 }
 ```
 
