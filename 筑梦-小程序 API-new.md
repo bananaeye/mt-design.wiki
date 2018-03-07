@@ -1,8 +1,4 @@
-
-
 # 筑梦-小程序 API
-
-
 
 ## 零、规约
 
@@ -16,10 +12,7 @@
   - 'token-invalid' => 表示请带入的参数是无效的（未传入/错误/过期）
   - 'permission-deny' => 表示当前用户无权请求相应的接口
 
-
-
 * 客户端参数 " :client " =>【xapp|op|partner】
-
 
 ## 一、登录
 
@@ -29,8 +22,8 @@ post-request: /v1/xapp/login
 
 ```json
 {
-  "wxxid":"",
-  "jscode":""
+    "wxxid":"",
+    "jscode":""
 }
 ```
 
@@ -38,25 +31,25 @@ response: success
 
 ```json
 {
-  "result":"ok",
-  "token":"",
-  "staff_id":"",
-  "name":"",
-  "avatar":"",
-  "services_for_shops":[
-    {
-      "shop_id":"",
-      "is_master":"",
-      "is_sales":"",
-      "is_store_keeper":"",
-      "deal_30days":0,
-      "turnover_30days":0,
-      "living_customs_now":0
-    },
-    {
-      "...":"..."
-    }
-  ]
+    "result":"ok",
+    "token":"",
+    "staff_id":"",
+    "name":"",
+    "avatar":"",
+    "services_for_shops":[
+        {
+            "shop_id":"",
+            "is_master":"",
+            "is_sales":"",
+            "is_store_keeper":"",
+            "deal_30days":0,
+            "turnover_30days":0,
+            "living_customs_now":0
+        },
+        {
+            "...":"..."
+        }
+    ]
 }
 ```
 
@@ -64,14 +57,12 @@ response: error
 
 ```json
 {
-  "result":"fail",
-  "redirect_to_apply":"",
-  "token":"",
-  "message":""
+    "result":"fail",
+    "redirect_to_apply":"",
+    "token":"",
+    "message":""
 }
 ```
-
-
 
 ### 2、后台用户/代理商登录
 
@@ -79,8 +70,8 @@ post-request: /v1/op/login
 
 ```json
 {
-  "username":"",
-  "password":""
+    "username":"",
+    "password":""
 }
 ```
 
@@ -88,16 +79,16 @@ response: success
 
 ```json
 {
-  "result":"ok",
-  "token":"",
-  "id":"",
-  "type": "manager",
-  "base_access": 1,
-  "shop_management": 1,
-  "schema_management": 1,
-  "order_management": 1,
-  "storage_management": 1,
-  "shop_ids":["1", "2"]		// Field appear when `type` is 'agency'
+    "result":"ok",
+    "token":"",
+    "id":"",
+    "type": "manager",
+    "base_access": 1,
+    "shop_management": 1,
+    "schema_management": 1,
+    "order_management": 1,
+    "storage_management": 1,
+    "shop_ids":["1", "2"]		// Field appear when `type` is 'agency'
 }
 ```
 
@@ -105,12 +96,10 @@ response: error
 
 ```json
 {
-  "result":"fail",
-  "message":""
+    "result":"fail",
+    "message":""
 }
 ```
-
-
 
 ### 3、后台用户/代理商修改密码
 
@@ -118,11 +107,11 @@ post-request: /v1/op/modify_password
 
 ```json
 {
-  "token":"",
-  "id":"",
-  "require_reset":"",	// If set, 'old_password' and 'new_password' will be ignore
-  "old_password":"",
-  "new_password":""
+    "token":"",
+    "id":"",
+    "require_reset":"",	// If set, 'old_password' and 'new_password' will be ignore
+    "old_password":"",
+    "new_password":""
 }
 ```
 
@@ -130,7 +119,7 @@ response: success
 
 ```json
 {
-  "result":"ok"
+    "result":"ok"
 }
 ```
 
@@ -138,12 +127,10 @@ response: error
 
 ```json
 {
-  "result":"fail",
-  "message":""
+    "result":"fail",
+    "message":""
 }
 ```
-
-
 
 ### 4、后台用户/代理商登出
 
@@ -182,20 +169,17 @@ response: error
 get-request: /v1/partner/shops
 
 ```json
-
 {
 	"page":"1",
   	"size":"20",
-  	"agency_id":"" //用户id
-  	"start_time":"", //0000-00-00 00-00-00
-  	"end_time":"",
-  	"order":"id",//排序字段
-  	"sort":"desc",//asc:升序；desc:降序
-  	"keyword":""//城市、店铺名、店长名或手机
-  	"order":""//排序字段
+  	"agency_id":"",//合作商id 未分配:none_agencies
+  	"start_time":"", //开始时间 0000-00-00 00-00-00
+  	"end_time":"",//结束时间
+  	"address":"",//城市名
+  	"keyword":"",//城市、店铺名、店长名或手机
+  	"order":"",//排序字段
   	"sort":""//asc:升序；desc:降序
 }
-
 ```
 
 response: success
@@ -210,28 +194,18 @@ response: success
     },
     "models": [
         {
-            "id": 58,
-            "shop_name": "总店",
-            "phone": "",
-            "logo": null,
-            "is_head_shop": 1,
-            "master_name": "",
-            "avatar": null,
-            "sales_number": 0
+            "id": 91,
+            "shop_name": "北京第一店",
+            "phone": "18628280866",
+            "logo": "https://wx.qlogo.cn/mmopen/vi_32/IBK29XEnJYhAGe13DVEibUXhYib1ib8WrRnwWI8QCUX4lu2ibFC1bamrhvdvicncb0lkNHZfibvicWPzJicGHdGheFcUicQ/0",
+            "city": "北京 ",
+            "apply_time": "2018-02-22 09:49:15",//申请时间
+            "create_time": "2018-02-22 09:50:52",//创建时间
+            "type": "shop",//店铺类型 零售门店:shop 业务团队:team 平台零售门店:ss_shop  平台业务团队:ss_team
+            "master_name": "赖店长",
+            "avatar": "https://wx.qlogo.cn/mmopen/vi_32/IBK29XEnJYhAGe13DVEibUXhYib1ib8WrRnwWI8QCUX4lu2ibFC1bamrhvdvicncb0lkNHZfibvicWPzJicGHdGheFcUicQ/0",
+            "entity_name": "撒旦法" //代理商名称
         },
-        {
-            "id": 68,
-            "shop_name": "赖店铺",
-            "phone": "18628280266",
-            "logo": "",
-            "is_head_shop": 0,
-            "city": "北京",
-            "apply_time": "2018-01-24 16:28:21",
-            "create_time": "2018-01-24 16:28:21",
-            "master_name": "赖敏",
-            "avatar": "",
-            "sales_number": 0
-        }
 		......
     ]
 }
@@ -447,7 +421,16 @@ get-request: /v1/partner/shops/applies
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02"
+	"page":"",
+	"size":"",
+	"status":"wait",//wait待审核 pass通过 refuse拒绝
+	"keyword":"",//店长名或手机
+	"start_time":"",//开始时间  默认:0000-00-00 00:00:00
+	"end_time":"",//结束时间 默认:当前时间
+	"type":"",//shop零售门店 team业务团队 ss_shop平台零售门店 ss_team平台业务团队
+	"address":"成都",//地区
+	"order":"id",//排序字段
+	"sort":"id"//asc:升序；desc:降序
 }
 ```
 
@@ -463,13 +446,15 @@ response: success
     },
     "models": [
         {
-            "id": 1,
-            "avatar": "",
-            "name": "古月",
-            "phone": "13022223333",
-            "shop_name": "古月车坊",
-            "city": "成都市",
-            "create_time": "2018-01-30 10:55:34"
+            "id": 69,
+            "avatar": "https://wx.qlogo.cn/mmopen/vi_32/IBK29XEnJYhAGe13DVEibUXhYib1ib8WrRnwWI8QCUX4lu2ibFC1bamrhvdvicncb0lkNHZfibvicWPzJicGHdGheFcUicQ/0",
+            "name": "赖店长",
+            "phone": "18628280866",
+            "shop_name": "北京第一店",
+            "city": "北京 ",
+            "create_time": "2018-02-22 09:49:15",
+            "status": "pass",
+            "type": "shop"
         },
 		......
     ]
@@ -480,7 +465,7 @@ response: error
 
 ```json
 {
-  result:"fail",
+  "result":"fail"
 }
 ```
 
@@ -2065,12 +2050,10 @@ response: error
 
 ```json
 {
-  "result":"fail",
-  "message":""
+    "result":"fail",
+    "message":""
 }
 ```
-
-
 
 ### 3、线索(客户)列表(op)
 
@@ -2079,7 +2062,7 @@ get-request: /v1/partner/threads
 ```json
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"agency_id":"",//用户id
+	"agency_id":"",//合作商id 未分配:none_agencies
 	"shop_id":36,
 	"page":1,
 	"size":10,
@@ -2091,7 +2074,8 @@ get-request: /v1/partner/threads
   	"intention_level":"", //意向等级
   	"status":"",  //状态 living deal closed
     "order":"",//排序字段
-    "sort":""//asc:升序；desc:降序
+    "sort":"",//asc:升序；desc:降序
+    "clue_source":""//'in-store','wechat','activity','expansion'
 }
 ```
 
@@ -2123,8 +2107,8 @@ response: success
             "shop_name": "奔腾一汽",
             "credit_name": "曾玺睿",
             "credit_phone": "15608227259"
-        },
-		......
+        }
+		//......
     ]
 }
 ```
