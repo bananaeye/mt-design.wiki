@@ -1302,15 +1302,15 @@ post-request: /v1/:client/supplies
 
 ```json
 {
-	"model_id": 32939,//车型id
-	"shop_id": 32,//店铺id
-	"staff_id": 67,//店铺成员id
-	"store_id": 50,//仓库id
-	"model_name": "2017款 奥迪A6L 30 FSI 技术型",//车型名称
-	"city": "成都市",
-	"supplier_name": "张三",//供应商名称
-	"supplier_phone": "13000000008",//供应人电话
-	"outer_color": "红色",
+    "model_id": 32939,//车型id
+    "shop_id": 32,//店铺id
+    "staff_id": 67,//店铺成员id
+    "store_id": 50,//仓库id
+    "model_name": "2017款 奥迪A6L 30 FSI 技术型",//车型名称
+    "city": "成都市",
+    "supplier_name": "张三",//供应商名称
+    "supplier_phone": "13000000008",//供应人电话
+    "outer_color": "红色",
     "inner_color": "绿色",
     "price": "874110",//批发价
     "stock":"32",//库存
@@ -1354,22 +1354,37 @@ response: error
 
 put-request: /v1/:client/supplies/:id
 
-
-
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
 	"id": 70,
-	"model_id": 32939,
-	"model_name": "2017款 奥迪A6L 30 FSI 技术型",
-	"city": "成都市",
-	"outer_color": "红色",
+    "model_id": 32939,//车型id
+    "shop_id": 32,//店铺id
+    "staff_id": 67,//店铺成员id
+    "store_id": 50,//仓库id
+    "model_name": "2017款 奥迪A6L 30 FSI 技术型",//车型名称
+    "city": "成都市",
+    "supplier_name": "张三",//供应商名称
+    "supplier_phone": "13000000008",//供应人电话
+    "outer_color": "红色",
     "inner_color": "绿色",
-    "price": "874110",
-    "stock":"32",
-    "invoice_type": "ZZP",
-    "invoice_price": "1514545",
-    "formalities_delay_days": 3
+    "price": "874110",//批发价
+    "stock":"32",//库存
+    "invoice_type": "ZZP",//发票类型 ZZP:增值税发票  LHP:落户发票 默认:ZZP
+    "invoice_price": "1514545",//最终落户发票价
+    "formalities_delay_days": 3,//手续延迟天数
+    "is_shelf_off": 0,////是否下架 0否 1是 默认:0 
+    "profit_financing": 0,//利润加融
+    "decoration": 0,//装饰费
+    "freight": 0,//运输费
+    "purchase_tax": 0,//购置税
+    "vav_tax": 0,//车船税
+    "strong_insurance": 0,//交强险
+    "commercial_insurance": 0,//商业保险
+    "first_payment": 0,//首付
+    "month_supply_1st_year": 0,//首年月供
+    "month_supply_retainage_36m": 0,//36期月供
+    "sales_area": "全国",//销售区域
+    "examine": "wait"//审核状态  wait等待 pass通过 refuse拒绝 默认:wait
 }
 ```
 
