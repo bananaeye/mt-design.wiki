@@ -1132,6 +1132,7 @@ get-request: /v1/op/supplies
   	"address":"成都",
   	"car_model_id":"", //车型id
   	"is_shelf_off":0,//是否下架  1是 0否
+  	"examine":0,  //审核状态 wait等待 pass通过 refuse拒绝
   	"keyword":"" //关键字
 }
 ```
