@@ -2054,19 +2054,17 @@ response: error
 }
 ```
 
-
-
 ### 7、线索收到服务费
 
 post-request: /v1/:client/threads/:thread_id/deal
 
 ```json
 {
-  "token":"",
-  "wxxid":"",
-  "sales_id":"",
-  "thread_id":"",
-  "schema_id":""
+    "token":"",
+    "wxxid":"",
+    "sales_id":"",
+    "thread_id":"",
+    "schema_id":""
 }
 ```
 
@@ -2074,7 +2072,7 @@ response: success
 
 ```json
 {
-  "result":"ok"
+    "result":"ok"
 }
 ```
 
@@ -2082,12 +2080,10 @@ response: error
 
 ```json
 {
-  "result":"fail",
-  "message":""
+    "result":"fail",
+    "message":""
 }
 ```
-
-
 
 ### 8、关闭线索
 
@@ -2477,11 +2473,9 @@ response: error
 }
 ```
 
-
-
 ### 7、客户详情
 
- get-request: /v1/:client/customs/:thread_id
+get-request: /v1/:client/customs/:thread_id
 
 ```json
 {
@@ -2495,30 +2489,18 @@ response: success
 
 ```json
 {
-  "result":"ok",
-  "id":"",
-  "custom_unionid":"",
-  "name":"",
-  "avatar":"",
-  "phone":"",
-   "shop_name":"",//店铺名称
-    "sales_name":"",//销售名称
-    "sales_phone":"",//销售电话
-    "model_name":"",//意向车型
-    "demand":"",//客户需求
-    "intentional_vehicle":{
-    "model_id":"",
-    "model_name":"",
-    "create_time","",//线索创建时间
-  },
-  "schema_id":"",
-  "is_schema_computed":"",
-  "is_realname_audited":"",
-  "status":"",
+    "result":"ok",
+    "id":"",
+    "custom_unionid": "09c65515aecd0e3c506d4e7e0e5c7632",
+    "name": "周杰伦",
+    "avatar": null,
+    "phone": "18628195054",
+    "schema_id": 410,
+    "status": "living",
     "sex": null,//性别 0：女，1男
     "age": null,//年级
     "marrige_info": null,//C:已婚有子女,M:已婚无子女,S:未婚,W:丧偶,D:离异
-    "fixed_phone": "",//固定电话
+    "fixed_phone": "028-65983265",//固定电话
     "resident_addr": "",//居住地址
     "driver_license": "",//驾驶证号码
     "driver_type": null,//准驾车型A1/A2/A3/B1/B2/C1/C2/C3/C4/D/E/FM/N/P
@@ -2527,63 +2509,94 @@ response: success
     "company_phone": "",//单位电话
     "company_post": "",//公司职务
     "income_after_tax": "0.00",//税后月工资
-    "purpose": "",//网约车(wy)/家用(jy)/企业租赁(qyzl)/其他(qt)/
-    "use_city": "",//用车城市
-    "nation": "",//民族
-  "audit_notice":{
-    "audit_id":"",
-    "result":"",
-    "reason":"",
-    "message":"",
-    "show_tips":""
-  },
-  "credit_info": {
-    "credit_info_id": ,
-    "name": "",
-    "phone": "",
-    "bank_card_no": "",
-    "id_card_no": "",
-    "approved":1,//1 表批准通过
-    "mcb_id_card_photo": null,//铭车绑身份证正面
-    "mcb_id_card_back_photo": null,//身份证反面
-    "mcb_bank_card_photo": null,//银行卡照片
-    "mcb_driver_license_photo": null,//驾照
-    "mcb_residence_permit_photo": null,//居住证照片
-    "mcb_credit_report_photo": null,//征信报告
-    "mcb_bank_water_photo_1": null,//银行流水
-    "mcb_bank_water_photo_2": null,//银行流水
-    "mcb_bank_water_photo_3": null,//银行流水
-    "bank_addr": "",//银行所在地
-    "bank_name": "",//银行名称
-    "bank_sub_name": ""//银行代扣用开户支行名称
-  },
-  "contacts":[
-      {
-       "id":1,
-        "type":1,//1:联系人 2:共同承租人 3:担保人
-        "contact_rela":"",//MA(配偶)/PA(父母)/BR(兄弟)/SI(姐妹)/ES(其他)
-        "contact_name":"",//联系人姓名
-        "contact_mobile":"",//联系人手机号
-        "contact_idno":"",//联系人证件号码
-        "contact_addr":"",//联系人地址
-        "contact_bank_card_no":"",//银行卡号
-      }
-  ]
-  "follow_up_records":[
-    {
-      "id":"",
-      "sales_id":"",
-      "sales_name":"",
-      "sales_avatar":"",
-      "time":"",
-      "method":"",
-      "intention_level":"",
-      "message":""
+    "purpose": "wy",//网约车(wy)/家用(jy)/企业租赁(qyzl)/其他(qt)/
+    "use_city": "北京",//用车城市
+    "nation": "1",//民族
+    "model_name": "2017款 奥迪A3 Limousine 35 TFSI 时尚型",
+    "demand": "",//客户需求
+    "create_time": "2018-02-23 14:06:09",
+    "is_schema_computed": true,
+    "is_realname_audited": true,
+    "is_auditing": false,
+    "shop_name":"",//店铺名称
+    "sales_name":"",//销售名称
+    "sales_phone":"",//销售电话
+    "intentional_vehicle":{
+        "model_id":1128957,
+        "full_name":"2017款 奥迪A3 Limousine 35 TFSI 时尚型"
     },
-    {
-      "...":"..."
-    }
-  ]
+    "audit_notice":{
+        "audit_id": 38,
+        "result": "pass",
+        "reason": "测试环境信审驳回测试5",
+        "message": "审核通过！",
+        "order_no": "20180223685380013187",//订单号
+        "show_tips": 1
+    },
+    "credit_info": {
+        "credit_info_id": 827,
+        "name": "蒲贤春",
+        "phone": "18628195054",
+        "bank_card_no": "6212264402060977224",
+        "id_card_no": "511502198601252295",
+        "approved": 0,//1 表批准通过
+        "mcb_id_card_photo": null,//铭车绑身份证正面
+        "mcb_id_card_back_photo": null,//身份证反面
+        "mcb_bank_card_photo": null,//银行卡照片
+        "mcb_driver_license_photo": null,//驾照
+        "mcb_residence_permit_photo": null,//居住证照片
+        "mcb_credit_report_photo": null,//征信报告
+        "mcb_bank_water_photo_1": null,//银行流水
+        "mcb_bank_water_photo_2": null,//银行流水
+        "mcb_bank_water_photo_3": null,//银行流水
+        "bank_addr": "",//银行所在地
+        "bank_name": "",//银行名称
+        "bank_sub_name": ""//银行代扣用开户支行名称
+    },
+    "follow_up_records": [
+        {
+            "id": 661,
+            "sales_id": 128,
+            "name": "赖店长",
+            "avatar": "https://wx.qlogo.cn/mmopen/vi_32/IBK29XEnJYhAGe13DVEibUXhYib1ib8WrRnwWI8QCUX4lu2ibFC1bamrhvdvicncb0lkNHZfibvicWPzJicGHdGheFcUicQ/0",
+            "create_time": "2018-03-09 09:50:08",
+            "method": "ex-schema",
+            "intention_level": "",
+            "message": "切换意向车型为：2018款 奔驰C级 C 180 L 动感型运动版"
+        }
+        //......
+    ],
+    "contacts": [
+        {
+            "id": 26,
+            "type": 1,//1:联系人 2:共同承租人 3:担保人
+            "contact_rela": "ES",//MA(配偶)/PA(父母)/BR(兄弟)/SI(姐妹)/ES(其他)
+            "contact_name": "12313",//联系人姓名
+            "contact_mobile": "1312",//联系人手机号
+            "contact_idno": "123231",//联系人证件号码
+            "contact_addr": "",//联系人地址
+            "contact_bank_card_no": "1323",//银行卡号
+            "thread_id": 570,
+            "bank_card_photo": null,
+            "id_card_photo": null,
+            "id_card_back_photo": null,
+            "driver_license_photo": null,
+            "residence_permit_photo": null,
+            "credit_report_photo": null,
+            "bank_water_photo_1": null,
+            "bank_water_photo_2": null,
+            "bank_water_photo_3": null,
+            "mcb_id_card_photo": null,
+            "mcb_id_card_back_photo": null,
+            "mcb_bank_card_photo": null,
+            "mcb_driver_license_photo": null,
+            "mcb_residence_permit_photo": null,
+            "mcb_credit_report_photo": null,
+            "mcb_bank_water_photo_1": null,
+            "mcb_bank_water_photo_2": null,
+            "mcb_bank_water_photo_3": null
+        }
+    ]
 }
 ```
 
