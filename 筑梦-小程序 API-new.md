@@ -1531,7 +1531,7 @@ response error:
 
 ### 1、首页获取基础统计(op)
 
-get-request: /v1/partner/statistics/base
+get-request: /v1/op/statistics/base
 
 ```json
 {
@@ -2656,7 +2656,7 @@ response: error
     "fixed_phone": "",//固定电话
     "resident_addr": "",//居住地址
     "driver_license": "",//驾驶证号码
-    "driver_type": null,//准驾车型A1/A2/A3/B1/B2/C1/C2/C3/C4/D/E/FM/N/P
+    "driver_type": null,//准驾车型A1/A2/A3/B1/B2/C1/C2/C3
     "company_name": "",//单位名称
     "company_addr": "",//单位地址
     "company_phone": "",//单位电话
