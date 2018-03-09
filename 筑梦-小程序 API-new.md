@@ -2064,7 +2064,8 @@ post-request: /v1/:client/threads/:thread_id/deal
     "wxxid":"",
     "sales_id":"",
     "thread_id":"",
-    "schema_id":""
+    "schema_id":"",
+    "order_no":""
 }
 ```
 
