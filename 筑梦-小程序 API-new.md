@@ -3411,18 +3411,15 @@ response: error
 }
 ```
 
-
-
 ### 2、消息列表
 
 get-request: /v1/:client/messages
 
 ```json
 {
-  "token":"",
-  "staff_id":"",
-  "page_size":10,
-  "page_index":0
+    "staff_id":"",
+    "size":10,
+    "page":0
 }
 ```
 
@@ -3430,17 +3427,24 @@ response: success
 
 ```json
 {
-  "result":"ok",
-  "page_size":"",
-  "page_index":"",
-  "messages":{
-      "id":"",
-      "sender":"",
-      "sender_avatar":"",
-      "title":"",
-      "message":"",
-      "create_time":""
-  }
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 10,
+        "total": 23
+    },
+    "models": [
+        {
+            "id": 56,
+            "sender": "赖店长",
+            "sender_avatar": "https://wx.qlogo.cn/mmopen/vi_32/IBK29XEnJYhAGe13DVEibUXhYib1ib8WrRnwWI8QCUX4lu2ibFC1bamrhvdvicncb0lkNHZfibvicWPzJicGHdGheFcUicQ/0",
+            "title": "实名认证通过",
+            "message": "你的客户哈哈，已通过实名认证！",
+            "is_new": 1,
+            "create_time": "2018-03-10 13:48:50"
+        }
+      //......
+    ]
 }
 ```
 
