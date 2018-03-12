@@ -265,14 +265,16 @@ post-request: v1/partner/shops/:id
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"id":"22",
-	"shop_name":"西南第一店",
-	"city":"上海市,上海市,徐汇区",
-	"address":"中山路1号",
-	"introduction":"店铺介绍店铺介绍店铺介绍店铺介绍店铺介绍店铺介绍店铺介绍店铺介绍店铺介绍",	
-	"phone":"18628280266",
-	"master_name":"赖店长"
+	"result":"ok",
+	"id":91,
+	"shop_name":"北京第一店",
+	"phone":"18628280866",
+	"city":"北京 ",
+	"address":"北京东路",
+	"introduction":"的发生",
+	"master_name":"赖店长",
+	"logo":"https://wx.qlogo.cn/mmopen/vi_32/IBK29XEnJYhAGe13DVEibUXhYib1ib8WrRnwWI8QCUX4lu2ibFC1bamrhvdvicncb0lkNHZfibvicWPzJicGHdGheFcUicQ/0",
+	"type":"team" //shop  team  ss_shop  ss_team
 }
 ```
 
@@ -289,7 +291,7 @@ response: error
 ```json
 {
   	"result":"fail",
-  	"message":"",
+  	"message":""
 }
 ```
 
