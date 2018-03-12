@@ -2491,6 +2491,7 @@ response: success
 {
     "result":"ok",
     "id":"",
+    "sales_id": 128,
     "custom_unionid": "09c65515aecd0e3c506d4e7e0e5c7632",
     "name": "周杰伦",
     "avatar": null,
@@ -3287,7 +3288,7 @@ response: success
 
 ```json
 {
-  "result": "ok",
+  "result": "ok"
 }
 ```
 
@@ -3299,8 +3300,6 @@ response: error
   "message":""
 }
 ```
-
-
 
 ### 9、梦想车二审回调处理接口
 
