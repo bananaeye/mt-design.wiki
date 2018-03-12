@@ -2515,12 +2515,10 @@ response: success
     "model_name": "2017款 奥迪A3 Limousine 35 TFSI 时尚型",
     "demand": "",//客户需求
     "create_time": "2018-02-23 14:06:09",
-    "is_schema_computed": true,
-    "is_realname_audited": true,
-    "is_auditing": false,
     "shop_name":"",//店铺名称
     "sales_name":"",//销售名称
     "sales_phone":"",//销售电话
+    "is_realname_audited": true,//是否实名认证
     "intentional_vehicle":{
         "model_id":1128957,
         "full_name":"2017款 奥迪A3 Limousine 35 TFSI 时尚型"
@@ -2530,7 +2528,6 @@ response: success
         "result": "pass",
         "reason": "测试环境信审驳回测试5",
         "message": "审核通过！",
-        "order_no": "20180223685380013187",//订单号
         "show_tips": 1
     },
     "credit_info": {
@@ -2596,7 +2593,25 @@ response: success
             "mcb_bank_water_photo_2": null,
             "mcb_bank_water_photo_3": null
         }
-    ]
+    ],
+    "schemas_status": { //当前翻案状态
+        "is_schema_computed": 1, //是否计算(产生首付)
+        "is_audit": 1, //是否提交审核
+        "is_auditing": 1, //是否在审核中
+        "not_pass_reason": "",//驳回提示
+        "is_order": 0,//是否产生订单(审核通过产生,失败没有)
+        "order_no": "",//订单号
+        "order_status": ""
+        //订单状态
+        //审核通过（待收服务费）	audit_pass
+        //待收首付（收到服务费）	wait_first_payment
+        //待采车				wait_purchasing
+        //待付运（待发车）		wait_shipment
+        //运输中				in_transit
+        //待交车				wait_handover
+        //交易完成				deal
+        //交易关闭				closed
+    }
 }
 ```
 
