@@ -2802,6 +2802,62 @@ response: error
 
 ## 九、方案
 
+### 1、方案列表
+
+get-request: :version/:client/schemas
+
+```json
+{
+    "model_name_like":"",
+    "thread_id":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 17
+    },
+    "models": [
+        {
+            "id": 436,
+            "is_current": 0,
+            "model_id": "1134870",
+            "model_price": "0",
+            "market_price": "0",
+            "first_payment": "0",
+            "update_time": "2018-03-13 17:15:22",
+            "month_supply_1st_year": "0",
+            "model_name": "2018款 奔驰C级 C 180 L 动感型运动版",
+            "series_pic": "http://seriespic.che300.com/10d85d2cf3091e4a9083103dd0557157",
+            "brand_name": "奔驰",
+            "series_name": "奔驰C级"
+        }
+        //......
+    ]
+  
+}
+```
+
+response: error
+
+```json
+{
+    "result":"fail",
+    "message":""
+}
+```
+
+
+
+
+
+
 ### 1、提交方案审核
 
 post-request: /v1/xapp/schemas/:schema_id/audits/apply
