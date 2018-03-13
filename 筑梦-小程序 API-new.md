@@ -2277,14 +2277,14 @@ get-request: /v1/:client/customs/history
 
 ```json
 {
-  "token":"",
-  "sales_id":"",
-  "req_all_customs":"",			// 1: request all following customs of shop by master
+    "token":"",
+    "sales_id":"",
+    "page":"",
+    "size":"",
+    "custom_name_like":"",//客户名称模糊查询
+    "date_range":"",//时间段查询 data range: yesterday, last-3days, last-week, last-month
+    "req_all_customs":"",			// 1: request all following customs of shop by master
   								// 0: request customs following by sales
-  "custom_name_like":"",
-  "date_range":"", 				// data range: yesterday, last-3days, last-week, last-month
-  "page_size":"",
-  "page_index":""
 }
 ```
 
@@ -2292,25 +2292,30 @@ response: success
 
 ```json
 {
-  "result":"ok",
-  "page_size":"",
-  "page_index":"",
-  "threads":[
-    {
-      "id":"",
-      "name":"",
-      "avatar":"",
-      "phone":"",
-      "intentional_vehicle":"",
-      "sales_id":"",
-      "last_update":"",
-      "last_message":"",
-         "clue_source":"",//客户来源 'in-store','wechat','activity','expansion'
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 10,
+        "total": 3
     },
-    {
-      "...":"..."
-    }
-  ]
+    "models": [
+        {
+            "id": 124,  //历史客户id
+            "thread_id": 568, //线索(客户)id
+            "sales_id": 128,//当前线索(客户)销售人员id
+            "release_time": "2018-02-22 17:50:12",//历史客户生成时间
+            "release_type": "close",//历史客户状态
+            "name": "周润发",//线索人名称
+            "avatar": null,//线索人头像
+            "phone": "18654545788",//先说人电话
+            "model_name": "2018款 奔驰C级 C 180 L 动感型运动版",//车型
+            "last_update": "2018-02-22 17:50:12",//线索最后跟新时间
+            "last_message": "赖店长关闭线索！",//线索最后跟新状态
+            "clue_source": "",//线索来源 'in-store','wechat','activity','expansion'
+            "thread_status": "closed" //当前线索状态
+        }
+        // ......
+    ]
 }
 ```
 
@@ -2318,8 +2323,8 @@ response: error
 
 ```JSON
 {
-  "result":"fail",
-  "message":""
+    "result":"fail",
+    "message":""
 }
 ```
 
