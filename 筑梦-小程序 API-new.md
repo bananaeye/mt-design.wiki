@@ -2818,6 +2818,7 @@ response: success
 ```json
 {
     "result": "ok",
+    "thread_id": "569",
     "meta": {
         "page": 1,
         "size": 20,
