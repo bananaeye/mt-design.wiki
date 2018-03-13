@@ -2223,12 +2223,11 @@ get-request: /v1/:client/customs/following
 
 ```json
 {
-  "token":"",
-  "sales_id":"",
-  "custom_name_like":"",
-  "intentional_level":"",
-  "page_size":"",
-  "page_index":""
+    "page":"",
+    "size":"",
+    "sales_id":"",
+    "custom_name_like":"",
+    "intention_level":""  //c,b,a,h
 }
 ```
 
@@ -2236,27 +2235,28 @@ response: success
 
 ```json
 {
-  "result":"ok",
-  "page_size":"",
-  "page_index":"",
-  "threads":[
-    {
-      "id":"",
-      "name":"",
-      "avatar":"",
-      "phone":"",
-      "model_name":"",
-      "intentional_level":"",
-      "sales_id":"",
-      "sales_name":"",
-      "last_update":"",
-      "last_message":"",
-      "clue_source":"",//客户来源 'in-store','wechat','activity','expansion'
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 10,
+        "total": 2
     },
-    {
-      "...":"..."
-    }
-  ]
+    "models": [
+        {
+            "id": 569,
+            "sales_id": 128,
+            "name": "刘德华",
+            "avatar": null,
+            "phone": "18628280566",
+            "model_name": "2018款 奔驰C级 C 180 L 动感型运动版",
+            "intention_level": "a",
+            "last_update": "2018-03-13 16:20:58",
+            "last_message": "切换意向车型为：2018款 奔驰C级 C 180 L 动感型运动版",
+            "clue_source": "",
+            "sales_name": "赖店长"
+        }
+        //......
+    ]
 }
 ```
 
@@ -2264,8 +2264,8 @@ response: error
 
 ```json
 {
-  "result":"fail",
-  "message":""
+    "result":"fail",
+    "message":""
 }
 ```
 
