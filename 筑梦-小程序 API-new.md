@@ -3952,122 +3952,16 @@ response: error
 
 ## 十三、用户
 
-### 1、操作员信息
-
-get-request: /v1/op/users/:id
-
-```json
-{
-  "token":"",
-  "id":""
-}
-```
-
-response: success
-
-```json
-{
-    "result": "ok",
-    "id": 1,
-    "username": "admin",//账号（原手机号）
-    "type": "manager",
-    "nickname":"",//昵称    
-    "base_access": 1,
-    "shop_management": 1,
-    "schema_management": 1,
-    "order_management": 1,
-    "storage_management": 1
-}
-```
-
-response: error
-
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-### 2、修改操作员
-
-post-request: /v1/op/users
-
-```json
-{
-  "token":"",
-  "id":""//有为跟新 无为添加
-  "username":"",//账号（原手机号）
-  "password":"",//MD5 加密后
-  "nickname":"",//昵称
-  "base_access":0,//基础权限
-  "schema_audit":1,//审核权限
-  "user_management":1,//用户管理
-  "order_management":1,//订单管理
-  "storage_management":0//仓库管理
-  "status":"" //enable 启用(默认)   disable 关闭 
-}
-```
-
-response: success
-
-```json
-{
-  "result": "ok",
-}
-```
-
-response: error
-
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-
-
-###3、删除操作员
-
-delete-request: /v1/op/users/:id
-
-```json
-{
-  "token":"",
-  "id":""
-}
-```
-
-response: success
-
-```json
-{
-  "result":"ok",
-}
-```
-
-response: error
-
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-
-
-### 4、操作员用户列表
+### 1、操作员用户列表
 
 get-request: /v1/op/users
 
 ```json
 {
-  "token":"",
-  "page":"",
-  "size":"",
-  "staus":""
+    "token":"",
+    "page":"",
+    "size":"",
+    "staus":""
 }
 ```
 
@@ -4092,9 +3986,154 @@ response: success
             "order_management": 0,
             "storage_management": 0,
             "status": "enable"
-        },
-   		.......
+        }
+   		//.......
     ]
+}
+```
+
+response: error
+
+```json
+{
+    "result":"fail",
+    "message":""
+}
+```
+
+### 2、查看操作员信息
+
+get-request: /v1/op/users/:id
+
+```json
+{
+    "token":"",
+    "id":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "id": 1,
+    "username": "admin",//账号（原手机号）
+    "type": "manager",
+    "nickname":"",//昵称    
+    "base_access": 1,
+    "shop_management": 1,
+    "schema_management": 1,
+    "order_management": 1,
+    "storage_management": 1
+}
+```
+
+response: error
+
+```json
+{
+    "result":"fail",
+    "message":""
+}
+```
+
+### 3、添加操作员
+
+post-request: /v1/op/users
+
+```json
+{
+    "phone":"",//注册手机号 必填 唯一
+    "type":"",//账号类型 manager:后台管理员,agency:代理商管理员
+    "username":"",//用户名 唯一 
+    "password":"",//电话后6位 MD5 加密后
+    "contact_name":"",//联系人名称
+    "entity_name":"",//实体名称
+    "address":"",//地区
+    "base_access":0,//基础权限
+    "shop_management":1,//店铺权限
+    "schema_management":1,//方案权限
+    "user_management":1,//用户管理
+    "order_management":1,//订单管理
+    "storage_management":0,//仓库管理
+    "status":"" //enable 启用(默认)   disable 关闭 
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+    "result":"fail",
+    "message":""
+}
+```
+
+### 4、修改操作员
+
+put-request: /v1/op/users
+
+```json
+{
+    "id":"22"
+    "phone":"",//注册手机号 唯一
+    "type":"",//账号类型 manager:后台管理员,agency:代理商管理员
+    "username":"",//用户名 唯一 
+    "password":"",//电话后6位 MD5 加密后
+    "contact_name":"",//联系人名称
+    "entity_name":"",//实体名称
+    "address":"",//地区
+    "base_access":0,//基础权限
+    "shop_management":1,//店铺权限
+    "schema_management":1,//方案权限
+    "user_management":1,//用户管理
+    "order_management":1,//订单管理
+    "storage_management":0,//仓库管理
+    "status":"" //enable 启用(默认)   disable 关闭 
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+    "result":"fail",
+    "message":""
+}
+```
+
+### 5、删除操作员
+
+delete-request: /v1/op/users/:id
+
+```json
+{
+  "id":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
 }
 ```
 
@@ -4106,6 +4145,10 @@ response: error
   "message":""
 }
 ```
+
+
+
+
 
 
 
