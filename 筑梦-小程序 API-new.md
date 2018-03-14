@@ -1147,7 +1147,10 @@ response: success
             "shop_name": "赖店铺",
             "model_id": 1128957,
             "model_info": "红色/卡其",
-            "is_normal": 0
+            "is_normal": 0,
+            "last_update":"",//最后更新时间
+            "audit_notice_time":"",//审核通知时间
+        
         }
 		//......
     ]
