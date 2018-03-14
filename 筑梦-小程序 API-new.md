@@ -4696,7 +4696,7 @@ response: success
 	"contact_name":"", //联系人姓名
 	"password:"", //密码
 	"address":"", //地区
-	"type":"", //代理商类型 （Individual:个人代理 、city：城市独立代理、direct：直营代理）
+	"agencie_type":"", //代理商类型 （Individual:个人代理 、city：城市独立代理、direct：直营代理）
     "shops_number":""//店铺数量
 }
 ```
@@ -4742,7 +4742,7 @@ response: success
             "entity_name": "三大丰富的",//代理商名
             "contact_name": "撒旦法国定是",//联系人姓名
             "address": "成都",//地区
-            "type": "direct",//代理商类型
+            "agencie_type": "direct",//代理商类型
             "shops_number": 0 //店铺数量(暂无法排序)
         }
         //.....
@@ -4772,7 +4772,7 @@ post-request:  /v1/:client/agencies
     "contact_name":"", //联系人姓名
     "password:"", //密码
     "address":"", //地区
-    "type":"", //代理商类型 （Individual:个人代理 、city：城市独立代理、direct：直营代理）
+    "agencie_type":"", //代理商类型 （Individual:个人代理 、city：城市独立代理、direct：直营代理）
 }
 ```
 
@@ -4804,7 +4804,7 @@ post-request:  /v1/:client/agencies/:id
     "name":"", //代理商名
     "contact_name":"", //联系人姓名
     "address":"", //地区
-    "type":"", //代理商类型 （Individual:个人代理 、city：城市独立代理、direct：直营代理）
+    "agencie_type":"", //代理商类型 （Individual:个人代理 、city：城市独立代理、direct：直营代理）
 }
 
 ```
