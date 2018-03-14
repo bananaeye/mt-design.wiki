@@ -101,36 +101,7 @@ response: error
 }
 ```
 
-### 3、后台用户/代理商修改密码
 
-post-request: /v1/op/modify_password
-
-```json
-{
-    "token":"",
-    "id":"",
-    "require_reset":"",	// If set, 'old_password' and 'new_password' will be ignore
-    "old_password":"",
-    "new_password":""
-}
-```
-
-response: success
-
-```json
-{
-    "result":"ok"
-}
-```
-
-response: error
-
-```json
-{
-    "result":"fail",
-    "message":""
-}
-```
 
 ### 4、后台用户/代理商登出
 
@@ -1134,7 +1105,7 @@ get-request: /v1/op/supplies
 	"size":20, //默认20
   	"address":"成都",
   	"car_model_id":"", //车型id
-  	"is_shelf_off":0,//是否下架  1是 0否
+  	"is_shelf_off":0,//是否下架  1是 0否 all全部
   	"examine":0,  //审核状态 wait等待 pass通过 refuse拒绝
   	"keyword":"" //关键字
 }
@@ -4013,15 +3984,14 @@ response: error
 ```
 
 
-## 十三、用户
+## 十三、后台用户
 
-### 1、操作员用户列表
+### 1、列表
 
 get-request: /v1/op/users
 
 ```json
 {
-    "token":"",
     "page":"",
     "size":"",
     "staus":""
@@ -4064,7 +4034,7 @@ response: error
 }
 ```
 
-### 2、查看操作员信息
+### 2、详情
 
 get-request: /v1/op/users/:id
 
@@ -4209,11 +4179,35 @@ response: error
 }
 ```
 
+### 6、修改/重置密码
 
+post-request: /v1/op/modify_password
 
+```json
+{
+	"id":23,
+	"require_reset":1,	//0修改密码 1重置密码
+	"old_password":"4401de33b7ff32692b7e6cf9f68fbab0",
+	"new_password":"e10adc3949ba59abbe56e057f20f883e"
+}
+```
 
+response: success
 
+```json
+{
+    "result":"ok"
+}
+```
 
+response: error
+
+```json
+{
+    "result":"fail",
+    "message":""
+}
+```
 
 ## 十四、工具
 
