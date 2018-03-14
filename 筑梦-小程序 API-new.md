@@ -246,6 +246,7 @@ post-request: v1/partner/shops/:id
 	"master_name":"赖店长",
 	"logo":"https://wx.qlogo.cn/mmopen/vi_32/IBK29XEnJYhAGe13DVEibUXhYib1ib8WrRnwWI8QCUX4lu2ibFC1bamrhvdvicncb0lkNHZfibvicWPzJicGHdGheFcUicQ/0",
 	"type":"team" //shop  team  ss_shop  ss_team
+    "agency_id":""
 }
 ```
 
@@ -4460,6 +4461,44 @@ response: error
   	"message":""
 }
 ```
+
+
+
+### 9、运费查询
+
+post-request: version/:client/tools/costs/transportation
+
+old_Route: api/v1.supplies/get_transportation_costs
+
+```json
+{
+	"token":"03cd0f9bf3fd705731b731af6d063b02",
+	"from_city":"成都",
+	"to_city":"北京"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "base_fee": "800"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 
+
+
 
 ## 十五、跟进
 
