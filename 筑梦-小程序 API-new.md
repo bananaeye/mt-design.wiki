@@ -2224,12 +2224,11 @@ get-request: /v1/:client/customs/following
 
 ```json
 {
-  "token":"",
-  "sales_id":"",
-  "custom_name_like":"",
-  "intentional_level":"",
-  "page_size":"",
-  "page_index":""
+    "page":"",
+    "size":"",
+    "sales_id":"",
+    "custom_name_like":"",
+    "intention_level":""  //c,b,a,h
 }
 ```
 
@@ -2237,27 +2236,28 @@ response: success
 
 ```json
 {
-  "result":"ok",
-  "page_size":"",
-  "page_index":"",
-  "threads":[
-    {
-      "id":"",
-      "name":"",
-      "avatar":"",
-      "phone":"",
-      "model_name":"",
-      "intentional_level":"",
-      "sales_id":"",
-      "sales_name":"",
-      "last_update":"",
-      "last_message":"",
-      "clue_source":"",//客户来源 'in-store','wechat','activity','expansion'
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 10,
+        "total": 2
     },
-    {
-      "...":"..."
-    }
-  ]
+    "models": [
+        {
+            "id": 569,
+            "sales_id": 128,
+            "name": "刘德华",
+            "avatar": null,
+            "phone": "18628280566",
+            "model_name": "2018款 奔驰C级 C 180 L 动感型运动版",
+            "intention_level": "a",
+            "last_update": "2018-03-13 16:20:58",
+            "last_message": "切换意向车型为：2018款 奔驰C级 C 180 L 动感型运动版",
+            "clue_source": "",
+            "sales_name": "赖店长"
+        }
+        //......
+    ]
 }
 ```
 
@@ -2265,8 +2265,8 @@ response: error
 
 ```json
 {
-  "result":"fail",
-  "message":""
+    "result":"fail",
+    "message":""
 }
 ```
 
@@ -2278,14 +2278,14 @@ get-request: /v1/:client/customs/history
 
 ```json
 {
-  "token":"",
-  "sales_id":"",
-  "req_all_customs":"",			// 1: request all following customs of shop by master
+    "token":"",
+    "sales_id":"",
+    "page":"",
+    "size":"",
+    "custom_name_like":"",//客户名称模糊查询
+    "date_range":"",//时间段查询 data range: yesterday, last-3days, last-week, last-month
+    "req_all_customs":"",			// 1: request all following customs of shop by master
   								// 0: request customs following by sales
-  "custom_name_like":"",
-  "date_range":"", 				// data range: yesterday, last-3days, last-week, last-month
-  "page_size":"",
-  "page_index":""
 }
 ```
 
@@ -2293,25 +2293,30 @@ response: success
 
 ```json
 {
-  "result":"ok",
-  "page_size":"",
-  "page_index":"",
-  "threads":[
-    {
-      "id":"",
-      "name":"",
-      "avatar":"",
-      "phone":"",
-      "intentional_vehicle":"",
-      "sales_id":"",
-      "last_update":"",
-      "last_message":"",
-         "clue_source":"",//客户来源 'in-store','wechat','activity','expansion'
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 10,
+        "total": 3
     },
-    {
-      "...":"..."
-    }
-  ]
+    "models": [
+        {
+            "id": 124,  //历史客户id
+            "thread_id": 568, //线索(客户)id
+            "sales_id": 128,//当前线索(客户)销售人员id
+            "release_time": "2018-02-22 17:50:12",//历史客户生成时间
+            "release_type": "close",//历史客户状态
+            "name": "周润发",//线索人名称
+            "avatar": null,//线索人头像
+            "phone": "18654545788",//先说人电话
+            "model_name": "2018款 奔驰C级 C 180 L 动感型运动版",//车型
+            "last_update": "2018-02-22 17:50:12",//线索最后跟新时间
+            "last_message": "赖店长关闭线索！",//线索最后跟新状态
+            "clue_source": "",//线索来源 'in-store','wechat','activity','expansion'
+            "thread_status": "closed" //当前线索状态
+        }
+        // ......
+    ]
 }
 ```
 
@@ -2319,8 +2324,8 @@ response: error
 
 ```JSON
 {
-  "result":"fail",
-  "message":""
+    "result":"fail",
+    "message":""
 }
 ```
 
@@ -2797,6 +2802,63 @@ response: error
 
 
 ## 九、方案
+
+### 1、方案列表
+
+get-request: :version/:client/schemas
+
+```json
+{
+    "model_name_like":"",
+    "thread_id":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 17
+    },
+    "models": [
+        {
+            "id": 436,
+            "thread_id": "569",
+            "is_current": 0,
+            "model_id": "1134870",
+            "model_price": "0",
+            "market_price": "0",
+            "first_payment": "0",
+            "update_time": "2018-03-13 17:15:22",
+            "month_supply_1st_year": "0",
+            "model_name": "2018款 奔驰C级 C 180 L 动感型运动版",
+            "series_pic": "http://seriespic.che300.com/10d85d2cf3091e4a9083103dd0557157",
+            "brand_name": "奔驰",
+            "series_name": "奔驰C级"
+        }
+        //......
+    ]
+  
+}
+```
+
+response: error
+
+```json
+{
+    "result":"fail",
+    "message":""
+}
+```
+
+
+
+
+
 
 ### 1、提交方案审核
 
@@ -3953,122 +4015,16 @@ response: error
 
 ## 十三、用户
 
-### 1、操作员信息
-
-get-request: /v1/op/users/:id
-
-```json
-{
-  "token":"",
-  "id":""
-}
-```
-
-response: success
-
-```json
-{
-    "result": "ok",
-    "id": 1,
-    "username": "admin",//账号（原手机号）
-    "type": "manager",
-    "nickname":"",//昵称    
-    "base_access": 1,
-    "shop_management": 1,
-    "schema_management": 1,
-    "order_management": 1,
-    "storage_management": 1
-}
-```
-
-response: error
-
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-### 2、修改操作员
-
-post-request: /v1/op/users
-
-```json
-{
-  "token":"",
-  "id":""//有为跟新 无为添加
-  "username":"",//账号（原手机号）
-  "password":"",//MD5 加密后
-  "nickname":"",//昵称
-  "base_access":0,//基础权限
-  "schema_audit":1,//审核权限
-  "user_management":1,//用户管理
-  "order_management":1,//订单管理
-  "storage_management":0//仓库管理
-  "status":"" //enable 启用(默认)   disable 关闭 
-}
-```
-
-response: success
-
-```json
-{
-  "result": "ok",
-}
-```
-
-response: error
-
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-
-
-###3、删除操作员
-
-delete-request: /v1/op/users/:id
-
-```json
-{
-  "token":"",
-  "id":""
-}
-```
-
-response: success
-
-```json
-{
-  "result":"ok",
-}
-```
-
-response: error
-
-```json
-{
-  "result":"fail",
-  "message":""
-}
-```
-
-
-
-### 4、操作员用户列表
+### 1、操作员用户列表
 
 get-request: /v1/op/users
 
 ```json
 {
-  "token":"",
-  "page":"",
-  "size":"",
-  "staus":""
+    "token":"",
+    "page":"",
+    "size":"",
+    "staus":""
 }
 ```
 
@@ -4093,9 +4049,154 @@ response: success
             "order_management": 0,
             "storage_management": 0,
             "status": "enable"
-        },
-   		.......
+        }
+   		//.......
     ]
+}
+```
+
+response: error
+
+```json
+{
+    "result":"fail",
+    "message":""
+}
+```
+
+### 2、查看操作员信息
+
+get-request: /v1/op/users/:id
+
+```json
+{
+    "token":"",
+    "id":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "id": 1,
+    "username": "admin",//账号（原手机号）
+    "type": "manager",
+    "nickname":"",//昵称    
+    "base_access": 1,
+    "shop_management": 1,
+    "schema_management": 1,
+    "order_management": 1,
+    "storage_management": 1
+}
+```
+
+response: error
+
+```json
+{
+    "result":"fail",
+    "message":""
+}
+```
+
+### 3、添加操作员
+
+post-request: /v1/op/users
+
+```json
+{
+    "phone":"",//注册手机号 必填 唯一
+    "type":"",//账号类型 manager:后台管理员,agency:代理商管理员
+    "username":"",//用户名 唯一 
+    "password":"",//电话后6位 MD5 加密后
+    "contact_name":"",//联系人名称
+    "entity_name":"",//实体名称
+    "address":"",//地区
+    "base_access":0,//基础权限
+    "shop_management":1,//店铺权限
+    "schema_management":1,//方案权限
+    "user_management":1,//用户管理
+    "order_management":1,//订单管理
+    "storage_management":0,//仓库管理
+    "status":"" //enable 启用(默认)   disable 关闭 
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+    "result":"fail",
+    "message":""
+}
+```
+
+### 4、修改操作员
+
+put-request: /v1/op/users
+
+```json
+{
+    "id":"22"
+    "phone":"",//注册手机号 唯一
+    "type":"",//账号类型 manager:后台管理员,agency:代理商管理员
+    "username":"",//用户名 唯一 
+    "password":"",//电话后6位 MD5 加密后
+    "contact_name":"",//联系人名称
+    "entity_name":"",//实体名称
+    "address":"",//地区
+    "base_access":0,//基础权限
+    "shop_management":1,//店铺权限
+    "schema_management":1,//方案权限
+    "user_management":1,//用户管理
+    "order_management":1,//订单管理
+    "storage_management":0,//仓库管理
+    "status":"" //enable 启用(默认)   disable 关闭 
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+    "result":"fail",
+    "message":""
+}
+```
+
+### 5、删除操作员
+
+delete-request: /v1/op/users/:id
+
+```json
+{
+  "id":""
+}
+```
+
+response: success
+
+```json
+{
+  "result":"ok"
 }
 ```
 
@@ -4107,6 +4208,10 @@ response: error
   "message":""
 }
 ```
+
+
+
+
 
 
 
