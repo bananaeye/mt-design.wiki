@@ -2818,7 +2818,6 @@ response: success
 ```json
 {
     "result": "ok",
-    "thread_id": "569",
     "meta": {
         "page": 1,
         "size": 20,
@@ -2827,6 +2826,7 @@ response: success
     "models": [
         {
             "id": 436,
+            "thread_id": "569",
             "is_current": 0,
             "model_id": "1134870",
             "model_price": "0",
