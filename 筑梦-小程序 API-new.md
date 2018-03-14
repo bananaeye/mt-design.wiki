@@ -245,7 +245,7 @@ post-request: v1/partner/shops/:id
 	"introduction":"的发生",
 	"master_name":"赖店长",
 	"logo":"https://wx.qlogo.cn/mmopen/vi_32/IBK29XEnJYhAGe13DVEibUXhYib1ib8WrRnwWI8QCUX4lu2ibFC1bamrhvdvicncb0lkNHZfibvicWPzJicGHdGheFcUicQ/0",
-	"type":"team" //shop  team  ss_shop  ss_team
+	"type":"team", //shop  team  ss_shop  ss_team
     "agency_id":""
 }
 ```
@@ -997,12 +997,11 @@ get-request: /v1/xapp/supplies
 
 ```json
 {
-	"token":"03cd0f9bf3fd705731b731af6d063b02",
-	"page_index":"1",
-	"page_size":"6",
+	"page":"1",
+	"size":"6",
 	"model_id":"",
 	"city":"成都",
-  	"brand_name":"奥迪"
+  	"brand_name":"奥迪",
   	"vehicle_name_like":"A3"
 }
 ```
@@ -1012,17 +1011,42 @@ response: success
 ```json
 {
     "result": "ok",
-    "supplies":[
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 40
+    },
+    "models": [
         {
-            "id": 8,
-            "series_pic": "",
-            "model_name": "2017款 奥迪A3 Sportback 35 TFSI 进取型",
+            "id": 178,
+            "store_name": "河北第一店铺",
+            "model_name": "2017款 奥迪A3 Limousine 35 TFSI 时尚型",
             "price": "350000",
             "outer_color": "红色",
             "inner_color": "卡其",
-            "city": "成都"
-        },
-      ...
+            "city": "四川省,成都市",
+            "stock": 10,
+            "status": 0,
+            "invoice_type": "ZZP",
+            "create_time": "2018-03-14 09:39:41",
+            "invoice_price": "360000",
+            "formalities_delay_days": 3,
+            "sales_area": "全国",
+            "profit_financing": "8888",
+            "decoration": "88",
+            "freight": "88",
+            "purchase_tax": "88",
+            "vav_tax": "88",
+            "strong_insurance": "88",
+            "commercial_insurance": "88",
+            "model_price": 218600,
+            "series_pic": "http://seriespic.che300.com/60c821b0392deac4334266471e20aeac",
+            "shop_name": "赖店铺",
+            "model_id": 1128957,
+            "model_info": "红色/卡其",
+            "is_normal": 1
+        }
+        //......
     ]
 }
 ```
@@ -1031,8 +1055,8 @@ response error:
 
 ```json
 {
-  "result":"fail",
-  "message":""
+    "result":"fail",
+    "message":""
 }
 ```
 
@@ -1071,7 +1095,7 @@ response: success
             "inner_color": "棕色",
             "city": "成都市",
             "stock": 1,
-            "is_shelf_off": 1,
+            "status": 1,
             "invoice_type": "ZZP", //发票类型 ZZP:增值税发票  LHP:落户发票
             "invoice_price": "35000",
             "formalities_delay_days": 10,
@@ -1105,8 +1129,7 @@ get-request: /v1/op/supplies
 	"size":20, //默认20
   	"address":"成都",
   	"car_model_id":"", //车型id
-  	"is_shelf_off":0,//是否下架  1是 0否 all全部
-  	"examine":0,  //审核状态 wait等待 pass通过 refuse拒绝
+  	"status":"", //0上架 1下架 2待审核 3已拒绝
   	"keyword":"" //关键字
 }
 ```
@@ -1131,7 +1154,7 @@ response: success
             "inner_color": "卡其",
             "city": "四川省,成都市",
             "stock": 10, //库存
-            "is_shelf_off": 0, //是否下架 0否 1是
+            "status": 0, //0上架 1下架 2待审核 3已拒绝
             "invoice_type": "ZZP", //发票类型 ZZP:增值税发票  LHP:落户发票
             "create_time": "2018-02-05 17:12:26", //创建时间
             "invoice_price": "3600", //最终落户发票价
@@ -1177,7 +1200,7 @@ get-request:/v1/xapp/supplies/my
 	"store_id":"9",
 	"page":"1",
 	"size":"2",
-	"is_shelf_off":"",
+	"status":"",//0上架 1下架
   	"brand_name":"奥迪",
   	"vehicle_name_like":"2017款"
 }
@@ -1196,10 +1219,10 @@ response: success
             "price": "350000",
             "outer_color": "红色",
             "inner_color": "卡其",
-            "city": "成都"
-          	"is_shelf_off":"0"
+            "city": "成都",
+          	"status":"0"
         },
-      ...
+      //...
     ]
 }
 ```
@@ -1248,7 +1271,7 @@ response: success
     "invoice_price": "3600",
     "formalities_delay_days": 0,
     "create_time": "2018-02-05 17:12:26",
-    "is_shelf_off": 0,
+    "status": 0,
     "query_number": 0,
     "profit_financing": "0",
     "purchase_tax": "0",
@@ -1294,7 +1317,7 @@ post-request: /v1/:client/supplies
     "invoice_type": "ZZP",//发票类型 ZZP:增值税发票  LHP:落户发票 默认:ZZP
     "invoice_price": "1514545",//最终落户发票价
     "formalities_delay_days": 3,//手续延迟天数
-    "is_shelf_off": 0,////是否下架 0否 1是 默认:0 
+    "stauts": 0,//0上架 1下架 2待审核 3已拒绝 默认为2
     "profit_financing": 0,//利润加融
     "decoration": 0,//装饰费
     "freight": 0,//运输费
@@ -1314,7 +1337,7 @@ response: success
 
 ```json
 {
-    "result": "ok",
+    "result": "ok"
 }
 ```
 
@@ -1349,7 +1372,7 @@ put-request: /v1/:client/supplies/:id
     "invoice_type": "ZZP",//发票类型 ZZP:增值税发票  LHP:落户发票 默认:ZZP
     "invoice_price": "1514545",//最终落户发票价
     "formalities_delay_days": 3,//手续延迟天数
-    "is_shelf_off": 0,////是否下架 0否 1是 默认:0 
+    "status": 0,//0上架 1
     "profit_financing": 0,//利润加融
     "decoration": 0,//装饰费
     "freight": 0,//运输费
@@ -1390,7 +1413,7 @@ post-request: /v1/:client/supplies/muti/publish
 {
 	"token":"03cd0f9bf3fd705731b731af6d063b02",
 	"supply_ids":["1","2"],
-	"is_shelf_off":"1"
+	"status":"1"
 }
 ```
 
