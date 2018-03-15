@@ -3274,7 +3274,11 @@ response: success
     "thread_id": 99,
     "schemas_id": 79,
     "credit_info_id": 48,
-    "submit_time": "2018-01-08 16:36:03"
+    "submit_time": "2018-01-08 16:36:03"，
+    "status":"",//auditing_1st'一审,'auditing_2nd'二审,'pass'通过,'refuse'直拒,'reject'驳回
+    "not_pass_reason":"",//反馈信息
+    "for_review_time":"",//送审时间
+    "last_update":"",//最后更新时间（反馈时间）
 }
 ```
 
