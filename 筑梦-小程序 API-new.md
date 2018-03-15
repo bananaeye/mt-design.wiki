@@ -2334,12 +2334,12 @@ post-request: /v1/:client/customs/auth/photo
 
 ```json
 {
-  "token":"",
-  "wxxid":"",
-  "credit_register_id":"",	// if has
-  "custom_unionid":"",
-  "image_for":"",			// id_card / driver_license / bank_card / application_form
-  "file":""
+    "token":"",
+    "wxxid":"",
+    "credit_register_id":"",	// if has
+    "custom_unionid":"",
+    "image_for":"",			// id_card / driver_license / bank_card / application_form
+    "file":""
 }
 ```
 
@@ -2369,15 +2369,26 @@ response: error
 
 ```json
 {
-  "token":"",
-  "wxxid":"",
-  "credit_register_id":"",	// if has image uploaded.
-  "custom_unionid":"",
-  "name":"",
-  "phone":"",
-  "id_card_no":"",
-  "bank_card_no":"",
-  "code":""//短信验证码
+    "credit_info_id":"",//信用登记_id(存在跟新,不存在为添加)
+    "wxxid":"",
+    "custom_unionid":"",
+    "name":"",
+    "phone":"",
+    "id_card_no":"",
+    "bank_card_no":"",
+    "id_card_photo":"",
+    "driver_license_photo":"",
+    "bank_card_photo":"",
+    "mcb_id_card_photo":"",
+    "mcb_driver_license_photo":"",
+    "mcb_bank_card_photo":"",
+    "other_photo_1":"",
+    "other_photo_2":"",
+    "other_photo_3":"",
+    "other_photo_4":"",
+    "other_photo_5":"",
+    "approved":"",//批准通过 0否,发送验证码 1是,不发送验证码
+    "code":""//短信验证码
 }
 ```
 
@@ -2636,10 +2647,10 @@ response: error
 
 ```json
 {
-  "file":"",
-  "type_name":"",//bank_card_photo,id_card_photo,id_card_back_photo,driver_license_photo,residence_permit_photo,credit_report_photo,bank_water_photo_1,bank_water_photo_2,bank_water_photo_3
-    "credit_info_id":"",//信用登记 id
-    "audit_schemas_id":"" //审核di
+    "file":"",//必填 图片文件
+    "type_name":"",//必填  类型名称:bank_card_photo,id_card_photo,id_card_back_photo,driver_license_photo,residence_permit_photo,credit_report_photo,bank_water_photo_1,bank_water_photo_2,bank_water_photo_3
+    "audit_schemas_id":"", //必填 审核方案 id 
+    "credit_info_id":""//非必填 信用登记 id (非存在的情况下自动更新到数据库)
 }
 ```
 
@@ -2709,10 +2720,10 @@ response: error
 
 ```json
 {
-  "thread_id":"",
-  "name":"", 
-  "phone":"",   
-  "schema_id":"",
+    "thread_id":"",
+    "name":"", 
+    "phone":"",   
+    "schema_id":"",
     "sex": null,//性别 0：女，1男
     "age": null,//年级
     "marrige_info": null,//C:已婚有子女,M:已婚无子女,S:未婚,W:丧偶,D:离异
@@ -2729,7 +2740,7 @@ response: error
     "use_city": "",//用车城市
     "nation": "01",//民族 
     "credit_info": {
-        "credit_info_id": ,
+        "credit_info_id": "",
         "name": "",
         "phone": "",
         "bank_card_no": "",
@@ -2746,34 +2757,34 @@ response: error
         "bank_addr": "",//银行所在地
         "bank_name": "",//银行名称
         "bank_sub_name": ""//银行代扣用开户支行名称
-      },
-   "contacts":[
-      {
-        "type":1,//1:联系人 2:共同承租人 3:担保人
-        "contact_rela":"",//MA(配偶)/PA(父母)/BR(兄弟)/SI(姐妹)/ES(其他)
-        "contact_name":"",//联系人姓名
-        "contact_mobile":"",//联系人手机号
-        "contact_idno":"",//联系人证件号码 
-        "contact_bank_card_no":"",//银行卡号
-      }，
+    },
+    "contacts":[
         {
-        "type":2,//1:联系人 2:共同承租人 3:担保人
-        "contact_rela":"",//MA(配偶)/PA(父母)/BR(兄弟)/SI(姐妹)/ES(其他)
-        "contact_name":"",//联系人姓名
-        "contact_mobile":"",//联系人手机号
-        "contact_idno":"",//联系人证件号码 
-        "contact_bank_card_no":"",//银行卡号
-        "mcb_id_card_photo": null,//铭车绑身份证正面
-        "mcb_id_card_back_photo": null,//身份证反面
-        "mcb_bank_card_photo": null,//银行卡照片
-        "mcb_driver_license_photo": null,//驾照
-        "mcb_residence_permit_photo": null,//居住证照片
-        "mcb_credit_report_photo": null,//征信报告
-        "mcb_bank_water_photo_1": null,//银行流水
-        "mcb_bank_water_photo_2": null,//银行流水
-        "mcb_bank_water_photo_3": null,//银行流水
-      }
-  ]
+            "type":1,//1:联系人 2:共同承租人 3:担保人
+            "contact_rela":"",//MA(配偶)/PA(父母)/BR(兄弟)/SI(姐妹)/ES(其他)
+            "contact_name":"",//联系人姓名
+            "contact_mobile":"",//联系人手机号
+            "contact_idno":"",//联系人证件号码 
+            "contact_bank_card_no":"",//银行卡号
+        },
+        {
+            "type":2,//1:联系人 2:共同承租人 3:担保人
+            "contact_rela":"",//MA(配偶)/PA(父母)/BR(兄弟)/SI(姐妹)/ES(其他)
+            "contact_name":"",//联系人姓名
+            "contact_mobile":"",//联系人手机号
+            "contact_idno":"",//联系人证件号码 
+            "contact_bank_card_no":"",//银行卡号
+            "mcb_id_card_photo": null,//铭车绑身份证正面
+            "mcb_id_card_back_photo": null,//身份证反面
+            "mcb_bank_card_photo": null,//银行卡照片
+            "mcb_driver_license_photo": null,//驾照
+            "mcb_residence_permit_photo": null,//居住证照片
+            "mcb_credit_report_photo": null,//征信报告
+            "mcb_bank_water_photo_1": null,//银行流水
+            "mcb_bank_water_photo_2": null,//银行流水
+            "mcb_bank_water_photo_3": null,//银行流水
+        }
+    ]
 }
 ```
 
@@ -2789,8 +2800,8 @@ response: error
 
 ```json
 {
-  "result":"fail",
-  "message":""
+    "result":"fail",
+    "message":""
 }
 ```
 
@@ -4022,6 +4033,7 @@ get-request: /v1/op/users
 
 ```json
 {
+    "type":"", //supermanager  manager
     "page":"",
     "size":"",
     "staus":""
