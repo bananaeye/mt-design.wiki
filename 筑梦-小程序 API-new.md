@@ -519,8 +519,9 @@ get-request: /v1/:client/shops/stores
 
 ```json
 {
-  "token":"",
-  "shop_ids":[""]
+    "shop_ids":[91,54,44],
+    "page":1,
+    "size":20
 }
 ```
 
@@ -528,23 +529,26 @@ response: success
 
 ```json
 {
-  "result":"ok",
-  "shop_id":"",
-  "stores":[
-    {
-      "id":"",
-      "logo":"",
-      "name":"",
-      "city":"",
-      "address":"",
-      "latitude":"",
-      "longitude":"",
-      "introduction":""
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 4
     },
-    {
-      "...":"..."
-    }
-  ]
+    "models": [
+        {
+            "id": 164,
+            "shop_id": 91,
+            "name": "北京第一店",
+            "logo": "http://mtapi.kq47.xxx/https://wx.qlogo.cn/mmopen/vi_32/IBK29XEnJYhAGe13DVEibUXhYib1ib8WrRnwWI8QCUX4lu2ibFC1bamrhvdvicncb0lkNHZfibvicWPzJicGHdGheFcUicQ/0",
+            "city": "北京 ",
+            "address": "北京东路",
+            "latitude": null,
+            "longitude": null,
+            "introduction": ""
+        }
+        //......
+    ]
 }
 ```
 
@@ -552,12 +556,10 @@ response: error
 
 ```json
 {
-  "result":"fail",
-  "message":""
+    "result":"fail",
+    "message":""
 }
 ```
-
-
 
 ###	11、店员列表
 
@@ -2369,7 +2371,7 @@ response: error
 
 ```json
 {
-    "credit_info_id":"",//信用登记_id(存在跟新,不存在为添加)
+    "credit_info_id":"",//信用登记_id(存在跟新,不存在为添加) 
     "wxxid":"",
     "custom_unionid":"",
     "name":"",
