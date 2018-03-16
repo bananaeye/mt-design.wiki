@@ -1646,9 +1646,9 @@ get-request: /v1/xapp/statistics/shop_performance
 
 ```json
 {
-	"token":"",
-  	"staff_id":""
-  	"shop_id":""
+    "token":"",
+    "staff_id":"",
+    "shop_id":""
 }
 ```
 
@@ -2940,9 +2940,7 @@ response: success
         "shop_name": "奔腾一汽"				 //店铺名称
     },
   "schema":{
-  
     "settled_city":"",                    	// 落户地
-
     "invoice_type":"",						// 经销商开票类型
     "invoice_price":"",						// 经销商开票价
     "settled_invoice_price":"",				// 最终落户发票价
@@ -3589,7 +3587,7 @@ post-request: /v1/xapp/messages/mark
 
 ```json
 {
-  "token":""，
+  "token":"",
   "id":433,
   "staff_id":40
 }
