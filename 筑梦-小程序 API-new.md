@@ -2745,6 +2745,16 @@ response: error
         "phone": "",
         "bank_card_no": "",
         "id_card_no": "", 
+        "id_card_photo": null,//身份证正面
+        "id_card_back_photo": null,//身份证反面
+        "bank_card_photo": null,//银行卡照片
+        "driver_license_photo": null,//驾照
+        "residence_permit_photo": null,//居住证照片
+        "credit_report_photo": null,//征信报告
+        "bank_water_photo_1": null,//银行流水
+        "bank_water_photo_2": null,//银行流水
+        "bank_water_photo_3": null,//银行流水
+        
         "mcb_id_card_photo": null,//铭车绑身份证正面
         "mcb_id_card_back_photo": null,//身份证反面
         "mcb_bank_card_photo": null,//银行卡照片
