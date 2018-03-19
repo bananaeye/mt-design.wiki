@@ -34,5 +34,3 @@ typora-copy-images-to: images
 9. [合作商线索池管理](https://github.com/hezhaoyun/mt-design/wiki/fs409-partener-manage-clue-pool)
 10. [合作商查看成交记录](https://github.com/hezhaoyun/mt-design/wiki/fs410-partener-check-records)
 
-
-
