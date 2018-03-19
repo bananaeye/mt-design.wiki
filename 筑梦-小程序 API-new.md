@@ -3266,15 +3266,12 @@ response: error
 }
 ```
 
-
-
 ### 6、获取审核详情
 
 get-request:  /v1/:client/schemas/audited/:id
 
 ```json
 {
-	"token":"75f08c13b588935fb15da5ce8198a5ee",
 	"id":"1"
 }
 ```
@@ -3287,16 +3284,17 @@ response: success
     "wxxid": 11,
     "shop_name": "奔腾一汽",
     "sales_name": "曾小小",
+    "entity_name": "啊啊啊",//合作商名称
     "sales_phone": "18111674220",
     "custom_unionid": "6",
     "thread_id": 99,
     "schemas_id": 79,
     "credit_info_id": 48,
-    "submit_time": "2018-01-08 16:36:03"，
+    "submit_time": "2018-01-08 16:36:03",
     "status":"",//auditing_1st'一审,'auditing_2nd'二审,'pass'通过,'refuse'直拒,'reject'驳回
     "not_pass_reason":"",//反馈信息
     "for_review_time":"",//送审时间
-    "last_update":"",//最后更新时间（反馈时间）
+    "last_update":""//最后更新时间（反馈时间）
 }
 ```
 
