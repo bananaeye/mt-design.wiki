@@ -2885,23 +2885,17 @@ response: error
 }
 ```
 
-
-
-
-
-
 ### 1、提交方案审核
 
 post-request: /v1/xapp/schemas/:schema_id/audits/apply
 
 ```json
 {
-  "token":"",
-  "wxxid":"",
-  "sales_id":"",
-  "thread_id":"",
-  "credit_info_id":"",
-  "schema_id":""
+    "wxxid":"",
+    "sales_id":"",
+    "thread_id":"",
+    "credit_info_id":"",
+    "schema_id":""
 }
 ```
 
@@ -3365,17 +3359,14 @@ response: error
 }
 ```
 
-
-
-### 8、修改审核状态
+### 8、修改审核状态(一审驳回)
 
 post-request:  /v1/:client/schemas/audited/:id
 
 ```json
 {
-  "token":"75f08c13b588935fb15da5ce8198a5ee",
-  "id":"1",
-  "type":"audit_2nd" //audit_2nd,fail
+    "id":"1",
+    "refuse_reason":"" //驳回消息
 }
 ```
 
