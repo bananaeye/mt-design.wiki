@@ -4949,6 +4949,50 @@ response: error
 ## 十九、分类
 
 ### 列表
+post-request:  :version/:client/categories
+
+```json
+{
+	"type":"article", //类别  文章article 活动activity
+    "page":"",
+    "size":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 9999,
+        "total": 3
+    },
+    "models": [
+        {
+            "id": 30,
+            "type": "article",
+            "pid": 0,
+            "name": "科技资讯",
+            "image_url": "",
+            "create_time": "2018-03-28 10:34:45"
+        }
+        //......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
 
 
 ### 详情
