@@ -141,15 +141,15 @@ get-request: /v1/partner/shops
 
 ```json
 {
-	"page":"1",
-  	"size":"20",
-  	"agency_id":"",//合作商id 未分配:none_agencies
-  	"start_time":"", //开始时间 0000-00-00 00-00-00
-  	"end_time":"",//结束时间
-  	"address":"",//城市名
-  	"keyword":"",//城市、店铺名、店长名或手机
-  	"order":"",//排序字段
-  	"sort":""//asc:升序；desc:降序
+    "page":"1",
+    "size":"20",
+    "agency_id":"",//合作商id 未分配:none_agencies
+    "start_time":"", //开始时间 0000-00-00 00-00-00
+    "end_time":"",//结束时间
+    "address":"",//城市名
+    "keyword":"",//城市、店铺名、店长名或手机
+    "order":"",//排序字段
+    "sort":""//asc:升序；desc:降序
 }
 ```
 
@@ -168,16 +168,16 @@ response: success
             "id": 91,
             "shop_name": "北京第一店",
             "phone": "18628280866",
-            "logo": "https://wx.qlogo.cn/mmopen/vi_32/IBK29XEnJYhAGe13DVEibUXhYib1ib8WrRnwWI8QCUX4lu2ibFC1bamrhvdvicncb0lkNHZfibvicWPzJicGHdGheFcUicQ/0",
+            "logo": "",
             "city": "北京 ",
             "apply_time": "2018-02-22 09:49:15",//申请时间
             "create_time": "2018-02-22 09:50:52",//创建时间
             "type": "shop",//店铺类型 零售门店:shop 业务团队:team 平台零售门店:ss_shop  平台业务团队:ss_team
             "master_name": "赖店长",
-            "avatar": "https://wx.qlogo.cn/mmopen/vi_32/IBK29XEnJYhAGe13DVEibUXhYib1ib8WrRnwWI8QCUX4lu2ibFC1bamrhvdvicncb0lkNHZfibvicWPzJicGHdGheFcUicQ/0",
+            "avatar": "",
             "entity_name": "撒旦法" //代理商名称
-        },
-		......
+        }
+		//......
     ]
 }
 ```
@@ -186,11 +186,10 @@ response: error
 
 ```json
 {
-  result:"fail",
+    "result":"fail",
+    "message":""
 }
 ```
-
-
 
 ### 2、获取通过审核店铺详情
 
@@ -391,7 +390,7 @@ response: error
 
 ### 7、店铺申请列表
 
-get-request: /v1/partner/shops/applies
+get-request: /v1/op/shops/applies
 
 ```json
 {
@@ -427,10 +426,11 @@ response: success
             "shop_name": "北京第一店",
             "city": "北京 ",
             "create_time": "2018-02-22 09:49:15",
+            "process_time": "2018-02-22 09:49:15",//操作时间
             "status": "pass",
             "type": "shop"
-        },
-		......
+        }
+		//......
     ]
 }
 ```
@@ -439,7 +439,7 @@ response: error
 
 ```json
 {
-  "result":"fail"
+    "result":"fail"
 }
 ```
 
@@ -2692,7 +2692,7 @@ post-request: /v1/xapp/customs
 	"model_id":"30452",
 	"model_name":"2016款 奥迪A3 Sportback 35 TFSI 进取型",
 	"demand":"想买车的很",
-  "clue_source":'in-store',//'in-store','wechat','activity','expansion'   
+    "clue_source":'in-store' //'in-store','wechat','activity','expansion'   
 }
 ```
 
@@ -4912,7 +4912,7 @@ response: error
 
 ## 十八、方案联系人
 
-###图片上传
+### 图片上传
 
 post-request:  :version/:client/contacts/pic/upload
 
@@ -4945,3 +4945,76 @@ response: error
   "message":""
 }
 ```
+
+## 十九、分类
+
+### 列表
+
+
+### 详情
+
+
+### 添加
+post-request:  :version/:client/categories
+
+```json
+{
+	"type":"article", //类别  文章article 活动activity
+	"pid":0,  //父级id
+	"name":"科技资讯", //名称 必填
+	"image_url":"" //图片地址
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+### 编辑
+put-request:  :version/:client/categories
+
+```json
+{
+	"id":"30",
+	"type":"article", //类别  文章article 活动activity
+	"pid":0,  //父级id
+	"name":"科技资讯", //名称
+	"image_url":"" //图片地址
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+
+
+
+
+
+### 删除
