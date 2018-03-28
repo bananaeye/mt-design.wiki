@@ -4804,7 +4804,7 @@ post-request:  /v1/:client/agencies
 
 ```json
 {
-    "username":"", //手机号
+    "phone":"", //手机号(用户名)
     "entity_name":"", //代理商名
     "contact_name":"", //联系人姓名
     "password:"", //密码
@@ -4838,7 +4838,7 @@ post-request:  /v1/:client/agencies/:id
 {
     "id":""//id
     "phone":"", //手机号
-    "name":"", //代理商名
+    "entity_name":"", //代理商名
     "contact_name":"", //联系人姓名
     "address":"", //地区
     "agencie_type":"", //代理商类型 （Individual:个人代理 、city：城市独立代理、direct：直营代理）
