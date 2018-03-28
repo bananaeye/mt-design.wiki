@@ -4949,7 +4949,8 @@ response: error
 ## 十九、分类
 
 ### 列表
-post-request:  :version/:client/categories
+
+get-request:  :version/:client/categories
 
 ```json
 {
@@ -4991,9 +4992,6 @@ response: error
   "message":""
 }
 ```
-
-
-
 
 ### 详情
 
