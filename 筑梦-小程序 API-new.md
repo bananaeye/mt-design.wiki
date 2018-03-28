@@ -5113,3 +5113,82 @@ response: error
   "message":""
 }
 ```
+
+## 十九、分类
+
+### 添加
+
+post-request:  :version/:client/articles
+
+```json
+{
+	"category_ids":[30,31], //分类id
+	"type":"article",  //分类
+	"title":"标题",   // 标题
+	"author":"张三",  //作者
+	"image_url":"",   
+	"video_url":"",
+	"commend":"0",    //推销
+	"tags":"热门,社会,编程",  //标签  
+	"description":"这是一段描述", //描述
+	"content":"正文正文正文正文正文正文正文",  //正文
+	"start_time":"2018-3-28 17:23:45", //开始时间
+	"end_time":"2019-3-28 17:23:45"   //结束时间
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 修改
+
+post-request:  :version/:client/articles/:id
+
+```json
+{
+	"id":"41",
+	"category_ids":[30,31], //分类id
+	"type":"article",  //分类
+	"title":"标题",   // 标题
+	"author":"张三",  //作者
+	"image_url":"",   
+	"video_url":"",
+	"commend":"0",    //推销
+	"tags":"热门,社会,编程",  //标签  
+	"description":"这是一段描述", //描述
+	"content":"正文正文正文正文正文正文正文",  //正文
+	"start_time":"2018-3-28 17:23:45", //开始时间
+	"end_time":"2019-3-28 17:23:45"   //结束时间
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
