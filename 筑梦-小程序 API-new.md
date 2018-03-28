@@ -5027,6 +5027,7 @@ response: error
 ```
 
 ### 添加
+
 post-request:  :version/:client/categories
 
 ```json
@@ -5054,7 +5055,9 @@ response: error
   "message":""
 }
 ```
+
 ### 编辑
+
 put-request:  :version/:client/categories/:id
 
 ```json
@@ -5084,9 +5087,29 @@ response: error
 }
 ```
 
-
-
-
-
-
 ### 删除
+
+delete-request:  :version/:client/categories/:id
+
+```json
+{
+	"ids":[20,30,40]
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
