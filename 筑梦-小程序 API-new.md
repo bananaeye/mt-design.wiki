@@ -4995,6 +4995,36 @@ response: error
 
 ### 详情
 
+get-request:  :version/:client/categories/:id
+
+```json
+{
+	"id":"30"
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "id": 30,
+    "type": "article",
+    "pid": 0,
+    "name": "科技资讯",
+    "image_url": "",
+    "create_time": "2018-03-28 10:34:45"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
 
 ### 添加
 post-request:  :version/:client/categories
@@ -5025,7 +5055,7 @@ response: error
 }
 ```
 ### 编辑
-put-request:  :version/:client/categories
+put-request:  :version/:client/categories/:id
 
 ```json
 {
