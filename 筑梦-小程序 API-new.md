@@ -5089,7 +5089,7 @@ response: error
 
 ### 删除
 
-delete-request:  :version/:client/categories/:id
+delete-request:  :version/:client/categories
 
 ```json
 {
@@ -5114,7 +5114,130 @@ response: error
 }
 ```
 
-## 十九、分类
+## 十九、文章
+
+### 列表
+
+get-request:  :version/:client/articles
+
+```json
+{
+	"type":"article", //类别  文章article 活动activity
+    "page":"",
+    "size":""
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "meta": {
+        "page": 1,
+        "size": 20,
+        "total": 4
+    },
+    "models": [
+        {
+            "id": 41,
+            "type": "article",
+            "title": "标题",
+            "author": "张三",
+            "image_url": "",
+            "video_url": "",
+            "commend": 0,
+            "tags": "热门,社会,编程",
+            "description": "这是一段描述",
+            "content": "正文正文正文正文正文正文正文",
+            "start_time": "2018-03-28 17:23:45",
+            "end_time": "2019-03-28 17:23:45",
+            "create_time": "2018-03-28 17:44:47",
+            "update_time": "2018-03-28 17:56:40",
+            "is_del": 0,
+            "categories": [
+                {
+                    "id": "30",
+                    "name": "科技"
+                },
+                {
+                    "id": "31",
+                    "name": "新闻"
+                },
+                {
+                    "id": "32",
+                    "name": "运动"
+                }
+            ]
+        }
+       //......
+    ]
+}
+```
+
+response: error
+
+```json
+{
+    "result":"fail",
+    "message":""
+}
+```
+### 详情
+
+get-request:  :version/:client/articles/:id
+
+```json
+{
+	"id":"article" //类别  文章article 活动activity
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok",
+    "id": 41,
+    "type": "article",
+    "title": "标题",
+    "author": "张三",
+    "image_url": "",
+    "video_url": "",
+    "commend": 0,
+    "tags": "热门,社会,编程",
+    "description": "这是一段描述",
+    "content": "正文正文正文正文正文正文正文",
+    "start_time": "2018-03-28 17:23:45",
+    "end_time": "2019-03-28 17:23:45",
+    "create_time": "2018-03-28 17:44:47",
+    "update_time": "2018-03-28 17:56:40",
+    "is_del": 0,
+    "categories": [
+        {
+            "id": "30",
+            "name": "科技"
+        },
+        {
+            "id": "31",
+            "name": "新闻"
+        },
+        {
+            "id": "32",
+            "name": "运动"
+        }
+    ]
+}
+```
+
+response: error
+
+```json
+{
+    "result":"fail",
+    "message":""
+}
+```
 
 ### 添加
 
@@ -5173,6 +5296,33 @@ post-request:  :version/:client/articles/:id
 	"content":"正文正文正文正文正文正文正文",  //正文
 	"start_time":"2018-3-28 17:23:45", //开始时间
 	"end_time":"2019-3-28 17:23:45"   //结束时间
+}
+```
+
+response: success
+
+```json
+{
+    "result": "ok"
+}
+```
+
+response: error
+
+```json
+{
+  "result":"fail",
+  "message":""
+}
+```
+
+### 删除
+
+delete-request:  :version/:client/articles
+
+```json
+{
+	"ids":[20,30,40]
 }
 ```
 
