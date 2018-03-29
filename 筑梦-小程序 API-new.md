@@ -5122,6 +5122,7 @@ get-request:  :version/:client/articles
 
 ```json
 {
+    "category_id":0,//分类id
 	"type":"article", //类别  文章article 活动activity
     "page":"",
     "size":""
