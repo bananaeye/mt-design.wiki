@@ -2470,7 +2470,7 @@ response: error
 ```json
 {
   "token":"",
-  "id":"",
+  "credit_register_id":"",
 }
 ```
 
