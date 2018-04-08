@@ -1,16 +1,16 @@
 /*
 Navicat MySQL Data Transfer
 
-Source Server         : mt_test
+Source Server         : mt_dev
 Source Server Version : 50637
 Source Host           : 120.77.250.138:3306
-Source Database       : mtcs
+Source Database       : mtkf
 
 Target Server Type    : MYSQL
 Target Server Version : 50637
 File Encoding         : 65001
 
-Date: 2018-04-08 10:53:49
+Date: 2018-04-08 10:56:03
 */
 
 SET FOREIGN_KEY_CHECKS=0;
@@ -36,7 +36,7 @@ CREATE TABLE `bd_applies_for_shop` (
   `status` enum('wait','pass','refuse') NOT NULL DEFAULT 'wait' COMMENT '审核状态',
   `type` enum('shop','team','ss_shop','ss_team') DEFAULT 'shop' COMMENT '零售门店:shop 业务团队:team 平台零售门店:ss_shop  平台业务团队:ss_team',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=164 DEFAULT CHARSET=utf8 COMMENT='店铺申请';
+) ENGINE=InnoDB AUTO_INCREMENT=77 DEFAULT CHARSET=utf8 COMMENT='店铺申请';
 
 -- ----------------------------
 -- Table structure for bd_applies_for_staff
@@ -58,7 +58,7 @@ CREATE TABLE `bd_applies_for_staff` (
   `processed` tinyint(1) NOT NULL DEFAULT '0' COMMENT '审核状态 0待审核 1已经审核',
   `approved` tinyint(1) DEFAULT '0',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=228 DEFAULT CHARSET=utf8 COMMENT='店员申请';
+) ENGINE=InnoDB AUTO_INCREMENT=76 DEFAULT CHARSET=utf8 COMMENT='店员申请';
 
 -- ----------------------------
 -- Table structure for bd_article_category
@@ -90,7 +90,7 @@ CREATE TABLE `bd_articles` (
   `update_time` timestamp NULL DEFAULT NULL,
   `is_del` tinyint(2) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=74 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='文章';
+) ENGINE=InnoDB AUTO_INCREMENT=76 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='文章';
 
 -- ----------------------------
 -- Table structure for bd_audit_schemas
@@ -111,7 +111,7 @@ CREATE TABLE `bd_audit_schemas` (
   `show_tips` tinyint(1) DEFAULT '1' COMMENT '显示提示',
   `mcb_order_id` varchar(20) DEFAULT '' COMMENT '铭车邦订单id',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=126 DEFAULT CHARSET=utf8 COMMENT='审核';
+) ENGINE=InnoDB AUTO_INCREMENT=47 DEFAULT CHARSET=utf8 COMMENT='审核';
 
 -- ----------------------------
 -- Table structure for bd_bg_users
@@ -136,7 +136,7 @@ CREATE TABLE `bd_bg_users` (
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `username` (`username`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=48 DEFAULT CHARSET=utf8 COMMENT='运营后台用户';
+) ENGINE=InnoDB AUTO_INCREMENT=52 DEFAULT CHARSET=utf8 COMMENT='运营后台用户';
 
 -- ----------------------------
 -- Table structure for bd_categories
@@ -151,7 +151,7 @@ CREATE TABLE `bd_categories` (
   `create_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `is_del` tinyint(2) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=77 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='类别';
+) ENGINE=InnoDB AUTO_INCREMENT=64 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='类别';
 
 -- ----------------------------
 -- Table structure for bd_che300_brands
@@ -270,7 +270,7 @@ CREATE TABLE `bd_contacts` (
   `mcb_bank_water_photo_2` text,
   `mcb_bank_water_photo_3` text,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM AUTO_INCREMENT=167 DEFAULT CHARSET=utf8 COMMENT='方案联系人表';
+) ENGINE=MyISAM AUTO_INCREMENT=66 DEFAULT CHARSET=utf8 COMMENT='方案联系人表';
 
 -- ----------------------------
 -- Table structure for bd_credit_register
@@ -313,7 +313,7 @@ CREATE TABLE `bd_credit_register` (
   `mcb_bank_water_photo_2` text,
   `mcb_bank_water_photo_3` text,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=903 DEFAULT CHARSET=utf8 COMMENT='信用登记(身份认证)';
+) ENGINE=InnoDB AUTO_INCREMENT=862 DEFAULT CHARSET=utf8 COMMENT='信用登记(身份认证)';
 
 -- ----------------------------
 -- Table structure for bd_follow_up_records
@@ -332,7 +332,7 @@ CREATE TABLE `bd_follow_up_records` (
   `del` tinyint(4) NOT NULL DEFAULT '0' COMMENT '1删除 0正常',
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1406 DEFAULT CHARSET=utf8 COMMENT='客户跟进记录';
+) ENGINE=InnoDB AUTO_INCREMENT=771 DEFAULT CHARSET=utf8 COMMENT='客户跟进记录';
 
 -- ----------------------------
 -- Table structure for bd_form_ids
@@ -346,7 +346,7 @@ CREATE TABLE `bd_form_ids` (
   `used_time` int(11) NOT NULL DEFAULT '0',
   `submit_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT=312 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for bd_freight_costs
@@ -400,7 +400,111 @@ CREATE TABLE `bd_goods_supplies` (
   `audit_notice_time` varchar(30) DEFAULT '' COMMENT '审核通知时间',
   `status` tinyint(1) DEFAULT '2' COMMENT '0上架 1下架 2待审核 3已拒绝',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=224 DEFAULT CHARSET=utf8 COMMENT='货源';
+) ENGINE=InnoDB AUTO_INCREMENT=210 DEFAULT CHARSET=utf8 COMMENT='货源';
+
+-- ----------------------------
+-- Table structure for bd_hot_activity
+-- ----------------------------
+DROP TABLE IF EXISTS `bd_hot_activity`;
+CREATE TABLE `bd_hot_activity` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) DEFAULT '' COMMENT '标题',
+  `model_id` int(11) DEFAULT NULL COMMENT '车型id',
+  `guiding_price` int(11) DEFAULT '0' COMMENT '指导价格',
+  `color` varchar(30) DEFAULT '' COMMENT '颜色',
+  `settled_city` varchar(30) DEFAULT '' COMMENT '落户地',
+  `sales_area` varchar(30) DEFAULT '' COMMENT '销售区域',
+  `quantity` int(11) DEFAULT '0' COMMENT '库存',
+  `sales_volume` int(11) DEFAULT '0' COMMENT '销售数量',
+  `cover` varchar(255) DEFAULT '' COMMENT '封面图片',
+  `content` text COMMENT '内容',
+  `tag` text COMMENT '活动标签(json) [{"img":"","tag":""}]',
+  `invoice_type` varchar(50) DEFAULT 'ZZP' COMMENT '上游发票类型 ''ZZP'',''LHP''',
+  `invoice_price` decimal(10,2) DEFAULT '0.00' COMMENT '发票金额',
+  `profit_financing` decimal(10,2) DEFAULT '0.00' COMMENT '额外加融',
+  `decoration` decimal(10,2) DEFAULT '0.00' COMMENT '装饰费',
+  `freight` decimal(10,2) DEFAULT '0.00' COMMENT '运费',
+  `commercial_insurance` decimal(10,2) DEFAULT '0.00' COMMENT '商业险',
+  `purchase_tax` decimal(10,2) DEFAULT '0.00' COMMENT '购置税',
+  `vav_tax` decimal(10,2) DEFAULT '0.00' COMMENT '车船税',
+  `strong_insurance` decimal(10,2) DEFAULT '0.00' COMMENT '交强险',
+  `reserved_profit` decimal(10,2) DEFAULT '0.00' COMMENT '预留利润',
+  `build_shop_subsidy` decimal(10,2) DEFAULT '0.00' COMMENT '建店补贴',
+  `license_fee` decimal(10,2) DEFAULT '0.00' COMMENT '上牌交付费',
+  `reward_marketing` decimal(10,2) DEFAULT '0.00' COMMENT '营销奖励',
+  `first_payment` decimal(10,2) DEFAULT '0.00' COMMENT '首付金额',
+  `first_payment_percent` decimal(10,2) DEFAULT '0.00' COMMENT '首付百分比',
+  `month_supply_1st_year` decimal(10,2) DEFAULT '0.00' COMMENT '首年月供',
+  `retainage` decimal(10,2) DEFAULT '0.00' COMMENT '一年后尾款',
+  `month_supply_retainage_36m` decimal(10,2) DEFAULT '0.00' COMMENT '30期月供',
+  `status` tinyint(2) DEFAULT '1' COMMENT '1上架，2下降',
+  `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `is_del` tinyint(2) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8 COMMENT='爆款活动表';
+
+-- ----------------------------
+-- Table structure for bd_hot_activity_customer
+-- ----------------------------
+DROP TABLE IF EXISTS `bd_hot_activity_customer`;
+CREATE TABLE `bd_hot_activity_customer` (
+  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(50) DEFAULT '' COMMENT '用户姓名',
+  `phone` varchar(20) DEFAULT '' COMMENT '手机号',
+  `id_card_no` varchar(32) DEFAULT '' COMMENT '身份证号',
+  `hot_activity_id` int(11) DEFAULT NULL COMMENT '爆款活动id',
+  `shop_id` int(11) DEFAULT NULL COMMENT '店铺id',
+  `staff_id` int(11) DEFAULT NULL COMMENT '销售id',
+  `custom_unionid` varchar(32) DEFAULT NULL,
+  `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP COMMENT '添加时间',
+  `is_del` tinyint(2) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COMMENT='意向客户';
+
+-- ----------------------------
+-- Table structure for bd_hot_activity_log
+-- ----------------------------
+DROP TABLE IF EXISTS `bd_hot_activity_log`;
+CREATE TABLE `bd_hot_activity_log` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `hot_activty_id` int(11) DEFAULT NULL COMMENT '活动id',
+  `type` tinyint(1) DEFAULT '0' COMMENT '1成交，2浏览，3分享',
+  `time` int(11) DEFAULT NULL,
+  `staff_id` int(11) DEFAULT NULL COMMENT '销售id',
+  `shop_id` int(11) DEFAULT NULL COMMENT '店铺id',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='爆款活动统计原始数据';
+
+-- ----------------------------
+-- Table structure for bd_hot_activity_shop
+-- ----------------------------
+DROP TABLE IF EXISTS `bd_hot_activity_shop`;
+CREATE TABLE `bd_hot_activity_shop` (
+  `hot_activity_id` int(11) NOT NULL DEFAULT '0' COMMENT '爆款活动id',
+  `shop_id` int(11) NOT NULL DEFAULT '0' COMMENT '店铺id，如果id为0表示平台爆款，所以店铺都可以查看'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='爆款-店铺关系表';
+
+-- ----------------------------
+-- Table structure for bd_market_price
+-- ----------------------------
+DROP TABLE IF EXISTS `bd_market_price`;
+CREATE TABLE `bd_market_price` (
+  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `city_name` varchar(32) NOT NULL DEFAULT '' COMMENT '省会城市名',
+  `city_id` int(11) NOT NULL DEFAULT '0',
+  `model_id` int(11) NOT NULL DEFAULT '0',
+  `che300_min_price` decimal(10,0) NOT NULL DEFAULT '0',
+  `che300_max_price` decimal(10,0) NOT NULL DEFAULT '0',
+  `che300_market_price` decimal(10,0) NOT NULL DEFAULT '0',
+  `che168_min_price` decimal(10,0) NOT NULL DEFAULT '0',
+  `che168_max_price` decimal(10,0) NOT NULL DEFAULT '0',
+  `che168_market_price` decimal(10,0) NOT NULL DEFAULT '0',
+  `mhc_min_price` decimal(10,0) NOT NULL DEFAULT '0',
+  `mhc_max_price` decimal(10,0) NOT NULL DEFAULT '0',
+  `mhc_market_price` decimal(10,0) NOT NULL DEFAULT '0',
+  `mt_market_price` decimal(10,0) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=730 DEFAULT CHARSET=utf8 COMMENT='车型市场价';
 
 -- ----------------------------
 -- Table structure for bd_messages
@@ -418,7 +522,7 @@ CREATE TABLE `bd_messages` (
   `is_new` tinyint(1) DEFAULT '1',
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP COMMENT '消息创建时间',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=164 DEFAULT CHARSET=utf8mb4 COMMENT='消息中心的消息列表';
+) ENGINE=InnoDB AUTO_INCREMENT=67 DEFAULT CHARSET=utf8mb4 COMMENT='消息中心的消息列表';
 
 -- ----------------------------
 -- Table structure for bd_orders
@@ -462,7 +566,7 @@ CREATE TABLE `bd_orders` (
   `last_update` timestamp NULL DEFAULT NULL COMMENT '最后更新时间',
   `status` enum('audit_pass','wait_first_payment','wait_purchasing','wait_shipment','in_transit','wait_handover','deal','closed') DEFAULT 'audit_pass' COMMENT '订单状态',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=48 DEFAULT CHARSET=utf8 COMMENT='订单表';
+) ENGINE=InnoDB AUTO_INCREMENT=34 DEFAULT CHARSET=utf8 COMMENT='订单表';
 
 -- ----------------------------
 -- Table structure for bd_profit_financing_config
@@ -511,7 +615,7 @@ CREATE TABLE `bd_purchase_schemas` (
   `mcb_order_id` varchar(20) DEFAULT '' COMMENT '铭车邦订单id',
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '创建订单时间',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=992 DEFAULT CHARSET=utf8 COMMENT='方案';
+) ENGINE=InnoDB AUTO_INCREMENT=504 DEFAULT CHARSET=utf8 COMMENT='方案';
 
 -- ----------------------------
 -- Table structure for bd_released_customs
@@ -525,7 +629,7 @@ CREATE TABLE `bd_released_customs` (
   `release_type` enum('give_back','auto_give_back','deal','close') NOT NULL DEFAULT 'give_back',
   `release_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=269 DEFAULT CHARSET=utf8 COMMENT='历史客户';
+) ENGINE=InnoDB AUTO_INCREMENT=140 DEFAULT CHARSET=utf8 COMMENT='历史客户';
 
 -- ----------------------------
 -- Table structure for bd_services_relationship
@@ -540,7 +644,7 @@ CREATE TABLE `bd_services_relationship` (
   `is_sales` tinyint(1) NOT NULL COMMENT '1表销售',
   `is_store_keeper` tinyint(1) NOT NULL COMMENT '1表仓管',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=377 DEFAULT CHARSET=utf8 COMMENT='店铺店员关系';
+) ENGINE=InnoDB AUTO_INCREMENT=160 DEFAULT CHARSET=utf8 COMMENT='店铺店员关系';
 
 -- ----------------------------
 -- Table structure for bd_shops
@@ -564,7 +668,7 @@ CREATE TABLE `bd_shops` (
   `ycd_store_id` varchar(32) DEFAULT '' COMMENT '一车贷提车门店id',
   PRIMARY KEY (`id`),
   UNIQUE KEY `phone` (`phone`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=102 DEFAULT CHARSET=utf8 COMMENT='店铺';
+) ENGINE=InnoDB AUTO_INCREMENT=101 DEFAULT CHARSET=utf8 COMMENT='店铺';
 
 -- ----------------------------
 -- Table structure for bd_shops_count
@@ -614,7 +718,7 @@ CREATE TABLE `bd_staff_performance` (
   `thread_missing_15days` int(11) DEFAULT '0' COMMENT '15天内丢失的线索条数    ',
   `thread_missing_7days` int(11) DEFAULT '0' COMMENT '7天内丢失的线索条数    ',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='销售业绩';
+) ENGINE=InnoDB AUTO_INCREMENT=141 DEFAULT CHARSET=utf8mb4 COMMENT='销售业绩';
 
 -- ----------------------------
 -- Table structure for bd_staffs
@@ -630,7 +734,20 @@ CREATE TABLE `bd_staffs` (
   `introduction` text,
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=340 DEFAULT CHARSET=utf8 COMMENT='员工表';
+) ENGINE=InnoDB AUTO_INCREMENT=140 DEFAULT CHARSET=utf8 COMMENT='员工表';
+
+-- ----------------------------
+-- Table structure for bd_statistics_hot_activty
+-- ----------------------------
+DROP TABLE IF EXISTS `bd_statistics_hot_activty`;
+CREATE TABLE `bd_statistics_hot_activty` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `hot_activity_id` int(11) DEFAULT NULL COMMENT '爆款活动id',
+  `page_view` int(11) DEFAULT '0' COMMENT '访问量',
+  `share_num` int(11) DEFAULT '0' COMMENT '分享次数',
+  `volume` int(11) DEFAULT NULL COMMENT '成交量',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='爆款活动统计信息';
 
 -- ----------------------------
 -- Table structure for bd_stores
@@ -648,7 +765,7 @@ CREATE TABLE `bd_stores` (
   `longitude` float DEFAULT NULL,
   `introduction` text,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=244 DEFAULT CHARSET=utf8 COMMENT='仓库';
+) ENGINE=InnoDB AUTO_INCREMENT=176 DEFAULT CHARSET=utf8 COMMENT='仓库';
 
 -- ----------------------------
 -- Table structure for bd_threads
@@ -670,7 +787,7 @@ CREATE TABLE `bd_threads` (
   `demand` text COMMENT '客户原始需求',
   `last_message` text COMMENT '最后消息',
   `intention_level` enum('c','b','a','h') DEFAULT 'a' COMMENT '意向等级',
-  `clue_source` enum('in-store','wechat','activity','expansion') DEFAULT 'in-store' COMMENT '线索来源',
+  `clue_source` enum('in-store','wechat','activity','expansion') DEFAULT 'in-store' COMMENT '线索来源//in-store到店  wechat微信  activity活动   expansion拓展',
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `last_update` timestamp NOT NULL,
   `is_auto_give_back` tinyint(1) DEFAULT '0' COMMENT '是否自动返还',
@@ -695,7 +812,7 @@ CREATE TABLE `bd_threads` (
   PRIMARY KEY (`id`),
   KEY `id` (`id`),
   KEY `sales_id` (`sales_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1314 DEFAULT CHARSET=utf8 COMMENT='线索';
+) ENGINE=InnoDB AUTO_INCREMENT=596 DEFAULT CHARSET=utf8 COMMENT='线索';
 
 -- ----------------------------
 -- Table structure for bd_wx_message_templates
@@ -707,7 +824,7 @@ CREATE TABLE `bd_wx_message_templates` (
   `message_type` varchar(50) NOT NULL DEFAULT '' COMMENT '''audit_notice'',''apply_notice'',''exit_notice'',''assignments_notice'',''exchange_Sales_thread_notice'',''close_thread_notice'',''follow_up_remind'',''credit_register_notice''',
   `wx_message_template_id` varchar(64) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
 -- Table structure for ims_account
@@ -721,8 +838,8 @@ CREATE TABLE `ims_account` (
   `isconnect` tinyint(4) NOT NULL,
   `isdeleted` tinyint(3) unsigned NOT NULL,
   PRIMARY KEY (`acid`),
-  KEY `idx_uniacid` (`uniacid`)
-) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=utf8;
+  KEY `idx_uniacid` (`uniacid`) USING BTREE
+) ENGINE=MyISAM AUTO_INCREMENT=35 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ims_account_wechats
@@ -750,7 +867,7 @@ CREATE TABLE `ims_account_wechats` (
   `subscribeurl` varchar(120) NOT NULL,
   `auth_refresh_token` varchar(255) NOT NULL,
   PRIMARY KEY (`acid`),
-  KEY `idx_key` (`key`)
+  KEY `idx_key` (`key`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -769,8 +886,8 @@ CREATE TABLE `ims_account_wxapp` (
   `secret` varchar(50) NOT NULL,
   `name` varchar(30) NOT NULL,
   PRIMARY KEY (`acid`),
-  KEY `uniacid` (`uniacid`)
-) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=utf8;
+  KEY `uniacid` (`uniacid`) USING BTREE
+) ENGINE=MyISAM AUTO_INCREMENT=35 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ims_article_case
@@ -806,7 +923,7 @@ CREATE TABLE `ims_article_category` (
   `displayorder` tinyint(3) unsigned NOT NULL,
   `type` varchar(15) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `type` (`type`)
+  KEY `type` (`type`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -847,8 +964,8 @@ CREATE TABLE `ims_article_news` (
   `createtime` int(10) unsigned NOT NULL,
   `click` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `title` (`title`),
-  KEY `cateid` (`cateid`)
+  KEY `title` (`title`) USING BTREE,
+  KEY `cateid` (`cateid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -866,8 +983,8 @@ CREATE TABLE `ims_article_notice` (
   `createtime` int(10) unsigned NOT NULL,
   `click` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `title` (`title`),
-  KEY `cateid` (`cateid`)
+  KEY `title` (`title`) USING BTREE,
+  KEY `cateid` (`cateid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -902,8 +1019,8 @@ CREATE TABLE `ims_article_unread_notice` (
   `uid` int(10) unsigned NOT NULL,
   `is_new` tinyint(3) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uid` (`uid`),
-  KEY `notice_id` (`notice_id`)
+  KEY `uid` (`uid`) USING BTREE,
+  KEY `notice_id` (`notice_id`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -915,7 +1032,7 @@ CREATE TABLE `ims_basic_reply` (
   `rid` int(10) unsigned NOT NULL,
   `content` varchar(1000) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `rid` (`rid`)
+  KEY `rid` (`rid`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=198 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -940,7 +1057,7 @@ CREATE TABLE `ims_business` (
   `industry2` varchar(10) NOT NULL,
   `createtime` int(10) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `idx_lat_lng` (`lng`,`lat`)
+  KEY `idx_lat_lng` (`lng`,`lat`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -956,7 +1073,7 @@ CREATE TABLE `ims_core_attachment` (
   `type` tinyint(3) unsigned NOT NULL,
   `createtime` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM AUTO_INCREMENT=25 DEFAULT CHARSET=utf8;
+) ENGINE=MyISAM AUTO_INCREMENT=5325 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ims_core_cache
@@ -990,10 +1107,10 @@ CREATE TABLE `ims_core_cron` (
   `status` tinyint(3) unsigned NOT NULL,
   `createtime` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `createtime` (`createtime`),
-  KEY `nextruntime` (`nextruntime`),
-  KEY `uniacid` (`uniacid`),
-  KEY `cloudid` (`cloudid`)
+  KEY `createtime` (`createtime`) USING BTREE,
+  KEY `nextruntime` (`nextruntime`) USING BTREE,
+  KEY `uniacid` (`uniacid`) USING BTREE,
+  KEY `cloudid` (`cloudid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1010,9 +1127,9 @@ CREATE TABLE `ims_core_cron_record` (
   `tag` varchar(5000) NOT NULL,
   `createtime` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`),
-  KEY `tid` (`tid`),
-  KEY `module` (`module`)
+  KEY `uniacid` (`uniacid`) USING BTREE,
+  KEY `tid` (`tid`) USING BTREE,
+  KEY `module` (`module`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1059,10 +1176,10 @@ CREATE TABLE `ims_core_paylog` (
   `card_fee` decimal(10,2) unsigned NOT NULL,
   `encrypt_code` varchar(100) NOT NULL,
   PRIMARY KEY (`plid`),
-  KEY `idx_openid` (`openid`),
-  KEY `idx_tid` (`tid`),
-  KEY `idx_uniacid` (`uniacid`),
-  KEY `uniontid` (`uniontid`)
+  KEY `idx_openid` (`openid`) USING BTREE,
+  KEY `idx_tid` (`tid`) USING BTREE,
+  KEY `idx_uniacid` (`uniacid`) USING BTREE,
+  KEY `uniontid` (`uniontid`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=239 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1095,9 +1212,9 @@ CREATE TABLE `ims_core_queue` (
   `type` tinyint(3) unsigned NOT NULL,
   `dateline` int(10) unsigned NOT NULL,
   PRIMARY KEY (`qid`),
-  KEY `uniacid` (`uniacid`,`acid`),
-  KEY `module` (`module`),
-  KEY `dateline` (`dateline`)
+  KEY `uniacid` (`uniacid`,`acid`) USING BTREE,
+  KEY `module` (`module`) USING BTREE,
+  KEY `dateline` (`dateline`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1113,8 +1230,8 @@ CREATE TABLE `ims_core_refundlog` (
   `fee` decimal(10,2) NOT NULL,
   `status` int(2) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `refund_uniontid` (`refund_uniontid`),
-  KEY `uniontid` (`uniontid`)
+  KEY `refund_uniontid` (`refund_uniontid`) USING BTREE,
+  KEY `uniontid` (`uniontid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1129,8 +1246,8 @@ CREATE TABLE `ims_core_resource` (
   `type` varchar(10) NOT NULL,
   `dateline` int(10) unsigned NOT NULL,
   PRIMARY KEY (`mid`),
-  KEY `acid` (`uniacid`),
-  KEY `type` (`type`)
+  KEY `acid` (`uniacid`) USING BTREE,
+  KEY `type` (`type`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1206,8 +1323,8 @@ CREATE TABLE `ims_coupon` (
   `source` tinyint(3) unsigned NOT NULL DEFAULT '2' COMMENT '来源，1是系统，2是微信',
   `dosage` int(10) unsigned DEFAULT '0' COMMENT '已领取数量',
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`,`acid`),
-  KEY `card_id` (`card_id`)
+  KEY `uniacid` (`uniacid`,`acid`) USING BTREE,
+  KEY `card_id` (`card_id`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1270,7 +1387,7 @@ CREATE TABLE `ims_coupon_location` (
   `status` tinyint(3) unsigned NOT NULL,
   `message` varchar(255) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`,`acid`)
+  KEY `uniacid` (`uniacid`,`acid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1284,8 +1401,8 @@ CREATE TABLE `ims_coupon_modules` (
   `couponid` int(10) unsigned NOT NULL DEFAULT '0',
   `module` varchar(30) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `cid` (`couponid`),
-  KEY `uniacid` (`uniacid`,`acid`)
+  KEY `cid` (`couponid`) USING BTREE,
+  KEY `uniacid` (`uniacid`,`acid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1314,9 +1431,9 @@ CREATE TABLE `ims_coupon_record` (
   `grantmodule` varchar(255) NOT NULL,
   `remark` varchar(255) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`,`acid`),
-  KEY `card_id` (`card_id`),
-  KEY `hash` (`hash`)
+  KEY `uniacid` (`uniacid`,`acid`) USING BTREE,
+  KEY `card_id` (`card_id`) USING BTREE,
+  KEY `hash` (`hash`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1329,7 +1446,7 @@ CREATE TABLE `ims_coupon_store` (
   `couponid` varchar(255) NOT NULL DEFAULT '',
   `storeid` int(10) unsigned NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
-  KEY `couponid` (`couponid`)
+  KEY `couponid` (`couponid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1348,7 +1465,7 @@ CREATE TABLE `ims_cover_reply` (
   `thumb` varchar(255) NOT NULL,
   `url` varchar(255) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `rid` (`rid`)
+  KEY `rid` (`rid`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=12 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1363,7 +1480,7 @@ CREATE TABLE `ims_custom_reply` (
   `start2` int(10) NOT NULL,
   `end2` int(10) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `rid` (`rid`)
+  KEY `rid` (`rid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1408,7 +1525,7 @@ CREATE TABLE `ims_mc_card` (
   `source` int(1) NOT NULL DEFAULT '1' COMMENT '1.系统会员卡，2微信会员卡',
   `card_id` varchar(250) NOT NULL DEFAULT '',
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`)
+  KEY `uniacid` (`uniacid`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1422,7 +1539,7 @@ CREATE TABLE `ims_mc_card_credit_set` (
   `share` varchar(500) NOT NULL,
   `content` text NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`)
+  KEY `uniacid` (`uniacid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1458,8 +1575,8 @@ CREATE TABLE `ims_mc_card_notices` (
   `content` text NOT NULL,
   `addtime` int(10) unsigned NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`),
-  KEY `uid` (`uid`)
+  KEY `uniacid` (`uniacid`) USING BTREE,
+  KEY `uid` (`uid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1474,9 +1591,9 @@ CREATE TABLE `ims_mc_card_notices_unread` (
   `is_new` tinyint(3) unsigned NOT NULL DEFAULT '1',
   `type` tinyint(3) unsigned NOT NULL DEFAULT '1' COMMENT '1:公共通知，2：个人通知',
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`),
-  KEY `uid` (`uid`),
-  KEY `notice_id` (`notice_id`)
+  KEY `uniacid` (`uniacid`) USING BTREE,
+  KEY `uid` (`uid`) USING BTREE,
+  KEY `notice_id` (`notice_id`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1495,9 +1612,9 @@ CREATE TABLE `ims_mc_card_record` (
   `remark` varchar(200) NOT NULL COMMENT '备注，只有管理员可以看',
   `addtime` int(10) unsigned NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`),
-  KEY `uid` (`uid`),
-  KEY `addtime` (`addtime`)
+  KEY `uniacid` (`uniacid`) USING BTREE,
+  KEY `uid` (`uid`) USING BTREE,
+  KEY `addtime` (`addtime`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1512,8 +1629,8 @@ CREATE TABLE `ims_mc_card_sign_record` (
   `is_grant` tinyint(3) unsigned NOT NULL DEFAULT '0',
   `addtime` int(10) unsigned NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`),
-  KEY `uid` (`uid`)
+  KEY `uniacid` (`uniacid`) USING BTREE,
+  KEY `uid` (`uid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1539,8 +1656,8 @@ CREATE TABLE `ims_mc_cash_record` (
   `createtime` int(10) unsigned NOT NULL,
   `trade_type` varchar(20) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`),
-  KEY `uid` (`uid`)
+  KEY `uniacid` (`uniacid`) USING BTREE,
+  KEY `uid` (`uid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1557,9 +1674,9 @@ CREATE TABLE `ims_mc_chats_record` (
   `content` varchar(10000) NOT NULL,
   `createtime` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`,`acid`),
-  KEY `openid` (`openid`),
-  KEY `createtime` (`createtime`)
+  KEY `uniacid` (`uniacid`,`acid`) USING BTREE,
+  KEY `openid` (`openid`) USING BTREE,
+  KEY `createtime` (`createtime`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1580,8 +1697,8 @@ CREATE TABLE `ims_mc_credits_recharge` (
   `createtime` int(10) unsigned NOT NULL,
   `backtype` tinyint(3) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `idx_uniacid_uid` (`uniacid`,`uid`),
-  KEY `idx_tid` (`tid`)
+  KEY `idx_uniacid_uid` (`uniacid`,`uid`) USING BTREE,
+  KEY `idx_tid` (`tid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1602,8 +1719,8 @@ CREATE TABLE `ims_mc_credits_record` (
   `createtime` int(10) unsigned NOT NULL,
   `remark` varchar(200) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`),
-  KEY `uid` (`uid`)
+  KEY `uniacid` (`uniacid`) USING BTREE,
+  KEY `uid` (`uid`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=566 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1616,7 +1733,7 @@ CREATE TABLE `ims_mc_fans_groups` (
   `acid` int(10) unsigned NOT NULL,
   `groups` varchar(10000) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`)
+  KEY `uniacid` (`uniacid`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=27 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1628,9 +1745,9 @@ CREATE TABLE `ims_mc_fans_tag_mapping` (
   `fanid` int(11) unsigned NOT NULL,
   `tagid` tinyint(3) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `mapping` (`fanid`,`tagid`),
-  KEY `fanid_index` (`fanid`),
-  KEY `tagid_index` (`tagid`)
+  UNIQUE KEY `mapping` (`fanid`,`tagid`) USING BTREE,
+  KEY `fanid_index` (`fanid`) USING BTREE,
+  KEY `tagid_index` (`tagid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1644,7 +1761,7 @@ CREATE TABLE `ims_mc_groups` (
   `credit` int(10) unsigned NOT NULL,
   `isdefault` tinyint(4) NOT NULL,
   PRIMARY KEY (`groupid`),
-  KEY `uniacid` (`uniacid`)
+  KEY `uniacid` (`uniacid`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=35 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1662,8 +1779,8 @@ CREATE TABLE `ims_mc_handsel` (
   `credit_value` int(10) unsigned NOT NULL,
   `createtime` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uid` (`touid`),
-  KEY `uniacid` (`uniacid`)
+  KEY `uid` (`touid`) USING BTREE,
+  KEY `uniacid` (`uniacid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1686,14 +1803,14 @@ CREATE TABLE `ims_mc_mapping_fans` (
   `updatetime` int(10) unsigned DEFAULT NULL,
   `unionid` varchar(64) NOT NULL,
   PRIMARY KEY (`fanid`),
-  UNIQUE KEY `openid_2` (`openid`),
-  KEY `acid` (`acid`),
-  KEY `uniacid` (`uniacid`),
-  KEY `nickname` (`nickname`),
-  KEY `updatetime` (`updatetime`),
-  KEY `uid` (`uid`),
-  KEY `openid` (`openid`)
-) ENGINE=MyISAM AUTO_INCREMENT=7903 DEFAULT CHARSET=utf8;
+  UNIQUE KEY `openid_2` (`openid`) USING BTREE,
+  KEY `acid` (`acid`) USING BTREE,
+  KEY `uniacid` (`uniacid`) USING BTREE,
+  KEY `nickname` (`nickname`) USING BTREE,
+  KEY `updatetime` (`updatetime`) USING BTREE,
+  KEY `uid` (`uid`) USING BTREE,
+  KEY `openid` (`openid`) USING BTREE
+) ENGINE=MyISAM AUTO_INCREMENT=7904 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ims_mc_mapping_ucenter
@@ -1729,7 +1846,7 @@ CREATE TABLE `ims_mc_mass_record` (
   `finalsendtime` int(10) unsigned NOT NULL,
   `createtime` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`,`acid`)
+  KEY `uniacid` (`uniacid`,`acid`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=22 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1749,8 +1866,8 @@ CREATE TABLE `ims_mc_member_address` (
   `address` varchar(512) NOT NULL,
   `isdefault` tinyint(1) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `idx_uinacid` (`uniacid`),
-  KEY `idx_uid` (`uid`)
+  KEY `idx_uinacid` (`uniacid`) USING BTREE,
+  KEY `idx_uid` (`uid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1765,8 +1882,8 @@ CREATE TABLE `ims_mc_member_fields` (
   `available` tinyint(1) NOT NULL,
   `displayorder` smallint(6) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `idx_uniacid` (`uniacid`),
-  KEY `idx_fieldid` (`fieldid`)
+  KEY `idx_uniacid` (`uniacid`) USING BTREE,
+  KEY `idx_fieldid` (`fieldid`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=1189 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1838,10 +1955,10 @@ CREATE TABLE `ims_mc_members` (
   `bio` text NOT NULL,
   `interest` text NOT NULL,
   PRIMARY KEY (`uid`),
-  KEY `groupid` (`groupid`),
-  KEY `uniacid` (`uniacid`),
-  KEY `email` (`email`),
-  KEY `mobile` (`mobile`)
+  KEY `groupid` (`groupid`) USING BTREE,
+  KEY `uniacid` (`uniacid`) USING BTREE,
+  KEY `email` (`email`) USING BTREE,
+  KEY `mobile` (`mobile`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=7919 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1855,7 +1972,7 @@ CREATE TABLE `ims_mc_oauth_fans` (
   `uid` int(10) unsigned NOT NULL,
   `openid` varchar(50) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `idx_oauthopenid_acid` (`oauth_openid`,`acid`)
+  KEY `idx_oauthopenid_acid` (`oauth_openid`,`acid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1871,8 +1988,8 @@ CREATE TABLE `ims_menu_event` (
   `openid` varchar(128) NOT NULL,
   `createtime` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`),
-  KEY `picmd5` (`picmd5`)
+  KEY `uniacid` (`uniacid`) USING BTREE,
+  KEY `picmd5` (`picmd5`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1913,8 +2030,8 @@ CREATE TABLE `ims_modules` (
   `wxapp_support` tinyint(1) NOT NULL,
   `app_support` tinyint(1) NOT NULL,
   PRIMARY KEY (`mid`),
-  KEY `idx_name` (`name`)
-) ENGINE=MyISAM AUTO_INCREMENT=15 DEFAULT CHARSET=utf8;
+  KEY `idx_name` (`name`) USING BTREE
+) ENGINE=MyISAM AUTO_INCREMENT=23 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ims_modules_bindings
@@ -1933,7 +2050,7 @@ CREATE TABLE `ims_modules_bindings` (
   `icon` varchar(50) NOT NULL,
   `displayorder` tinyint(255) unsigned NOT NULL,
   PRIMARY KEY (`eid`),
-  KEY `idx_module` (`module`)
+  KEY `idx_module` (`module`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=76 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1945,8 +2062,8 @@ CREATE TABLE `ims_modules_plugin` (
   `name` varchar(100) DEFAULT NULL,
   `main_module` varchar(100) DEFAULT NULL,
   PRIMARY KEY (`id`),
-  KEY `name` (`name`),
-  KEY `main_module` (`main_module`)
+  KEY `name` (`name`) USING BTREE,
+  KEY `main_module` (`main_module`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1957,7 +2074,7 @@ CREATE TABLE `ims_modules_recycle` (
   `id` int(10) NOT NULL AUTO_INCREMENT,
   `modulename` varchar(255) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `modulename` (`modulename`)
+  KEY `modulename` (`modulename`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=11 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1972,7 +2089,7 @@ CREATE TABLE `ims_music_reply` (
   `url` varchar(300) NOT NULL,
   `hqurl` varchar(300) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `rid` (`rid`)
+  KEY `rid` (`rid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -1994,7 +2111,7 @@ CREATE TABLE `ims_news_reply` (
   `createtime` int(10) NOT NULL,
   `media_id` varchar(50) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `rid` (`rid`)
+  KEY `rid` (`rid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2037,9 +2154,9 @@ CREATE TABLE `ims_qrcode` (
   `createtime` int(10) unsigned NOT NULL,
   `status` tinyint(1) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `idx_qrcid` (`qrcid`),
-  KEY `uniacid` (`uniacid`),
-  KEY `ticket` (`ticket`)
+  KEY `idx_qrcid` (`qrcid`) USING BTREE,
+  KEY `uniacid` (`uniacid`) USING BTREE,
+  KEY `ticket` (`ticket`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=725 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2089,10 +2206,10 @@ CREATE TABLE `ims_rule_keyword` (
   `displayorder` tinyint(3) unsigned NOT NULL,
   `status` tinyint(1) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `idx_content` (`content`),
-  KEY `rid` (`rid`),
-  KEY `idx_rid` (`rid`),
-  KEY `idx_uniacid_type_content` (`uniacid`,`type`,`content`)
+  KEY `idx_content` (`content`) USING BTREE,
+  KEY `rid` (`rid`) USING BTREE,
+  KEY `idx_rid` (`rid`) USING BTREE,
+  KEY `idx_uniacid_type_content` (`uniacid`,`type`,`content`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=654 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2124,8 +2241,8 @@ CREATE TABLE `ims_site_article` (
   `type` varchar(10) NOT NULL,
   `credit` varchar(255) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `idx_iscommend` (`iscommend`),
-  KEY `idx_ishot` (`ishot`)
+  KEY `idx_iscommend` (`iscommend`) USING BTREE,
+  KEY `idx_ishot` (`ishot`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2164,8 +2281,8 @@ CREATE TABLE `ims_site_multi` (
   `status` tinyint(3) unsigned NOT NULL,
   `bindhost` varchar(255) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`),
-  KEY `bindhost` (`bindhost`)
+  KEY `uniacid` (`uniacid`) USING BTREE,
+  KEY `bindhost` (`bindhost`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=35 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2188,8 +2305,8 @@ CREATE TABLE `ims_site_nav` (
   `status` tinyint(1) unsigned NOT NULL,
   `categoryid` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`),
-  KEY `multiid` (`multiid`)
+  KEY `uniacid` (`uniacid`) USING BTREE,
+  KEY `multiid` (`multiid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2210,8 +2327,8 @@ CREATE TABLE `ims_site_page` (
   `createtime` int(10) unsigned NOT NULL,
   `goodnum` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`),
-  KEY `multiid` (`multiid`)
+  KEY `uniacid` (`uniacid`) USING BTREE,
+  KEY `multiid` (`multiid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2227,8 +2344,8 @@ CREATE TABLE `ims_site_slide` (
   `thumb` varchar(255) NOT NULL,
   `displayorder` tinyint(4) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`),
-  KEY `multiid` (`multiid`)
+  KEY `uniacid` (`uniacid`) USING BTREE,
+  KEY `multiid` (`multiid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2254,9 +2371,9 @@ CREATE TABLE `ims_site_store_goods` (
   `module_group` int(10) NOT NULL,
   `api_num` int(10) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `module` (`module`),
-  KEY `category_id` (`category_id`),
-  KEY `price` (`price`)
+  KEY `module` (`module`) USING BTREE,
+  KEY `category_id` (`category_id`) USING BTREE,
+  KEY `price` (`price`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2276,8 +2393,8 @@ CREATE TABLE `ims_site_store_order` (
   `createtime` int(10) NOT NULL,
   `uniacid` int(10) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `goodid` (`goodsid`),
-  KEY `buyerid` (`buyerid`)
+  KEY `goodid` (`goodsid`) USING BTREE,
+  KEY `buyerid` (`buyerid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2336,8 +2453,8 @@ CREATE TABLE `ims_stat_fans` (
   `cumulate` int(10) NOT NULL,
   `date` varchar(8) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`,`date`)
-) ENGINE=MyISAM AUTO_INCREMENT=2219 DEFAULT CHARSET=utf8;
+  KEY `uniacid` (`uniacid`,`date`) USING BTREE
+) ENGINE=MyISAM AUTO_INCREMENT=2224 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ims_stat_keyword
@@ -2352,7 +2469,7 @@ CREATE TABLE `ims_stat_keyword` (
   `lastupdate` int(10) unsigned NOT NULL,
   `createtime` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `idx_createtime` (`createtime`)
+  KEY `idx_createtime` (`createtime`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2370,7 +2487,7 @@ CREATE TABLE `ims_stat_msg_history` (
   `type` varchar(10) NOT NULL,
   `createtime` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `idx_createtime` (`createtime`)
+  KEY `idx_createtime` (`createtime`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2385,8 +2502,8 @@ CREATE TABLE `ims_stat_rule` (
   `lastupdate` int(10) unsigned NOT NULL,
   `createtime` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `idx_createtime` (`createtime`),
-  KEY `rid` (`rid`)
+  KEY `idx_createtime` (`createtime`) USING BTREE,
+  KEY `rid` (`rid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2400,9 +2517,9 @@ CREATE TABLE `ims_stat_visit` (
   `count` int(10) unsigned NOT NULL,
   `date` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `date` (`date`),
-  KEY `module` (`module`),
-  KEY `uniacid` (`uniacid`)
+  KEY `date` (`date`) USING BTREE,
+  KEY `module` (`module`) USING BTREE,
+  KEY `uniacid` (`uniacid`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=1250 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2418,7 +2535,7 @@ CREATE TABLE `ims_uni_account` (
   `rank` int(10) DEFAULT NULL,
   `title_initial` varchar(1) NOT NULL,
   PRIMARY KEY (`uniacid`)
-) ENGINE=MyISAM AUTO_INCREMENT=40 DEFAULT CHARSET=utf8;
+) ENGINE=MyISAM AUTO_INCREMENT=38 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ims_uni_account_group
@@ -2450,8 +2567,8 @@ CREATE TABLE `ims_uni_account_menus` (
   `createtime` int(10) unsigned NOT NULL,
   `isdeleted` tinyint(3) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`),
-  KEY `menuid` (`menuid`)
+  KEY `uniacid` (`uniacid`) USING BTREE,
+  KEY `menuid` (`menuid`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=36 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2467,9 +2584,9 @@ CREATE TABLE `ims_uni_account_modules` (
   `shortcut` tinyint(1) unsigned NOT NULL,
   `displayorder` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `idx_module` (`module`),
-  KEY `idx_uniacid` (`uniacid`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+  KEY `idx_module` (`module`) USING BTREE,
+  KEY `idx_uniacid` (`uniacid`) USING BTREE
+) ENGINE=MyISAM AUTO_INCREMENT=27 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ims_uni_account_users
@@ -2482,9 +2599,9 @@ CREATE TABLE `ims_uni_account_users` (
   `role` varchar(255) NOT NULL,
   `rank` tinyint(3) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `idx_memberid` (`uid`),
-  KEY `uniacid` (`uniacid`)
-) ENGINE=MyISAM AUTO_INCREMENT=34 DEFAULT CHARSET=utf8;
+  KEY `idx_memberid` (`uid`) USING BTREE,
+  KEY `uniacid` (`uniacid`) USING BTREE
+) ENGINE=MyISAM AUTO_INCREMENT=33 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ims_uni_group
@@ -2498,7 +2615,7 @@ CREATE TABLE `ims_uni_group` (
   `templates` varchar(5000) NOT NULL,
   `uniacid` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`)
+  KEY `uniacid` (`uniacid`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=12 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2571,7 +2688,7 @@ CREATE TABLE `ims_userapi_reply` (
   `default_text` varchar(100) NOT NULL,
   `cachetime` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `rid` (`rid`)
+  KEY `rid` (`rid`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2597,7 +2714,7 @@ CREATE TABLE `ims_users` (
   `endtime` int(10) unsigned NOT NULL,
   PRIMARY KEY (`uid`),
   UNIQUE KEY `username` (`username`) USING BTREE
-) ENGINE=MyISAM AUTO_INCREMENT=33 DEFAULT CHARSET=utf8;
+) ENGINE=MyISAM AUTO_INCREMENT=32 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ims_users_failed_login
@@ -2610,8 +2727,8 @@ CREATE TABLE `ims_users_failed_login` (
   `count` tinyint(1) unsigned NOT NULL,
   `lastupdate` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `ip_username` (`ip`,`username`)
-) ENGINE=MyISAM AUTO_INCREMENT=41 DEFAULT CHARSET=utf8;
+  KEY `ip_username` (`ip`,`username`) USING BTREE
+) ENGINE=MyISAM AUTO_INCREMENT=269 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ims_users_founder_group
@@ -2642,7 +2759,7 @@ CREATE TABLE `ims_users_group` (
   `timelimit` int(10) unsigned NOT NULL,
   `maxwxapp` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8;
+) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ims_users_invitation
@@ -2655,7 +2772,7 @@ CREATE TABLE `ims_users_invitation` (
   `inviteuid` int(10) unsigned NOT NULL,
   `createtime` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `idx_code` (`code`)
+  UNIQUE KEY `idx_code` (`code`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2724,7 +2841,7 @@ CREATE TABLE `ims_users_profile` (
   `interest` text NOT NULL,
   `workerid` varchar(64) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
+) ENGINE=MyISAM AUTO_INCREMENT=21 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ims_video_reply
@@ -2738,7 +2855,7 @@ CREATE TABLE `ims_video_reply` (
   `mediaid` varchar(255) NOT NULL,
   `createtime` int(10) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `rid` (`rid`)
+  KEY `rid` (`rid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2752,7 +2869,7 @@ CREATE TABLE `ims_voice_reply` (
   `mediaid` varchar(255) NOT NULL,
   `createtime` int(10) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `rid` (`rid`)
+  KEY `rid` (`rid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2774,10 +2891,10 @@ CREATE TABLE `ims_wechat_attachment` (
   `tag` varchar(5000) NOT NULL,
   `createtime` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`),
-  KEY `media_id` (`media_id`),
-  KEY `acid` (`acid`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+  KEY `uniacid` (`uniacid`) USING BTREE,
+  KEY `media_id` (`media_id`) USING BTREE,
+  KEY `acid` (`acid`) USING BTREE
+) ENGINE=MyISAM AUTO_INCREMENT=89 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ims_wechat_news
@@ -2798,8 +2915,8 @@ CREATE TABLE `ims_wechat_news` (
   `url` varchar(200) NOT NULL,
   `displayorder` int(2) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`),
-  KEY `attach_id` (`attach_id`)
+  KEY `uniacid` (`uniacid`) USING BTREE,
+  KEY `attach_id` (`attach_id`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=254 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2819,9 +2936,9 @@ CREATE TABLE `ims_wxapp_general_analysis` (
   `visit_depth` varchar(10) NOT NULL,
   `ref_date` varchar(8) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `uniacid` (`uniacid`),
-  KEY `ref_date` (`ref_date`)
-) ENGINE=MyISAM AUTO_INCREMENT=32 DEFAULT CHARSET=utf8;
+  KEY `uniacid` (`uniacid`) USING BTREE,
+  KEY `ref_date` (`ref_date`) USING BTREE
+) ENGINE=MyISAM AUTO_INCREMENT=18 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Table structure for ims_wxapp_versions
@@ -2839,8 +2956,8 @@ CREATE TABLE `ims_wxapp_versions` (
   `quickmenu` varchar(2500) NOT NULL,
   `createtime` int(10) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `version` (`version`),
-  KEY `uniacid` (`uniacid`)
+  KEY `version` (`version`) USING BTREE,
+  KEY `uniacid` (`uniacid`) USING BTREE
 ) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -2858,5 +2975,5 @@ CREATE TABLE `ims_wxcard_reply` (
   `success` varchar(255) NOT NULL,
   `error` varchar(255) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `rid` (`rid`)
+  KEY `rid` (`rid`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
