@@ -1,7 +1,7 @@
 /*
 Navicat MySQL Data Transfer
 
-Source Server         : mt_dev
+Source Server         : 猫图科技-----开发
 Source Server Version : 50637
 Source Host           : 120.77.250.138:3306
 Source Database       : mtkf
@@ -10,7 +10,7 @@ Target Server Type    : MYSQL
 Target Server Version : 50637
 File Encoding         : 65001
 
-Date: 2018-04-08 10:56:03
+Date: 2018-04-11 10:33:27
 */
 
 SET FOREIGN_KEY_CHECKS=0;
@@ -33,8 +33,9 @@ CREATE TABLE `bd_applies_for_shop` (
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `process_time` timestamp NULL DEFAULT NULL COMMENT '操作时间',
   `introduction` text,
+  `not_pass_reason` varchar(128) DEFAULT '' COMMENT '未通过原因',
   `status` enum('wait','pass','refuse') NOT NULL DEFAULT 'wait' COMMENT '审核状态',
-  `type` enum('shop','team','ss_shop','ss_team') DEFAULT 'shop' COMMENT '零售门店:shop 业务团队:team 平台零售门店:ss_shop  平台业务团队:ss_team',
+  `type` enum('shop','team','ss_shop','ss_team') NOT NULL DEFAULT 'shop' COMMENT '零售门店:shop 业务团队:team 平台零售门店:ss_shop  平台业务团队:ss_team',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=77 DEFAULT CHARSET=utf8 COMMENT='店铺申请';
 
@@ -90,7 +91,7 @@ CREATE TABLE `bd_articles` (
   `update_time` timestamp NULL DEFAULT NULL,
   `is_del` tinyint(2) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=76 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='文章';
+) ENGINE=InnoDB AUTO_INCREMENT=78 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='文章';
 
 -- ----------------------------
 -- Table structure for bd_audit_schemas
@@ -332,7 +333,7 @@ CREATE TABLE `bd_follow_up_records` (
   `del` tinyint(4) NOT NULL DEFAULT '0' COMMENT '1删除 0正常',
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=771 DEFAULT CHARSET=utf8 COMMENT='客户跟进记录';
+) ENGINE=InnoDB AUTO_INCREMENT=779 DEFAULT CHARSET=utf8 COMMENT='客户跟进记录';
 
 -- ----------------------------
 -- Table structure for bd_form_ids
@@ -410,7 +411,7 @@ CREATE TABLE `bd_hot_activity` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(255) DEFAULT '' COMMENT '标题',
   `model_id` int(11) DEFAULT NULL COMMENT '车型id',
-  `guiding_price` int(11) DEFAULT '0' COMMENT '指导价格',
+  `model_price` int(11) DEFAULT '0' COMMENT '指导价格',
   `color` varchar(30) DEFAULT '' COMMENT '颜色',
   `settled_city` varchar(30) DEFAULT '' COMMENT '落户地',
   `sales_area` varchar(30) DEFAULT '' COMMENT '销售区域',
@@ -441,7 +442,7 @@ CREATE TABLE `bd_hot_activity` (
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `is_del` tinyint(2) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8 COMMENT='爆款活动表';
+) ENGINE=InnoDB AUTO_INCREMENT=32 DEFAULT CHARSET=utf8 COMMENT='爆款活动表';
 
 -- ----------------------------
 -- Table structure for bd_hot_activity_customer
@@ -449,8 +450,9 @@ CREATE TABLE `bd_hot_activity` (
 DROP TABLE IF EXISTS `bd_hot_activity_customer`;
 CREATE TABLE `bd_hot_activity_customer` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(50) DEFAULT '' COMMENT '用户姓名',
-  `phone` varchar(20) DEFAULT '' COMMENT '手机号',
+  `avatar` varchar(256) DEFAULT '' COMMENT '头像',
+  `name` varchar(32) DEFAULT '' COMMENT '用户姓名',
+  `phone` varchar(16) DEFAULT '' COMMENT '手机号',
   `id_card_no` varchar(32) DEFAULT '' COMMENT '身份证号',
   `hot_activity_id` int(11) DEFAULT NULL COMMENT '爆款活动id',
   `shop_id` int(11) DEFAULT NULL COMMENT '店铺id',
@@ -458,6 +460,7 @@ CREATE TABLE `bd_hot_activity_customer` (
   `custom_unionid` varchar(32) DEFAULT NULL,
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP COMMENT '添加时间',
   `is_del` tinyint(2) NOT NULL DEFAULT '0',
+  `is_customer` tinyint(4) DEFAULT '0' COMMENT '是否被转入我的客户',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COMMENT='意向客户';
 
@@ -503,8 +506,9 @@ CREATE TABLE `bd_market_price` (
   `mhc_max_price` decimal(10,0) NOT NULL DEFAULT '0',
   `mhc_market_price` decimal(10,0) NOT NULL DEFAULT '0',
   `mt_market_price` decimal(10,0) NOT NULL DEFAULT '0',
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=730 DEFAULT CHARSET=utf8 COMMENT='车型市场价';
+  PRIMARY KEY (`id`),
+  KEY `model_id` (`model_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=1886 DEFAULT CHARSET=utf8 COMMENT='车型市场价';
 
 -- ----------------------------
 -- Table structure for bd_messages
@@ -589,7 +593,7 @@ CREATE TABLE `bd_purchase_schemas` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
   `wxxid` int(11) NOT NULL,
   `thread_id` int(11) NOT NULL COMMENT '关联的线索ID',
-  `is_current` tinyint(1) NOT NULL,
+  `is_current` tinyint(1) NOT NULL COMMENT '是否为当前方案',
   `sales_id` int(11) NOT NULL,
   `model_id` varchar(32) NOT NULL COMMENT '车型ID',
   `settled_city` varchar(16) DEFAULT NULL COMMENT '落户地',
@@ -615,7 +619,16 @@ CREATE TABLE `bd_purchase_schemas` (
   `mcb_order_id` varchar(20) DEFAULT '' COMMENT '铭车邦订单id',
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '创建订单时间',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=504 DEFAULT CHARSET=utf8 COMMENT='方案';
+) ENGINE=InnoDB AUTO_INCREMENT=534 DEFAULT CHARSET=utf8 COMMENT='方案';
+
+-- ----------------------------
+-- Table structure for bd_qr_code
+-- ----------------------------
+DROP TABLE IF EXISTS `bd_qr_code`;
+CREATE TABLE `bd_qr_code` (
+  `scene_key` varchar(32) NOT NULL DEFAULT '',
+  `scene` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='二维码内容表';
 
 -- ----------------------------
 -- Table structure for bd_released_customs
@@ -629,7 +642,7 @@ CREATE TABLE `bd_released_customs` (
   `release_type` enum('give_back','auto_give_back','deal','close') NOT NULL DEFAULT 'give_back',
   `release_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=140 DEFAULT CHARSET=utf8 COMMENT='历史客户';
+) ENGINE=InnoDB AUTO_INCREMENT=141 DEFAULT CHARSET=utf8 COMMENT='历史客户';
 
 -- ----------------------------
 -- Table structure for bd_services_relationship
@@ -812,7 +825,7 @@ CREATE TABLE `bd_threads` (
   PRIMARY KEY (`id`),
   KEY `id` (`id`),
   KEY `sales_id` (`sales_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=596 DEFAULT CHARSET=utf8 COMMENT='线索';
+) ENGINE=InnoDB AUTO_INCREMENT=598 DEFAULT CHARSET=utf8 COMMENT='线索';
 
 -- ----------------------------
 -- Table structure for bd_wx_message_templates
